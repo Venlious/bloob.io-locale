@@ -1,6 +1,6 @@
 // Utils
 import { symmetricDifference } from 'ramda'
-import { loadCatalogue, objectDeepKeys, getMissingCount } from './helpers/utils'
+import { loadCatalogue, objectDeepKeys, getMissingCount, splitByPaths } from './helpers/utils'
 
 // Data
 import { supportedLocales } from './index'
@@ -327,3 +327,46 @@ for (const folder of [...supportedLocales, `_empty`]) {
 		})
 	})
 }
+
+/**
+ * A block split by dotted paths (`splitByPaths`), which keeps the few
+ * Archipelago strings a match says outside its page in core, two of them a
+ * level down.
+ */
+describe(`splitByPaths`, () => {
+	const block = {
+		title: `Archipelago`,
+		backToArchipelago: `Back`,
+		solitaire: { locked: `Padlocked`, goal: `Clear a deal` },
+		spotTheDifference: { noSignal: `No signal` }
+	}
+
+	test(`takes what the paths name, a level down too, with the objects on the way`, () => {
+		const { picked } = splitByPaths(block, [`backToArchipelago`, `solitaire.locked`, `spotTheDifference.noSignal`])
+
+		expect(picked).toEqual({
+			backToArchipelago: `Back`,
+			solitaire: { locked: `Padlocked` },
+			spotTheDifference: { noSignal: `No signal` }
+		})
+	})
+
+	/** The sibling: the rest keeps everything else, and no object left empty. */
+	test(`leaves the rest, without an object the paths emptied`, () => {
+		const { rest } = splitByPaths(block, [`backToArchipelago`, `solitaire.locked`, `spotTheDifference.noSignal`])
+
+		expect(rest).toEqual({ title: `Archipelago`, solitaire: { goal: `Clear a deal` } })
+	})
+
+	test(`takes nothing for no paths`, () => {
+		expect(splitByPaths(block, [])).toEqual({ picked: {}, rest: block })
+	})
+
+	/** Split and read back, a locale's archipelago is whole again. */
+	test(`expects the catalogue to read the split archipelago back whole`, () => {
+		const archipelago = loadCatalogue(`en`).archipelago
+		expect(archipelago.backToArchipelago).toBe(`Back to Archipelago`)
+		expect(archipelago.solitaire.locked).toContain(`Padlocked`)
+		expect(archipelago.solitaire.goal).toContain(`clear a deal`)
+	})
+})

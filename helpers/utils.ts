@@ -60,6 +60,52 @@ export const EAGER_TOURNAMENT_KEYS = [
 ]
 
 /**
+ * The fifth: `archipelago` is read on the Archipelago page and in the matches
+ * started from it, nowhere else, and is fetched by them. Off in some builds
+ * altogether, it has no business in the file every visitor loads.
+ *
+ * But for what a match of it says in parts of the app that are not fetched
+ * with it, and can be on screen before it is (a reload in the match rejoins it
+ * without the page): the header's way back (`backToArchipelago`), Solitaire's
+ * padlocked foundations (`solitaire.locked`) and Spot the Difference's panels
+ * off the air (`spotTheDifference.noSignal`). Paths, since two of them are a
+ * level down.
+ */
+const ARCHIPELAGO_KEY = `archipelago`
+const ARCHIPELAGO_FILE = `archipelago.json`
+export const EAGER_ARCHIPELAGO_PATHS = [
+	`backToArchipelago`,
+	`solitaire.locked`,
+	`spotTheDifference.noSignal`
+]
+
+/**
+ * Splits a block by dotted paths: what they name, with the objects on the way
+ * to it, and the rest. Neither side keeps an object left empty.
+ *
+ * @param block The block to split
+ * @param paths The paths to take out, a level apart by dots
+ * @returns The paths' part and the rest
+ */
+export const splitByPaths = (block: NestedObject, paths: string[]): { picked: NestedObject, rest: NestedObject } => {
+	const picked: NestedObject = {}
+	const rest: NestedObject = {}
+	for (const [key, value] of Object.entries(block)) {
+		const own = paths.filter(path => path === key || path.startsWith(`${key}.`))
+		if (own.includes(key)) {
+			picked[key] = value
+		} else if (own.length > 0 && isPlainObject(value)) {
+			const inner = splitByPaths(value as NestedObject, own.map(path => path.slice(key.length + 1)))
+			if (Object.keys(inner.picked).length > 0) picked[key] = inner.picked
+			if (Object.keys(inner.rest).length > 0) rest[key] = inner.rest
+		} else {
+			rest[key] = value
+		}
+	}
+	return { picked, rest }
+}
+
+/**
  * The fourth, and the first to take more than one section: the store's own
  * strings, fetched when a player opens it. Every item's name (`item`), every
  * pack's title and description (`perk`), and the store's screens (`shop`) are
@@ -106,11 +152,29 @@ export const catalogueExists = (locale: string): boolean => {
 }
 
 /**
+ * Merges `from` into a copy of `into`, a level at a time where both hold an
+ * object: a block split by paths (`splitByPaths`) comes back whole.
+ *
+ * @param into What is there
+ * @param from What to merge into it
+ * @returns The two together
+ */
+const mergeDeep = (into: NestedObject, from: NestedObject): NestedObject => {
+	const out: NestedObject = { ...into }
+	for (const [key, value] of Object.entries(from)) {
+		out[key] = isPlainObject(out[key]) && isPlainObject(value)
+			? mergeDeep(out[key] as NestedObject, value as NestedObject)
+			: value
+	}
+	return out
+}
+
+/**
  * Reads a locale's files back into the single tree the rest of this tooling
  * expects — `core.json` with every `games/<GAME>.json` merged into its
  * `game.<GAME>` entry, `articles.json` merged into `articles`, and
- * `tournament.json` merged into `tournament`, and each section of `store.json`
- * merged into its own.
+ * `tournament.json` merged into `tournament`, `archipelago.json` into
+ * `archipelago`, and each section of `store.json` merged into its own.
  *
  * @param locale Locale code (or `_empty`)
  * @returns The whole catalogue
@@ -131,6 +195,12 @@ export const loadCatalogue = (locale: string): NestedObject => {
 	if (existsSync(tournamentPath)) {
 		const block = JSON.parse(readFileSync(tournamentPath, `utf8`)) as NestedObject
 		catalogue[TOURNAMENT_KEY] = { ...(catalogue[TOURNAMENT_KEY] ?? {}), ...block }
+	}
+
+	const archipelagoPath = osPath.join(root, ARCHIPELAGO_FILE)
+	if (existsSync(archipelagoPath)) {
+		const block = JSON.parse(readFileSync(archipelagoPath, `utf8`)) as NestedObject
+		catalogue[ARCHIPELAGO_KEY] = mergeDeep((catalogue[ARCHIPELAGO_KEY] ?? {}) as NestedObject, block)
 	}
 
 	const storePath = osPath.join(root, STORE_FILE)
@@ -222,6 +292,11 @@ export const writeCatalogue = (locale: string, data: NestedObject) => {
 
 	core[TOURNAMENT_KEY] = eagerTournament
 	writeFile(osPath.join(root, TOURNAMENT_FILE), lazyTournament)
+
+	// And `archipelago`, by paths: its eager few stay in core, two of them a level down.
+	const archipelago = splitByPaths((data[ARCHIPELAGO_KEY] ?? {}) as NestedObject, EAGER_ARCHIPELAGO_PATHS)
+	core[ARCHIPELAGO_KEY] = archipelago.picked
+	writeFile(osPath.join(root, ARCHIPELAGO_FILE), archipelago.rest)
 
 	// And the store, a section at a time: what a section keeps eager stays in
 	// core where it was, and a section that keeps nothing leaves core entirely.
