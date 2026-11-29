@@ -87,7 +87,10 @@ export const EAGER_ARCHIPELAGO_PATHS = [
  * @param paths The paths to take out, a level apart by dots
  * @returns The paths' part and the rest
  */
-export const splitByPaths = (block: NestedObject, paths: string[]): { picked: NestedObject, rest: NestedObject } => {
+export const splitByPaths = (
+	block: NestedObject,
+	paths: string[]
+): { picked: NestedObject; rest: NestedObject } => {
 	const picked: NestedObject = {}
 	const rest: NestedObject = {}
 	for (const [key, value] of Object.entries(block)) {
@@ -95,7 +98,10 @@ export const splitByPaths = (block: NestedObject, paths: string[]): { picked: Ne
 		if (own.includes(key)) {
 			picked[key] = value
 		} else if (own.length > 0 && isPlainObject(value)) {
-			const inner = splitByPaths(value as NestedObject, own.map(path => path.slice(key.length + 1)))
+			const inner = splitByPaths(
+				value as NestedObject,
+				own.map(path => path.slice(key.length + 1))
+			)
 			if (Object.keys(inner.picked).length > 0) picked[key] = inner.picked
 			if (Object.keys(inner.rest).length > 0) rest[key] = inner.rest
 		} else {
@@ -162,9 +168,10 @@ export const catalogueExists = (locale: string): boolean => {
 const mergeDeep = (into: NestedObject, from: NestedObject): NestedObject => {
 	const out: NestedObject = { ...into }
 	for (const [key, value] of Object.entries(from)) {
-		out[key] = isPlainObject(out[key]) && isPlainObject(value)
-			? mergeDeep(out[key] as NestedObject, value as NestedObject)
-			: value
+		out[key] =
+			isPlainObject(out[key]) && isPlainObject(value)
+				? mergeDeep(out[key] as NestedObject, value as NestedObject)
+				: value
 	}
 	return out
 }
@@ -200,7 +207,10 @@ export const loadCatalogue = (locale: string): NestedObject => {
 	const archipelagoPath = osPath.join(root, ARCHIPELAGO_FILE)
 	if (existsSync(archipelagoPath)) {
 		const block = JSON.parse(readFileSync(archipelagoPath, `utf8`)) as NestedObject
-		catalogue[ARCHIPELAGO_KEY] = mergeDeep((catalogue[ARCHIPELAGO_KEY] ?? {}) as NestedObject, block)
+		catalogue[ARCHIPELAGO_KEY] = mergeDeep(
+			(catalogue[ARCHIPELAGO_KEY] ?? {}) as NestedObject,
+			block
+		)
 	}
 
 	const storePath = osPath.join(root, STORE_FILE)
@@ -294,7 +304,10 @@ export const writeCatalogue = (locale: string, data: NestedObject) => {
 	writeFile(osPath.join(root, TOURNAMENT_FILE), lazyTournament)
 
 	// And `archipelago`, by paths: its eager few stay in core, two of them a level down.
-	const archipelago = splitByPaths((data[ARCHIPELAGO_KEY] ?? {}) as NestedObject, EAGER_ARCHIPELAGO_PATHS)
+	const archipelago = splitByPaths(
+		(data[ARCHIPELAGO_KEY] ?? {}) as NestedObject,
+		EAGER_ARCHIPELAGO_PATHS
+	)
 	core[ARCHIPELAGO_KEY] = archipelago.picked
 	writeFile(osPath.join(root, ARCHIPELAGO_FILE), archipelago.rest)
 

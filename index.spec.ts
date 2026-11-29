@@ -342,7 +342,11 @@ describe(`splitByPaths`, () => {
 	}
 
 	test(`takes what the paths name, a level down too, with the objects on the way`, () => {
-		const { picked } = splitByPaths(block, [`backToArchipelago`, `solitaire.locked`, `spotTheDifference.noSignal`])
+		const { picked } = splitByPaths(block, [
+			`backToArchipelago`,
+			`solitaire.locked`,
+			`spotTheDifference.noSignal`
+		])
 
 		expect(picked).toEqual({
 			backToArchipelago: `Back`,
@@ -353,7 +357,11 @@ describe(`splitByPaths`, () => {
 
 	/** The sibling: the rest keeps everything else, and no object left empty. */
 	test(`leaves the rest, without an object the paths emptied`, () => {
-		const { rest } = splitByPaths(block, [`backToArchipelago`, `solitaire.locked`, `spotTheDifference.noSignal`])
+		const { rest } = splitByPaths(block, [
+			`backToArchipelago`,
+			`solitaire.locked`,
+			`spotTheDifference.noSignal`
+		])
 
 		expect(rest).toEqual({ title: `Archipelago`, solitaire: { goal: `Clear a deal` } })
 	})
