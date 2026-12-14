@@ -30,9 +30,16 @@
         "lastChance": {
             "title": "마지막 기회",
             "help": {
-                "enabled": "잡힌 라이어도 단어 12개 중에서 정답을 고르면 라운드를 이길 수 있어요.",
+                "enabled": "잡힌 라이어도 단어를 입력해서 맞히면 라운드를 이길 수 있어요.",
                 "disabled": "라이어를 잡으면 화가들이 라운드를 이겨요."
+            },
+            "data": {
+                "tries": "{n}번 | {n}번 | {n}번"
             }
+        },
+        "lastChanceTries": {
+            "title": "정답 기회",
+            "help": "잡힌 라이어가 단어를 몇 번까지 맞혀 볼 수 있는지 정해요. 틀린 답은 모두에게 보여요."
         }
     },
     "presets": {
@@ -59,16 +66,12 @@
         },
         "chance": {
             "title": "라이어 잡기",
-            "text": "라이어를 잡으면 화가들이 이겨요. 단, 라이어가 아직 단어를 고를 수 있다면 끝난 게 아니에요."
+            "text": "라이어를 잡으면 화가들이 이겨요. 단, 라이어가 아직 단어를 입력해서 맞힐 수 있다면 끝난 게 아니에요."
         },
         "demo": {
             "category": "동물",
             "giraffe": "기린",
-            "zebra": "얼룩말",
-            "camel": "낙타",
-            "llama": "라마",
-            "horse": "말",
-            "deer": "사슴"
+            "zebra": "얼룩말"
         }
     },
     "info": {
@@ -88,6 +91,14 @@
         "startOver": "다시 그리기",
         "done": "완료",
         "roundTurn": "라운드 {round}/{rounds}: 턴 {turn}/{turns}",
+        "drawOrder": "그리는 순서",
+        "lapOf": "턴 {lap}/{laps}",
+        "order": {
+            "first": "먼저 그려요",
+            "drawing": "그리는 중",
+            "drew": "그렸어요",
+            "next": "다음"
+        },
         "discuss": "이야기를 나눈 뒤 라이어를 골라요",
         "picked": "{name}님을 골랐어요. 아직 바꿀 수 있어요",
         "everyoneVoted": "모두 투표했어요. 확정하면 더 빨리 공개돼요",
@@ -98,6 +109,7 @@
         "lockIn": "확정",
         "lockedIn": "확정됨",
         "voteFor": "{name}님에게 투표",
+        "voteHint": "플레이어를 누르면 투표하고 그 사람이 그린 선이 강조돼요",
         "notYourself": "본인에게는 투표할 수 없어요",
         "votedFor": "{name}님이 {target}님에게 투표했어요",
         "yourVote": "내 투표",
@@ -108,13 +120,20 @@
         "tie": "동점! 아무도 잡히지 않았어요",
         "gotAway": "{name}님이 라이어였는데 빠져나갔어요",
         "lastChance": "{name}님이 잡혔어요. 단어를 맞힐 수 있을까요?",
-        "lastChanceSelf": "잡혔어요! 단어를 맞히면 그래도 이겨요",
+        "lastChanceSelf": "잡혔어요! 단어를 입력해서 맞히면 그래도 이겨요",
+        "typeWord": "단어를 입력하세요",
+        "send": "보내기",
+        "triesLeft": "{n}번 남았어요 | {n}번 남았어요 | {n}번 남았어요",
+        "typing": "{name}님이 입력하는 중이에요",
+        "notIt": "오답",
+        "close": "아깝다! 이번 답은 기회를 쓰지 않았어요",
         "stole": "{name}님이 단어를 맞혀서 라운드를 가져갔어요",
         "missed": "{name}님이 단어를 못 맞혔어요. 화가들이 이겼어요",
         "forfeit": "라이어가 나갔어요. 화가들이 이겼어요",
         "wordWas": "정답은",
         "saboteurPoints": "{name}님 +{n}",
         "artistPoints": "화가 모두 +{n}",
+        "scores": "점수",
         "reveal": {
             "caught": "잡았다!",
             "wrong": "틀렸어요!",

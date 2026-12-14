@@ -30,9 +30,16 @@
         "lastChance": {
             "title": "ラストチャンス",
             "help": {
-                "enabled": "見つかったニセモノも、12個の中からお題を当てればラウンドに勝てるよ。",
+                "enabled": "見つかったニセモノも、お題を入力して当てればラウンドに勝てるよ。",
                 "disabled": "ニセモノを見つけたら、絵描きたちがラウンドに勝つよ。"
+            },
+            "data": {
+                "tries": "{n}回 | {n}回 | {n}回"
             }
+        },
+        "lastChanceTries": {
+            "title": "回答チャンス",
+            "help": "見つかったニセモノがお題を何回まで答えられるかだよ。外れた答えはみんなに見えるよ。"
         }
     },
     "presets": {
@@ -59,16 +66,12 @@
         },
         "chance": {
             "title": "見つけ出そう",
-            "text": "ニセモノを見つけたら絵描きたちの勝ちだよ。でも、ニセモノがまだお題を当てられるなら話は別だよ。"
+            "text": "ニセモノを見つけたら絵描きたちの勝ちだよ。でも、ニセモノがまだお題を入力して当てられるなら話は別だよ。"
         },
         "demo": {
             "category": "動物",
             "giraffe": "キリン",
-            "zebra": "シマウマ",
-            "camel": "ラクダ",
-            "llama": "リャマ",
-            "horse": "ウマ",
-            "deer": "シカ"
+            "zebra": "シマウマ"
         }
     },
     "info": {
@@ -88,6 +91,14 @@
         "startOver": "やり直す",
         "done": "完了",
         "roundTurn": "ラウンド{round}/{rounds}：ターン{turn}/{turns}",
+        "drawOrder": "描く順番",
+        "lapOf": "ターン{lap}/{laps}",
+        "order": {
+            "first": "最初に描く",
+            "drawing": "お絵かき中",
+            "drew": "描いた",
+            "next": "次"
+        },
         "discuss": "話し合って、ニセモノを選んでね",
         "picked": "{name}を選んだよ。まだ変えられるよ",
         "everyoneVoted": "全員が投票したよ。確定すると早く結果が見られるよ",
@@ -98,6 +109,7 @@
         "lockIn": "確定する",
         "lockedIn": "確定済み",
         "voteFor": "{name}に投票する",
+        "voteHint": "プレイヤーをタップすると投票できて、その人の線が光るよ",
         "notYourself": "自分には投票できないよ",
         "votedFor": "{name}は{target}に投票したよ",
         "yourVote": "君の投票",
@@ -108,13 +120,20 @@
         "tie": "同票！誰も見つからなかったよ",
         "gotAway": "{name}がニセモノで、逃げきったよ",
         "lastChance": "{name}が見つかったよ。お題を当てられるかな？",
-        "lastChanceSelf": "見つかった！お題を当てればそれでも勝てるよ",
+        "lastChanceSelf": "見つかった！お題を入力して当てればそれでも勝てるよ",
+        "typeWord": "お題を入力してね",
+        "send": "送信",
+        "triesLeft": "残り{n}回 | 残り{n}回 | 残り{n}回",
+        "typing": "{name}が入力中だよ",
+        "notIt": "ハズレ",
+        "close": "惜しい！今のは回数に数えないよ",
         "stole": "{name}がお題を当てて、ラウンドを奪ったよ",
         "missed": "{name}はお題を外したよ。絵描きたちの勝ち",
         "forfeit": "ニセモノが抜けたよ。絵描きたちの勝ち",
         "wordWas": "お題は",
         "saboteurPoints": "{name}に+{n}",
         "artistPoints": "絵描き全員に+{n}",
+        "scores": "点数",
         "reveal": {
             "caught": "見つけた！",
             "wrong": "はずれ！",
