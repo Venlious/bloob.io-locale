@@ -1,23 +1,23 @@
 {
     "options": {
         "matchPoints": {
-            "title": "比赛长度",
-            "help": "先拿到这么多分的玩家赢得比赛。普通获胜得一分，全胜得两分，完胜得三分。"
+            "title": "比赛目标分数",
+            "help": "先达到该分数的玩家赢得比赛。普通获胜得 1 分，全胜（gammon）得 2 分，完胜（backgammon）得 3 分。"
         },
         "gammons": {
-            "title": "全胜",
+            "title": "全胜与完胜",
             "help": {
-                "enabled": "**启用**：在对手移出任何棋子之前获胜就是全胜，得两分。如果对手还有棋子在中间栏或你的内盘里，就是完胜，得三分。",
-                "disabled": "**禁用**：每次获胜都只得一分。"
+                "enabled": "**启用**：在对手尚未移出任何棋子时获胜，为全胜，得 2 分；若对手仍有棋子在中间栏或你的内盘中，则为完胜，得 3 分。",
+                "disabled": "**禁用**：无论如何获胜，都只得 1 分。"
             }
         },
         "layout": {
             "title": "开局布局",
-            "help": "棋子从哪里开始：常规布局、Nackgammon（双方各有两枚棋子退到 24 点）、Hypergammon（每人三枚棋子）或 Acey Deucey（十五枚棋子都在棋盘外，有专门的规则）。",
+            "help": "棋子的起始位置：标准布局、Nackgammon（双方各有两枚棋子移回 24 号点）、Hypergammon（每人仅三枚棋子）或 Acey Deucey（15 枚棋子全部在棋盘外，并采用其专属规则）。",
             "data": {
                 "STANDARD": {
                     "title": "标准",
-                    "description": "十五枚棋子放在常规位置"
+                    "description": "15 枚棋子位于常规位置"
                 },
                 "NACKGAMMON": {
                     "title": "Nackgammon",
@@ -25,39 +25,39 @@
                 },
                 "HYPERGAMMON": {
                     "title": "Hypergammon",
-                    "description": "每人三枚棋子，放在最远的点上"
+                    "description": "每人三枚棋子，位于最远端的点上"
                 },
                 "ACEY_DEUCEY": {
                     "title": "Acey Deucey",
-                    "description": "十五枚棋子都从棋盘外出发，掷出 1-2 可以任选一个对子"
+                    "description": "15 枚棋子全部从棋盘外入场，掷出 1-2 可自选任意对子点数"
                 }
             }
         },
         "fivePerPoint": {
-            "title": "每点最多五枚",
-            "help": "和古老的英式双陆棋一样，一个点上同一玩家的棋子不能超过五枚。移出棋子不受限制。"
+            "title": "每点最多五枚棋子",
+            "help": "与古英式双陆棋相同，同一玩家的棋子在同一个点上不得超过五枚；移出棋盘不受此限制。"
         },
         "barFirst": {
-            "title": "被打的棋子先进场",
+            "title": "被击中的棋子优先入场",
             "help": {
-                "enabled": "**启用**：被打的棋子必须先重新进场，其他棋子才能走。",
-                "disabled": "**禁用**：被打的棋子和其他还没进场的棋子一起等待，你可以先走其他棋子。"
+                "enabled": "**启用**：被击中的棋子必须先重新入场，之后才能移动其他棋子。",
+                "disabled": "**禁用**：被击中的棋子与其他待入场棋子一同等待，你可以先移动其他棋子。"
             }
         },
         "keepBonus": {
-            "title": "走不完也保留奖励",
+            "title": "未走完仍保留奖励",
             "help": {
-                "enabled": "**启用**：1-2 或对子只能走一部分时，仍然可以得到对子和额外一掷。",
-                "disabled": "**禁用**：如果 1-2 或随后的对子走不完，你的回合就到此结束。"
+                "enabled": "**启用**：即使 1-2 或所选对子只能走完一部分，仍可获得该对子并再掷一次。",
+                "disabled": "**禁用**：若 1-2 或随后的对子未能全部走完，回合立即结束。"
             }
         },
         "cube": {
             "title": "加倍骰",
-            "help": "掷骰之前可以把赌注加倍。对手可以接受，按双倍分数继续，加倍骰归他所有；也可以拒绝，直接输掉这一局。比赛中适用克劳福德规则：有玩家离获胜只差一分后的下一局，不使用加倍骰。"
+            "help": "掷骰前可提出加倍，提高本局分值。对手可接受并按双倍分值继续，此时加倍骰归对手所有；也可拒绝并直接输掉本局。比赛中适用克劳福德规则：当一名玩家距赢得比赛仅差 1 分时，下一局不使用加倍骰。"
         },
         "cubeLimit": {
             "title": "加倍上限",
-            "help": "赌注最多能加倍到多少。",
+            "help": "本局分值最高可加倍至多少。",
             "data": {
                 "limit": "最高 64",
                 "none": "不设上限"
@@ -65,17 +65,17 @@
         },
         "jacoby": {
             "title": "雅各比规则",
-            "help": "在单局中，只有加倍骰被用过之后，全胜和完胜才算数。"
+            "help": "单局对局中，只有在加倍骰被使用后，全胜与完胜才计额外分数。"
         }
     },
     "presets": {
         "default": {
             "title": "单局",
-            "description": "一局定胜负：先把所有棋子移出棋盘的人获胜"
+            "description": "一局定胜负：率先移出全部棋子者获胜"
         },
         "match": {
             "title": "五分制比赛",
-            "description": "先得五分者获胜，全胜计双倍"
+            "description": "先得 5 分者获胜，全胜计 2 分"
         },
         "nackgammon": {
             "title": "Nackgammon",
@@ -83,25 +83,25 @@
         },
         "hypergammon": {
             "title": "Hypergammon",
-            "description": "每人三枚棋子，从最远的点出发：几分钟就能下完一局"
+            "description": "每人三枚棋子，从最远端的点出发，几分钟即可完成一局"
         },
         "aceyDeucey": {
             "title": "Acey Deucey",
-            "description": "所有棋子都从棋盘外出发。掷出 1-2 可以任选一个对子，然后再掷一次"
+            "description": "全部棋子从棋盘外入场。掷出 1-2 可自选任意对子点数，并再掷一次"
         },
         "oldEnglish": {
             "title": "古英式",
-            "description": "每点最多五枚棋子，不使用加倍骰"
+            "description": "每点最多五枚棋子，且不使用加倍骰"
         }
     },
-    "undo": "撤回这一步",
-    "noMoves": "没有可走的棋",
+    "undo": "撤销这一步",
+    "noMoves": "无棋可走",
     "aceyDeucey": {
         "title": "Acey-deucey！",
-        "oneTwo": "先走 1 和 2，再选一个对子",
+        "oneTwo": "先按 1 和 2 移动，再选择对子点数",
         "pick": {
-            "title": "Acey-deucey！选一个对子",
-            "detail": "走四次，然后再掷一次",
+            "title": "Acey-deucey！选择对子点数",
+            "detail": "按该点数移动四次，然后再掷一次",
             "hover": "{n} 点走四次，然后再掷一次",
             "die": "{n} 点走四次"
         },
@@ -112,98 +112,98 @@
         "bonus": "再掷一次",
         "theirs": {
             "oneTwo": "{name} 掷出了 1-2",
-            "pick": "{name} 正在选对子",
-            "double": "{name} 选了 {n} 点走四次，之后再掷一次",
+            "pick": "{name} 正在选择对子点数",
+            "double": "{name} 选择了 {n} 点并移动四次，之后再掷一次",
             "bonus": "{name} 再掷一次"
         }
     },
     "opening": {
         "title": "开局掷骰",
-        "highest": "点数大的先走",
+        "highest": "掷出较大点数者先行",
         "tie": "双方都掷出了 {face}",
         "again": "重新掷骰",
         "youStart": "你先走",
         "nameStarts": "{name} 先走",
         "beats": "{high} 大于 {low}"
     },
-    "pips": "剩余步数：{count}",
+    "pips": "剩余总步数：{count}",
     "board": {
-        "point": "有 {count} 枚棋子的点{owner}",
+        "point": "点位棋子数：{count} {owner}",
         "yours": "（你的）",
         "theirs": "（对手的）",
-        "bar": "中间栏：{count} 枚棋子",
-        "off": "已移出：{count} 枚棋子",
+        "bar": "中间栏棋子：{count} 枚",
+        "off": "已移出棋子：{count} 枚",
         "using": "使用 {dice}",
-        "waiting": "待进场：{count} 枚棋子"
+        "waiting": "待入场棋子：{count} 枚"
     },
     "result": {
         "SINGLE": "{name} 赢得本局：{points} 分 | {name} 赢得本局：{points} 分 | {name} 赢得本局：{points} 分",
         "GAMMON": "{name} 全胜：{points} 分 | {name} 全胜：{points} 分 | {name} 全胜：{points} 分",
         "BACKGAMMON": "{name} 完胜：{points} 分 | {name} 完胜：{points} 分 | {name} 完胜：{points} 分",
-        "DROPPED": "{name} 获胜，加倍被拒绝：{points} 分 | {name} 获胜，加倍被拒绝：{points} 分 | {name} 获胜，加倍被拒绝：{points} 分"
+        "DROPPED": "{name} 获胜（对方拒绝加倍）：{points} 分 | {name} 获胜（对方拒绝加倍）：{points} 分 | {name} 获胜（对方拒绝加倍）：{points} 分"
     },
     "statistics": {
-        "hitsPerMatch": "每场打子数",
+        "hitsPerMatch": "每场比赛打子次数",
         "gammonRate": "全胜率"
     },
     "error": {
-        "illegalMove": "这些骰子点数不能这样走。"
+        "illegalMove": "当前骰子点数不允许这样移动。"
     },
     "help": {
         "goal": {
             "title": "赢得游戏",
             "description": [
-                "把十五枚棋子全部移进内盘，也就是你面前右侧的六个点，然后把它们移出棋盘。",
-                "第一个移出所有棋子的玩家获胜。"
+                "将你的 15 枚棋子全部移入内盘（即你面前右侧的六个点），然后移出棋盘。",
+                "率先移出全部棋子的玩家赢得本局。"
             ]
         },
         "movement": {
             "title": "移动棋子",
             "description": [
-                "掷两颗骰子，每颗骰子走一枚棋子。点击高亮的棋子，查看它能到达的所有点，然后点击目标点。",
-                "掷出对子要走四次。两颗骰子都能用就必须都用；如果只能用一颗，必须用点数大的那颗。"
+                "掷两颗骰子，每颗骰子的点数用于移动一枚棋子。点击高亮棋子可查看它能到达的所有点，再点击目标点完成移动。",
+                "掷出对子时，该点数可移动四次。若两颗骰子都能使用，必须全部使用；若只能使用一颗，必须使用点数较大的那颗。"
             ]
         },
         "hitting": {
             "title": "打子",
             "description": [
-                "落在只有一枚对手棋子的点上就能把它打掉：它会被送到中间栏，必须从起点重新进场。",
-                "对手有两枚或更多棋子的点不能落子。中间栏里的棋子必须先进场，才能走其他棋子。"
+                "落到只有一枚对手棋子的点上，即可击中它：该棋子会被送入中间栏，必须从起点重新入场。",
+                "不能落到对手有两枚或更多棋子占据的点上。中间栏中的棋子必须先入场，之后才能移动其他棋子。"
             ]
         },
         "bearingOff": {
-            "title": "移出棋子",
+            "title": "移出棋盘",
             "description": [
-                "所有棋子都进入内盘后，就可以按骰子点数把对应点上的棋子移出棋盘。",
-                "在对手移出任何棋子之前获胜就是全胜，在比赛中得两分。"
+                "当你的全部棋子都进入内盘后，可按骰子点数移出对应点上的棋子。",
+                "若在对手尚未移出任何棋子时获胜，即为全胜，在比赛中得 2 分。"
             ]
         }
     },
     "cube": {
-        "stake": "本局赌注：{n} 分 | 本局赌注：{n} 分 | 本局赌注：{n} 分",
+        "stake": "本局计 {n} 分 | 本局计 {n} 分 | 本局计 {n} 分",
         "crawford": "克劳福德局：不能加倍",
         "label": "加倍骰：{value}",
-        "double": "把赌注加倍到 {value}",
-        "waiting": "等待 {name} 接受或拒绝",
+        "double": "将本局分值加倍至 {value}",
+        "waiting": "等待 {name} 接受或拒绝加倍",
         "offered": "{name} 加倍到 {value}",
         "offer": {
-            "title": "把赌注加倍到 {value}？",
-            "take": "如果 {name} 接受，这一局值 {n} 分，加倍骰归 {name}：下一次只有 {name} 能加倍。 | 如果 {name} 接受，这一局值 {n} 分，加倍骰归 {name}：下一次只有 {name} 能加倍。 | 如果 {name} 接受，这一局值 {n} 分，加倍骰归 {name}：下一次只有 {name} 能加倍。",
-            "drop": "如果对方拒绝，你立刻赢下这一局，得 {n} 分。 | 如果对方拒绝，你立刻赢下这一局，得 {n} 分。 | 如果对方拒绝，你立刻赢下这一局，得 {n} 分。",
+            "title": "将本局分值加倍至 {value}？",
+            "take": "若 {name} 接受，本局计 {n} 分，且加倍骰归对方所有，下一次只有对方能提出加倍。 | 若 {name} 接受，本局计 {n} 分，且加倍骰归对方所有，下一次只有对方能提出加倍。 | 若 {name} 接受，本局计 {n} 分，且加倍骰归对方所有，下一次只有对方能提出加倍。",
+            "drop": "若对方拒绝，你将立即赢下本局，得 {n} 分。 | 若对方拒绝，你将立即赢下本局，得 {n} 分。 | 若对方拒绝，你将立即赢下本局，得 {n} 分。",
             "confirm": "加倍到 {value}",
             "cancel": "先不了"
         },
         "answer": {
-            "take": "接受：按 {n} 分继续。加倍骰归你。 | 接受：按 {n} 分继续。加倍骰归你。 | 接受：按 {n} 分继续。加倍骰归你。",
-            "drop": "拒绝：放弃这一局。{name} 得 {n} 分。 | 拒绝：放弃这一局。{name} 得 {n} 分。 | 拒绝：放弃这一局。{name} 得 {n} 分。",
+            "take": "接受：按 {n} 分继续对局，加倍骰归你所有。 | 接受：按 {n} 分继续对局，加倍骰归你所有。 | 接受：按 {n} 分继续对局，加倍骰归你所有。",
+            "drop": "拒绝：放弃本局，{name} 得 {n} 分。 | 拒绝：放弃本局，{name} 得 {n} 分。 | 拒绝：放弃本局，{name} 得 {n} 分。",
             "takeButton": "接受",
             "dropButton": "拒绝",
             "match": {
-                "takeBothAt": "接受：赢了你到 {own} / {total}；输了 {name} 到 {other} / {total}。",
-                "takeYouWin": "接受：赢了你拿下比赛；输了 {name} 到 {other} / {total}。",
-                "takeNameWins": "接受：赢了你到 {own} / {total}；输了 {name} 拿下比赛。",
+                "takeBothAt": "接受：获胜后你将达到 {own} / {total} 分；落败后 {name} 将达到 {other} / {total} 分。",
+                "takeYouWin": "接受：获胜即可赢得比赛；落败后 {name} 将达到 {other} / {total} 分。",
+                "takeNameWins": "接受：获胜后你将达到 {own} / {total} 分；落败则 {name} 赢得比赛。",
                 "takeEither": "接受：谁赢下这一局，谁就赢得比赛。",
-                "dropAt": "拒绝：{name} 到 {other} / {total}。",
+                "dropAt": "拒绝：{name} 将达到 {other} / {total} 分。",
                 "dropWins": "拒绝：{name} 赢得比赛。"
             }
         }
