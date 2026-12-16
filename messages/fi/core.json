@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Finnish",
         "rtl": false,
-        "total": 4226,
+        "total": 4453,
         "missing": 0
     },
     "error": {
@@ -553,6 +553,16 @@
             "name": "Backgammon",
             "title": "Backgammon netissä | Pelaa ilmaiseksi kavereiden kanssa",
             "description": "Klassinen backgammon kahdelle: vie viisitoista nappulaasi kotiin ja pois laudalta, lyö yksinäisiä nappuloita ja pelaa yksittäisiä pelejä tai otteluita."
+        },
+        "SKETCH_SHOWDOWN": {
+            "name": "Sketch Showdown",
+            "title": "Sketch Showdown | Ilmainen piirtopeli kaverien kanssa",
+            "description": "Piirrä vuorollasi salainen sana, kun muut kilpailevat siitä, kuka arvaa sen ensin. Mitä nopeammin arvaat, sitä enemmän pisteitä saat, ja piirtäjä saa pisteitä jokaisesta pelaajasta, joka arvaa oikein."
+        },
+        "SKETCH_SABOTAGE": {
+            "name": "Sketch Sabotage",
+            "title": "Sketch Sabotage | Piirustuspeli netissä kavereiden kanssa",
+            "description": "Ilmainen nettiversio A Fake Artist Goes to New York -pelistä. Jokainen lisää pari viivaa samaan piirrokseen, mutta sabotoija ei ole nähnyt sanaa ja joutuu bluffaamaan. Etsi sabotoija ja äänestä häntä."
         }
     },
     "chat": {
@@ -891,7 +901,8 @@
         "bombs": "{n} pommia | {n} pommi | {n} pommia",
         "tricks": "{n} tikkiä | {n} tikki | {n} tikkiä",
         "dailyPlayed": "{n} pelannut | {n} pelannut | {n} pelannut",
-        "dailyStreakInARow": "{n} päivää putkeen | {n} päivä putkeen | {n} päivää putkeen"
+        "dailyStreakInARow": "{n} päivää putkeen | {n} päivä putkeen | {n} päivää putkeen",
+        "rounds": "{n} kierrosta | {n} kierros | {n} kierrosta"
     },
     "articles": {
         "title": "Artikkelit"
@@ -1256,6 +1267,13 @@
             "waiting": "Odotetaan isännän aloittavan ottelun",
             "aloneInRematch": "Olet täällä yksin. Vastustajasi eivät ole vielä liittyneet uusintaotteluun. | Olet täällä yksin. Vastustajasi ei ole vielä liittynyt uusintaotteluun. | Olet täällä yksin. Vastustajasi eivät ole vielä liittyneet uusintaotteluun.",
             "startAlone": "Aloita Yksin"
+        },
+        "voiceChat": {
+            "title": "Parhaimmillaan äänipuhelussa",
+            "body": {
+                "TUNED_IN": "Tuned In on puhepeli. Se on hauskimmillaan äänipuhelussa tai samassa huoneessa, jossa voitte pohtia jokaista arvausta yhdessä.",
+                "SKETCH_SABOTAGE": "Sketch Sabotage on puhepeli. Se on hauskimmillaan äänipuhelussa tai samassa huoneessa, jossa voitte väitellä siitä, kuka on sabotoija."
+            }
         },
         "browser": {
             "list": "Selaa otteluita",
@@ -1723,11 +1741,20 @@
             "continue": {
                 "title": "Tallenna tai kirjaudu sisään",
                 "description": "Syötä sähköpostiosoitteesi. Jos olet uusi, tallennamme käyttäjän {name}. Jos olet käynyt täällä ennen, kirjaamme sinut sisään.",
-                "loginTitle": "Kirjaudu sisään",
-                "loginDescription": "Ei salasanaa. Lähetämme sinulle koodin sähköpostiin.",
+                "loginTitle": "Kirjaudu tilillesi",
+                "loginDescription": "Pelaajille, jotka ovat tallentaneet Bloobin aiemmin. Lähetämme sinulle koodin sähköpostiin, ei salasanaa.",
                 "note": "Ei salasanaa. Käytämme sähköpostiosoitettasi vain sisäänkirjautumiseen.",
                 "send": "Lähetä minulle koodi",
-                "discord": "Jatka Discordilla"
+                "discord": "Jatka Discordilla",
+                "newHere": "Uusi täällä? Et tarvitse tiliä."
+            },
+            "noAccount": {
+                "title": "Tällä sähköpostilla ei ole tiliä",
+                "description": "Ei haittaa, et tarvitse tiliä pelaamiseen. Edistymisesi pysyy tällä laitteella, ja voit tallentaa sen sähköpostilla, kun olet {level}.",
+                "saveDescription": "Et tarvitse tiliä pelaamiseen. Haluatko tallentaa käyttäjän {name} tällä sähköpostilla, jotta voit pelata millä laitteella tahansa?",
+                "save": "Tallenna käyttäjä {name} tällä sähköpostilla",
+                "justPlay": "Pelaa suoraan",
+                "tryAnother": "Kokeile toista sähköpostia"
             },
             "code": {
                 "title": "Tarkista sähköpostisi",
@@ -2038,7 +2065,10 @@
             "shuffle": "Arvo uusi tyyli",
             "moreLooks": "Lisää tyylejä",
             "haveAccount": "Kirjaudu sisään",
-            "titleShort": "Tervetuloa!"
+            "titleShort": "Tervetuloa!",
+            "playNow": "Pelaa nyt",
+            "noAccountNeeded": "Tiliä ei tarvita. Edistymisesi pysyy tällä laitteella.",
+            "playedBefore": "Pelannut ennenkin? Kirjaudu"
         }
     },
     "archipelago": {
@@ -2049,5 +2079,39 @@
             "noSignal": "Ei signaalia! Antenna auttaisi."
         },
         "backToArchipelago": "Takaisin Archipelagoon"
+    },
+    "drawingBoard": {
+        "tools": "Piirtotyökalut",
+        "pen": "Kynä",
+        "fill": "Täyttö",
+        "eraser": "Pyyhekumi",
+        "size": "Siveltimen koko {size}",
+        "undo": "Kumoa",
+        "redo": "Tee uudelleen",
+        "clear": "Tyhjennä paperi",
+        "paper": "Piirustuspaperi",
+        "colors": "Värit",
+        "color": {
+            "0": "Laivastonsininen",
+            "1": "Musta",
+            "2": "Valkoinen",
+            "3": "Harmaa",
+            "4": "Punainen",
+            "5": "Vaaleanpunainen",
+            "6": "Oranssi",
+            "7": "Keltainen",
+            "8": "Ruskea",
+            "9": "Vihreä",
+            "10": "Sinivihreä",
+            "11": "Turkoosi",
+            "12": "Sininen",
+            "13": "Tummansininen",
+            "14": "Violetti",
+            "15": "Pinkki"
+        }
+    },
+    "howToPlay": {
+        "next": "Seuraava",
+        "previous": "Edellinen"
     }
 }

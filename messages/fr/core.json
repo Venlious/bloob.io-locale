@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal French",
         "rtl": false,
-        "total": 4226,
+        "total": 4453,
         "missing": 0
     },
     "error": {
@@ -553,6 +553,16 @@
             "name": "Backgammon",
             "title": "Backgammon en ligne | Gratuit avec des amis",
             "description": "Backgammon classique à deux : ramène tes quinze dames et sors-les du plateau, frappe les dames isolées et joue une partie ou un match."
+        },
+        "SKETCH_SHOWDOWN": {
+            "name": "Sketch Showdown",
+            "title": "Sketch Showdown | Pictionary en ligne | Multijoueur",
+            "description": "Chacun son tour, dessine un mot secret pendant que les autres se dépêchent de le deviner. Plus tu devines vite, plus tu marques de points, et celui qui dessine marque pour chaque joueur qui trouve."
+        },
+        "SKETCH_SABOTAGE": {
+            "name": "Sketch Sabotage",
+            "title": "Jouez à Sketch Sabotage | Jeu de Dessin en Ligne",
+            "description": "Une version gratuite en ligne de A Fake Artist Goes to New York. Chacun ajoute quelques traits au même dessin, mais le saboteur n'a pas vu le mot et doit bluffer. Trouve le saboteur et vote pour lui."
         }
     },
     "chat": {
@@ -891,7 +901,8 @@
         "bombs": "{n} bombes | {n} bombe | {n} bombes",
         "tricks": "{n} plis | {n} pli | {n} plis",
         "dailyPlayed": "{n} joueurs | {n} joueur | {n} joueurs",
-        "dailyStreakInARow": "{n} jours d’affilée | {n} jour d’affilée | {n} jours d’affilée"
+        "dailyStreakInARow": "{n} jours d'affilée | {n} jour d'affilée | {n} jours d'affilée",
+        "rounds": "{n} manches | {n} manche | {n} manches"
     },
     "articles": {
         "title": "Articles"
@@ -1257,6 +1268,13 @@
             "aloneInRematch": "Tu es seul ici. Tes adversaires n'ont pas encore rejoint la revanche. | Tu es seul ici. Ton adversaire n'a pas encore rejoint la revanche. | Tu es seul ici. Tes adversaires n'ont pas encore rejoint la revanche.",
             "startAlone": "Commencer seul"
         },
+        "voiceChat": {
+            "title": "Mieux en appel vocal",
+            "body": {
+                "TUNED_IN": "Tuned In est un jeu où l'on parle. C'est plus amusant en appel vocal ou dans la même pièce, pour discuter ensemble de chaque proposition.",
+                "SKETCH_SABOTAGE": "Sketch Sabotage est un jeu où l'on parle. C'est plus amusant en appel vocal ou dans la même pièce, pour débattre de qui est le saboteur."
+            }
+        },
         "browser": {
             "list": "Parcourir les parties",
             "available": "Parties disponibles",
@@ -1438,20 +1456,20 @@
             "anonymous": "Un joueur",
             "resumed": "Repris",
             "resumedNote": "Repris après une interruption. Le chrono s'arrête tant qu'un essai est mis de côté.",
-            "longestYet": "Ta plus longue jusqu’ici",
+            "longestYet": "Ta plus longue jusqu'ici",
             "backTomorrow": "Reviens demain pour le n° {number}",
             "playedCounts": "Jouer compte, ta série continue",
             "fullBoard": "Classement complet",
             "longest": "Plus longue : {n}",
             "clearedDays": "{cleared} terminés sur {played}",
-            "empty": "Personne n’y a encore joué.",
-            "emptyFriends": "Aucun de tes amis n’y a encore joué.",
+            "empty": "Personne n'y a encore joué.",
+            "emptyFriends": "Aucun de tes amis n'y a encore joué.",
             "shareTitle": "Bloob.io Défi du jour · {game} · N° {number}",
             "shareLine": "{title} : {result}",
             "results": "Résultats du défi du jour",
             "error": {
                 "played": "Tu as déjà joué au défi du jour. Reviens demain pour un nouveau !",
-                "unavailable": "Le défi du jour n’est pas encore prêt. Réessaie dans un instant !"
+                "unavailable": "Le défi du jour n'est pas encore prêt. Réessaie dans un instant !"
             },
             "played": "Joué",
             "underWayShort": "En cours",
@@ -1723,11 +1741,20 @@
             "continue": {
                 "title": "Sauvegarder ou se connecter",
                 "description": "Entre ton adresse email. Si tu es nouveau, on sauvegarde {name}. Si tu es déjà venu, on te connecte.",
-                "loginTitle": "Se connecter",
-                "loginDescription": "Pas de mot de passe. On t'envoie un code par e-mail.",
+                "loginTitle": "Connecte-toi à ton compte",
+                "loginDescription": "Si tu as déjà sauvegardé un Bloob. On t'envoie un code par e-mail, pas de mot de passe.",
                 "note": "Pas de mot de passe. On utilise ton email uniquement pour te connecter.",
                 "send": "Envoie-moi un code",
-                "discord": "Continuer avec Discord"
+                "discord": "Continuer avec Discord",
+                "newHere": "Première visite ? Pas besoin de compte."
+            },
+            "noAccount": {
+                "title": "Aucun compte avec cet email",
+                "description": "Pas de souci, tu n'en as pas besoin pour jouer. Ta progression est gardée sur cet appareil, et tu peux la sauvegarder avec un email à partir de {level}.",
+                "saveDescription": "Tu n'en as pas besoin pour jouer. Tu veux sauvegarder {name} avec cet email pour jouer sur n'importe quel appareil ?",
+                "save": "Sauvegarder {name} avec cet email",
+                "justPlay": "Jouer direct",
+                "tryAnother": "Essayer un autre email"
             },
             "code": {
                 "title": "Vérifie tes emails",
@@ -1986,10 +2013,10 @@
             "notPaused": "Ce tournoi n'est pas en pause.",
             "locked": "D'autres joueurs ont rejoint, donc les paramètres sont verrouillés. Pour les changer, annule ce tournoi et crées-en un nouveau.",
             "name": "Le nom d'un tournoi doit faire entre 3 et 40 caractères.",
-            "nameBanned": "Ce nom n’est pas autorisé. Choisis-en un autre.",
+            "nameBanned": "Ce nom n'est pas autorisé. Choisis-en un autre.",
             "startTooSoon": "Choisis un début dans au moins 5 minutes.",
-            "startTooLate": "Un tournoi ne peut pas être programmé plus de deux semaines à l’avance.",
-            "hostLimit": "Tu organises déjà un tournoi. Annule-le ou attends qu’il se termine avant d’en créer un autre.",
+            "startTooLate": "Un tournoi ne peut pas être programmé plus de deux semaines à l'avance.",
+            "hostLimit": "Tu organises déjà un tournoi. Annule-le ou attends qu'il se termine avant d'en créer un autre.",
             "serverFull": "Le serveur fait déjà tourner autant de tournois que possible.",
             "elsewhere": "Tu participes déjà à {name}. Quitte-le d'abord pour jouer dans celui-ci.",
             "busyWaiting": "Tu es dans {name}, qui commence dans quelques minutes. Retire-toi d'abord si tu veux une autre partie."
@@ -2038,7 +2065,10 @@
             "shuffle": "Mélanger ton look",
             "moreLooks": "Plus de looks",
             "haveAccount": "Se connecter",
-            "titleShort": "Bienvenue !"
+            "titleShort": "Bienvenue !",
+            "playNow": "Jouer maintenant",
+            "noAccountNeeded": "Pas besoin de compte. Ta progression est gardée sur cet appareil.",
+            "playedBefore": "Déjà joué ? Connecte-toi"
         }
     },
     "archipelago": {
@@ -2049,5 +2079,39 @@
             "noSignal": "Pas de signal ! Une Antenna aiderait."
         },
         "backToArchipelago": "Retour à Archipelago"
+    },
+    "drawingBoard": {
+        "tools": "Outils de dessin",
+        "pen": "Crayon",
+        "fill": "Remplissage",
+        "eraser": "Gomme",
+        "size": "Taille du pinceau {size}",
+        "undo": "Annuler",
+        "redo": "Rétablir",
+        "clear": "Effacer la feuille",
+        "paper": "Feuille de dessin",
+        "colors": "Couleurs",
+        "color": {
+            "0": "Bleu marine",
+            "1": "Noir",
+            "2": "Blanc",
+            "3": "Gris",
+            "4": "Rouge",
+            "5": "Rose",
+            "6": "Orange",
+            "7": "Jaune",
+            "8": "Marron",
+            "9": "Vert",
+            "10": "Bleu canard",
+            "11": "Turquoise",
+            "12": "Bleu",
+            "13": "Bleu foncé",
+            "14": "Violet",
+            "15": "Rose vif"
+        }
+    },
+    "howToPlay": {
+        "next": "Suivant",
+        "previous": "Précédent"
     }
 }
