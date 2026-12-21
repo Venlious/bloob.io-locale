@@ -2,7 +2,7 @@
     "options": {
         "consensus": {
             "title": "Wspólny wskaźnik",
-            "help": "Kiedy to włączone, zespół lub grupa kooperacyjna dzieli się jednym wskaźnikiem, który wszyscy poruszają razem — gdziekolwiek on się skończy, to jest odpowiedź. Kiedy to wyłączone, każdy gracz ma swój własny wskaźnik, a odpowiedź zespołu to średnia z końcowych pozycji wszystkich."
+            "help": "Gdy to włączone, drużyna lub grupa w co-opie przesuwa jeden wspólny wskaźnik, a odpowiedzią jest miejsce, w którym się zatrzyma. Gdy to wyłączone, każdy gracz ma własny wskaźnik, a odpowiedź drużyny to średnia końcowych pozycji wszystkich graczy."
         },
         "winAmountRounds": {
             "title": "Rundy",
@@ -13,104 +13,106 @@
         },
         "revealTime": {
             "title": "Czas wyświetlania wyników",
-            "help": "Jak długo wyniki są pokazywane po ujawnieniu każdej wskazówki?"
+            "help": "Jak długo wyniki są pokazywane po odkryciu każdej wskazówki."
         },
         "promptSelection": {
-            "title": "Wybór promptów",
-            "help": "Gdy to jest włączone, gracze wybierają z 3 różnych spektrów w każdej rundzie, zamiast dostawać jeden na stałe."
+            "title": "Wybór skali",
+            "help": "Gdy to włączone, w każdej rundzie gracze wybierają jedną z 3 różnych skal, zamiast dostawać przydzieloną."
         },
         "stepScoring": {
-            "title": "Punkty za kroki",
+            "title": "Punktacja progowa",
             "help": "Gdy włączone, punkty są przyznawane w stałych przedziałach (75/50/25) w zależności od odległości od celu, zamiast płynnie się skalować."
         },
         "authorPoints": {
-            "title": "Bonus za Podpowiedzi",
-            "help": "Kiedy włączone, osoba dająca wskazówki dostaje połowę średnich punktów, które zdobywają zgadujący na podstawie jej wskazówki, zaokrąglone w dół. Tylko w trybie solo."
+            "title": "Bonus za wskazówkę",
+            "help": "Gdy to włączone, autor wskazówki dostaje połowę średniej liczby punktów zdobytych przez zgadujących dzięki jego wskazówce, zaokrągloną w dół. Tylko w trybie Solo."
         },
         "visibility": {
-            "title": "Na żywo pozycje",
-            "help": "Kontroluje, kto może widzieć, gdzie inni się poruszają na spektrum w czasie rzeczywistym.",
+            "title": "Pozycje na żywo",
+            "help": "Określa, kto widzi na żywo, gdzie inni przesuwają wskaźnik na skali.",
             "data": {
                 "ALL": "Wszyscy",
                 "TEAM": "Tylko drużyna",
                 "PRIVATE": "Ukryte"
             },
             "description": {
-                "ALL": "Wszyscy gracze widzą na żywo pozycje innych na spektrum.",
-                "TEAM": "Gracze widzą tylko na żywo pozycje swoich kumpli z drużyny.",
-                "PRIVATE": "Nikt nie widzi, gdzie są inni na spektrum."
+                "ALL": "Wszyscy gracze widzą na żywo pozycje innych na skali.",
+                "TEAM": "Gracze widzą na żywo tylko pozycje kolegów z drużyny.",
+                "PRIVATE": "Nikt nie widzi, gdzie są inni na skali."
             }
         }
     },
     "presets": {
         "default": {
-            "title": "Przeciwko",
+            "title": "Starcie",
             "description": [
                 "Wszyscy przeciwko sobie",
-                "Punkty w zależności od tego, jak blisko jesteś swojego zgadnięcia"
+                "Im bliżej celu, tym więcej punktów"
             ]
         },
         "teams": {
             "title": "Drużyny",
             "description": [
                 "Rywalizuj w drużynach, które wybierzesz",
-                "Zgadywanie to średnia twojej drużyny"
+                "Odpowiedź to średnia drużyny"
             ]
         },
         "coopConsensus": {
             "title": "Klasyczny co-op",
             "description": [
-                "Działajcie razem jak jedna ekipa",
+                "Działajcie razem jak jedna drużyna",
                 "Przesuwajcie wspólny wskaźnik razem",
                 "Punkty zdobywa się w ustalonych przedziałach"
             ]
         },
         "coopDemocracy": {
-            "title": "Kooperatywa Demokracji",
+            "title": "Demokratyczny co-op",
             "description": [
-                "Działajcie razem jak jedna ekipa",
-                "Zgadywanie to średnia waszej drużyny"
+                "Działajcie razem jak jedna drużyna",
+                "Odpowiedź to średnia drużyny"
             ]
         }
     },
-    "help": {
-        "rules": {
-            "title": "Jak grać",
-            "description": [
-                "W każdej rundzie każdy gracz dostaje tajny cel na skali (np. Gorąco ← → Zimno) i pisze wskazówkę, nie używając słów z tej skali.",
-                "Potem wszyscy gracze zgadują, gdzie wskazówka ląduje w odniesieniu do wskazówek innych. Im bliżej zgadniesz, tym więcej punktów dostajesz."
-            ]
+    "howToPlay": {
+        "clue": {
+            "title": "Napisz wskazówkę",
+            "text": "Widzisz tajny cel na skali. Napisz wskazówkę, gdzie się znajduje, bez używania słów ze skali."
         },
-        "modes": {
-            "title": "Tryby gry",
-            "description": [
-                "Solo: Każdy zgaduje sam i zdobywa punkty indywidualnie.",
-                "Co-op: Cała ekipa dzieli się jednym wynikiem.",
-                "Team: Wybierz kolor drużyny w lobby; każda drużyna zdobywa punkty osobno."
-            ]
+        "guess": {
+            "title": "Zgadnij miejsce",
+            "text": "Przeczytaj wskazówkę innego gracza i przeciągnij swój wskaźnik tam, gdzie twoim zdaniem jest jego cel."
         },
-        "customize": {
-            "title": "Dostosuj zasady",
-            "description": [
-                "Dostosuj punkty, wskaźniki i inne w ustawieniach lobby. Ustawienia takie jak przełączenie na punktację opartą na krokach zamiast na odległości."
-            ]
+        "reveal": {
+            "title": "Bliżej to więcej",
+            "text": "Cel zostaje odkryty. Im bliżej jego środka jest wskaźnik, tym więcej punktów zdobywa."
+        },
+        "teams": {
+            "title": "Grajcie drużynowo",
+            "text": "W drużynach odpowiedź drużyny to średnia wskaźników jej graczy. W co-opie możecie też mieć jeden wspólny wskaźnik."
+        },
+        "demo": {
+            "left": "Gorące",
+            "right": "Zimne",
+            "pack": "Fizyczny",
+            "yourClue": "Zupa",
+            "miaClue": "Lawa"
         }
     },
     "info": {
         "multipleLanguages": {
             "title": "Wykryto wiele języków",
-            "description": "Zauważyliśmy, że gracze używają różnych języków. Żeby wszyscy rozumieli wskazówki, wybierz wszystkie języki, które znasz — jak tylko wszyscy będą mieli przynajmniej jeden wspólny, gra się zacznie.",
-            "leave": "Nie mogę brać udziału w żadnym z tych języków",
-            "leaveDescription": "Spoko, nie ma sprawy — żadne statystyki ani wygrane nie będą liczone, jeśli teraz wyjdziesz.",
-            "agreedTitle": "Jesteś gotowy!",
-            "agreedDescription": "Wszyscy się zgadzają, żeby używać {language} do swoich wskazówek!"
+            "description": "Zauważyliśmy, że gracze używają różnych języków. Żeby wszyscy rozumieli wskazówki, wybierz wszystkie języki, które znasz. Gra zacznie się, gdy wszyscy będą mieli co najmniej jeden wspólny.",
+            "leave": "Nie mogę grać w żadnym z tych języków",
+            "leaveDescription": "Nie ma sprawy. Jeśli teraz wyjdziesz, nikomu nie zostaną zapisane statystyki ani wygrane.",
+            "agreedTitle": "Wszystko gotowe!",
+            "agreedDescription": "Wszyscy zgodzili się pisać wskazówki w języku: {language}!"
         },
         "cluePicking": {
             "title": "Napisz swoją wskazówkę",
-            "description": "Trzymaj swoją wskazówkę nieco ogólną, ale trafną — inni będą jej używać, żeby zgadnąć, gdzie jesteś na skali."
+            "description": "Niech wskazówka będzie ogólna, ale trafna, bo inni będą z niej zgadywać twoją pozycję."
         },
-        "clueOther": "Podpowiedź {name}",
-        "clueSelf": "Twoja podpowiedź",
+        "clueOther": "Wskazówka {name}",
+        "clueSelf": "Twoja wskazówka",
         "stayQuietHint": "Nie dawaj żadnych dodatkowych wskazówek, gdy inni zgadują!",
         "tunedInWinThreshold": "Zdobądźcie razem przynajmniej {threshold} punktów, żeby wygrać!"
     }

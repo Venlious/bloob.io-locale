@@ -2,49 +2,49 @@
     "options": {
         "consensus": {
             "title": "Delad indikator",
-            "help": "När det är aktiverat delar laget eller co-op gruppen en enda indikator som alla rör sig tillsammans med — vart den hamnar är svaret. När det är avaktiverat har varje spelare sin egen indikator, och lagets svar är medelvärdet av allas slutposition."
+            "help": "När det är aktiverat delar laget eller co-op-gruppen en enda indikator som alla flyttar tillsammans, och där den hamnar är svaret. När det är avaktiverat har varje spelare sin egen indikator, och lagets svar är medelvärdet av allas slutpositioner."
         },
         "winAmountRounds": {
             "title": "Omgångar",
             "help": "Hur många rundor matchen varar. Auto anpassar antalet rundor beroende på hur många spelare som är med: 4 rundor för 2 spelare, 3 för 3-4, 2 för 5-6, och 1 för 7 eller fler."
         },
         "pickingTime": {
-            "title": "Ledtråds skrivtid"
+            "title": "Tid att skriva ledtråd"
         },
         "revealTime": {
             "title": "Resultatvisningstid",
-            "help": "Hur länge resultaten visas efter att varje ledtråd avslöjas."
+            "help": "Hur länge resultaten visas efter att varje ledtråd har avslöjats."
         },
         "promptSelection": {
-            "title": "Val av promptar",
-            "help": "När det är aktiverat får spelarna välja mellan 3 olika spektrum varje runda istället för att få ett tilldelat."
+            "title": "Val av skala",
+            "help": "När det är aktiverat får spelarna välja mellan 3 olika skalor varje runda i stället för att få en tilldelad."
         },
         "stepScoring": {
             "title": "Stegpoäng",
-            "help": "När det är aktiverat, får man poäng i fasta band (75/50/25) beroende på avståndet till målet istället för att det ska skala jämnt."
+            "help": "När det är aktiverat får man poäng i fasta steg (75/50/25) beroende på avståndet till målet, i stället för att poängen ökar jämnt."
         },
         "authorPoints": {
             "title": "Ledtrådsbonus",
-            "help": "När det är aktiverat, får den som ger ledtrådar hälften av de genomsnittliga poängen som gissarna får från deras ledtråd, avrundat neråt. Endast i solo-läge."
+            "help": "När det är aktiverat får den som ger ledtråden hälften av de genomsnittliga poäng som gissarna får på ledtråden, avrundat nedåt. Endast i solo-läge."
         },
         "visibility": {
-            "title": "Live-lägen",
-            "help": "Kontrollerar vem som kan se var andra rör sig på spektrumet i realtid.",
+            "title": "Live-positioner",
+            "help": "Styr vem som kan se var andra rör sig på skalan i realtid.",
             "data": {
                 "ALL": "Alla",
                 "TEAM": "Bara laget",
                 "PRIVATE": "Dold"
             },
             "description": {
-                "ALL": "Alla spelare ser varandras live-positioner på spektrumet.",
+                "ALL": "Alla spelare ser varandras live-positioner på skalan.",
                 "TEAM": "Spelare ser bara sina lagkamraters live-positioner.",
-                "PRIVATE": "Ingen kan se var andra är på spektrumet."
+                "PRIVATE": "Ingen kan se var andra är på skalan."
             }
         }
     },
     "presets": {
         "default": {
-            "title": "Mot",
+            "title": "Mot varandra",
             "description": [
                 "Alla mot alla",
                 "Poäng baserat på hur nära din gissning är"
@@ -54,64 +54,66 @@
             "title": "Lag",
             "description": [
                 "Tävla i lag du väljer",
-                "Gissningen är medelvärdet av ditt lag"
+                "Gissningen är lagets medelvärde"
             ]
         },
         "coopConsensus": {
             "title": "Klassisk Co-op",
             "description": [
-                "Jobba tillsammans som ett team",
+                "Jobba tillsammans som ett lag",
                 "Flytta en gemensam indikator tillsammans",
-                "Poäng delas ut i fasta band"
+                "Poäng delas ut i fasta steg"
             ]
         },
         "coopDemocracy": {
-            "title": "Demokratikollektiv",
+            "title": "Demokratisk Co-op",
             "description": [
-                "Jobba tillsammans som ett team",
-                "Gissningen är snittet av ditt team"
+                "Jobba tillsammans som ett lag",
+                "Gissningen är lagets medelvärde"
             ]
         }
     },
-    "help": {
-        "rules": {
-            "title": "Hur man spelar",
-            "description": [
-                "Varje runda får varje spelare ett hemligt mål på en skala (typ. Het ← → Kall) och skriver en ledtråd som hintar om det, utan att använda orden från skalan.",
-                "Sen får alla spelare gissa var ledtråden hamnar för varandras ledtrådar. Ju närmare gissningen, desto fler poäng får du."
-            ]
+    "howToPlay": {
+        "clue": {
+            "title": "Skriv en ledtråd",
+            "text": "Du ser ett hemligt mål på en skala. Skriv en ledtråd om var det ligger, utan att använda skalans egna ord."
         },
-        "modes": {
-            "title": "Spellägen",
-            "description": [
-                "Solo: Alla gissar på egen hand och får poäng individuellt.",
-                "Co-op: Hela gänget delar på en poäng tillsammans.",
-                "Team: Välj en lagfärg i lobbyn; varje lag får poäng för sig."
-            ]
+        "guess": {
+            "title": "Gissa platsen",
+            "text": "Läs en annan spelares ledtråd och dra din indikator dit du tror att deras mål ligger."
         },
-        "customize": {
-            "title": "Anpassa Reglerna",
-            "description": [
-                "Justera poängsystemet, indikatorer och mer i lobbyns inställningar. Inställningar som att byta till steg-baserad poäng istället för distans-baserad."
-            ]
+        "reveal": {
+            "title": "Närmare ger mer",
+            "text": "Målet avslöjas. Ju närmare mitten en indikator är, desto fler poäng ger den."
+        },
+        "teams": {
+            "title": "Spela som lag",
+            "text": "I lag är gissningen medelvärdet av lagets indikatorer. I co-op kan ni också dela på en indikator."
+        },
+        "demo": {
+            "left": "Varm",
+            "right": "Kall",
+            "pack": "Fysisk",
+            "yourClue": "Soppa",
+            "miaClue": "Lava"
         }
     },
     "info": {
         "multipleLanguages": {
             "title": "Flera språk upptäckta",
-            "description": "Vi har märkt att spelare använder olika språk. För att alla ska förstå ledtrådarna, välj alla språk du förstår — när alla har minst ett gemensamt, så börjar spelet.",
+            "description": "Vi har märkt att spelarna använder olika språk. Välj alla språk du förstår, så att alla förstår ledtrådarna. Spelet börjar när alla har minst ett språk gemensamt.",
             "leave": "Jag kan inte delta på något av de här språken",
-            "leaveDescription": "Det är helt okej — inga statistik eller vinster kommer att registreras för någon om du lämnar nu.",
+            "leaveDescription": "Det är helt okej. Om du lämnar nu registreras ingen statistik och inga vinster för någon.",
             "agreedTitle": "Du är redo!",
             "agreedDescription": "Alla är överens om att använda {language} för sina ledtrådar!"
         },
         "cluePicking": {
             "title": "Skriv din ledtråd",
-            "description": "Håll din ledtråd vag men träffsäker — andra kommer använda den för att gissa din position."
+            "description": "Håll din ledtråd vag men träffsäker, eftersom de andra använder den för att gissa var ditt mål är."
         },
-        "clueOther": "{name}'s ledtråd",
+        "clueOther": "Ledtråd från {name}",
         "clueSelf": "Din ledtråd",
         "stayQuietHint": "Ge inga extra ledtrådar medan andra gissar!",
-        "tunedInWinThreshold": "Skaffa minst {threshold} poäng tillsammans för att vinna!"
+        "tunedInWinThreshold": "Få minst {threshold} poäng tillsammans för att vinna!"
     }
 }

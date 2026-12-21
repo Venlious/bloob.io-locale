@@ -2,7 +2,7 @@
     "options": {
         "consensus": {
             "title": "Shared Indicator",
-            "help": "When enabled, the team or co-op group shares a single indicator that everyone moves together — wherever it ends up is the answer. When disabled, each player has their own indicator, and the team's answer is the average of everyone's final position."
+            "help": "When enabled, the team or co-op group shares a single indicator that everyone moves together, and wherever it ends up is the answer. When disabled, each player has their own indicator, and the team's answer is the average of everyone's final positions."
         },
         "winAmountRounds": {
             "title": "Rounds",
@@ -16,8 +16,8 @@
             "help": "How long the results are shown after each clue is revealed."
         },
         "promptSelection": {
-            "title": "Prompt Selection",
-            "help": "When enabled, players choose from 3 different spectrums each round instead of being assigned one."
+            "title": "Scale Selection",
+            "help": "When enabled, players choose from 3 different scales each round instead of being assigned one."
         },
         "stepScoring": {
             "title": "Step Scoring",
@@ -29,16 +29,16 @@
         },
         "visibility": {
             "title": "Live Positions",
-            "help": "Controls who can see where others are moving on the spectrum in real-time.",
+            "help": "Controls who can see where others are moving on the scale in real time.",
             "data": {
                 "ALL": "Everyone",
                 "TEAM": "Team only",
                 "PRIVATE": "Hidden"
             },
             "description": {
-                "ALL": "All players see each other's live position on the spectrum.",
+                "ALL": "All players see each other's live position on the scale.",
                 "TEAM": "Players only see their teammates' live positions.",
-                "PRIVATE": "No one can see where others are on the spectrum."
+                "PRIVATE": "No one can see where others are on the scale."
             }
         }
     },
@@ -73,41 +73,43 @@
             ]
         }
     },
-    "help": {
-        "rules": {
-            "title": "How to Play",
-            "description": [
-                "Each round, every player gets a secret target on a spectrum (e.g. Hot ← → Cold) and writes a clue hinting at it, without using the scale's own words.",
-                "All players then get to guess where the clue lands for each other's clues. The closer the guess, the more points you score."
-            ]
+    "howToPlay": {
+        "clue": {
+            "title": "Write a clue",
+            "text": "You see a secret target on a scale. Write a clue that hints where it is, without using the scale's own words."
         },
-        "modes": {
-            "title": "Game Modes",
-            "description": [
-                "Solo: Everyone guesses on their own and scores individually.",
-                "Co-op: The whole group shares one score together.",
-                "Team: Pick a team color in the lobby; each team scores separately."
-            ]
+        "guess": {
+            "title": "Guess the spot",
+            "text": "Read another player's clue and drag your indicator to where you think their target is."
         },
-        "customize": {
-            "title": "Customize the Rules",
-            "description": [
-                "Tweak scoring, indicators, and more in the lobby settings. Settings such as switching to step-based scoring instead of distance-based."
-            ]
+        "reveal": {
+            "title": "Closer scores more",
+            "text": "The target is revealed. The closer an indicator is to its middle, the more points it scores."
+        },
+        "teams": {
+            "title": "Play as a team",
+            "text": "In teams, a team's guess is the average of its indicators. In co-op you can also share one indicator."
+        },
+        "demo": {
+            "left": "Hot",
+            "right": "Cold",
+            "pack": "Physical",
+            "yourClue": "Soup",
+            "miaClue": "Lava"
         }
     },
     "info": {
         "multipleLanguages": {
             "title": "Multiple languages detected",
-            "description": "We noticed players using different languages. To ensure everyone understands the clues, select all the languages you understand — once everyone has at least one in common, the game will start.",
+            "description": "We noticed players using different languages. To make sure everyone understands the clues, select all the languages you understand, and the game starts once everyone has at least one in common.",
             "leave": "I can't participate in any of these languages",
-            "leaveDescription": "That's completely fine — no statistics or wins will be recorded for anyone if you leave now.",
+            "leaveDescription": "That's completely fine. If you leave now, no statistics or wins are recorded for anyone.",
             "agreedTitle": "You're all set!",
             "agreedDescription": "Everyone agrees to use {language} for their clues!"
         },
         "cluePicking": {
             "title": "Write your clue",
-            "description": "Keep your clue vague but accurate — others will use it to guess your position."
+            "description": "Keep your clue vague but accurate, since others will use it to guess your position."
         },
         "clueOther": "{name}'s clue",
         "clueSelf": "Your clue",
