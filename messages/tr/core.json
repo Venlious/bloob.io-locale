@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Turkish",
         "rtl": false,
-        "total": 4494,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Bu işlem tamamlanamadı. Bu sürekli oluyorsa sayfayı yenile.",
             "invalidEmail": "Geçersiz bir e-posta adresi verildi.",
             "invalidAction": "Geçersiz bir eylem türü \"{type}\" verildi.",
-            "maintenance": "Bakım modu aktifken bu işlemi gerçekleştiremezsin.",
+            "maintenance": "Yeni maçlar bir güncelleme için duraklatıldı. Yakında tekrar oynayabilirsin.",
             "missingArguments": "Bu işlem için gerekli argümanlar eksik.",
             "missingAction": "Bir işlem türü gerekiyor.",
             "cannotSelf": "Bu işlemi kendine yapamazsın.",
@@ -902,7 +902,14 @@
         "tricks": "{n} el | {n} el | {n} el",
         "dailyPlayed": "{n} kişi oynadı | {n} kişi oynadı | {n} kişi oynadı",
         "dailyStreakInARow": "Üst üste {n} gün | Üst üste {n} gün | Üst üste {n} gün",
-        "rounds": "{n} tur | {n} tur | {n} tur"
+        "rounds": "{n} tur | {n} tur | {n} tur",
+        "update": {
+            "matchFinish": "{n} dakika içinde yeniden başlıyor. Bu maçı hâlâ bitirebilirsin. | {n} dakika içinde yeniden başlıyor. Bu maçı hâlâ bitirebilirsin. | {n} dakika içinde yeniden başlıyor. Bu maçı hâlâ bitirebilirsin.",
+            "matchCutOff": "{n} dakika içinde yeniden başlıyor. Bu maç yarıda kesilebilir. | {n} dakika içinde yeniden başlıyor. Bu maç yarıda kesilebilir. | {n} dakika içinde yeniden başlıyor. Bu maç yarıda kesilebilir.",
+            "pausedBackIn": "Yeni maçlar bir güncelleme için duraklatıldı. Yaklaşık {n} dakika sonra geri döneceğiz. | Yeni maçlar bir güncelleme için duraklatıldı. Yaklaşık {n} dakika sonra geri döneceğiz. | Yeni maçlar bir güncelleme için duraklatıldı. Yaklaşık {n} dakika sonra geri döneceğiz.",
+            "restartsIn": "Bloob.io bir güncelleme için {n} dakika içinde yeniden başlayacak. | Bloob.io bir güncelleme için {n} dakika içinde yeniden başlayacak. | Bloob.io bir güncelleme için {n} dakika içinde yeniden başlayacak.",
+            "playAgainAfter": "Bloob.io {n} dakika içinde yeniden başlayacak. Hemen ardından tekrar oynayabilirsin, bu sayfa da kendiliğinden güncellenecek. | Bloob.io {n} dakika içinde yeniden başlayacak. Hemen ardından tekrar oynayabilirsin, bu sayfa da kendiliğinden güncellenecek. | Bloob.io {n} dakika içinde yeniden başlayacak. Hemen ardından tekrar oynayabilirsin, bu sayfa da kendiliğinden güncellenecek."
+        }
     },
     "articles": {
         "title": "Yazılar"
@@ -1065,7 +1072,6 @@
         "createAccount": "Hesap Oluştur",
         "unlinkMyAccount": "Hesabımın Bağlantısını Kaldır",
         "deleteMyAccount": "Hesabımı Sil",
-        "maintenance": "Bakım",
         "admin": "Yönetici",
         "nsfw": "Uygunsuz İçerik",
         "specificCards": "Belirli Kartlar",
@@ -1664,7 +1670,6 @@
         "unsavedChanges": "Kaydedilmemiş değişikliklerin var ve ilerlersen bunlar silinecek.",
         "accountDeletion": "Hesabını silmek geri alınamaz ve profilini, ilerlemeni ve istatistiklerini temizler.",
         "notMeWarning": "İlerlersen oturumun kapatılacak ve tüm cihazlarda oturumu kapatmanı sağlayan bir sayfaya yönlendirileceksin. Bundan sonra normalde olduğu gibi tekrar giriş yapabilirsin.",
-        "matchesDisabled": "Şu anda bir maça katılamaz veya oluşturamazsın",
         "fileUpload": "Tıkla ve göz at ya da dosyanı buraya sürükle",
         "fileUploadMore": "Buraya tıklayarak veya sürükleyerek daha fazla dosya ekle",
         "gameJoin": "{title} Maçına Katıl",
@@ -1879,12 +1884,12 @@
                 "processing": "Bağlantı kontrol ediliyor...",
                 "clientOffline": "Bağlantını kontrol et",
                 "serverOffline": "Sunucu kapalı",
-                "serverMaintenance": "Sunucu bakımı",
+                "serverMaintenance": "Bloob.io güncelleniyor",
                 "unknown": "Sorun bulunamadı"
             },
             "content": {
                 "clientOffline": "Görünüşe göre çevrimdışı gibisin. İnternet bağlantını kontrol et.",
-                "serverMaintenance": "Oyun sunucusu şu anda deneyimini geliştirmek için bakımda. Yakında geri dön!",
+                "serverMaintenance": "Bloob.io şu anda güncelleniyor. Yakında tekrar oynayabilirsin!",
                 "serverOffline": "Görünüşe göre oyun sunucusu beklenmedik bir şekilde çevrimdışı. Güncellemeler için durum sayfasını kontrol et. Her şeyi tekrar çevrimiçi hale getirmek için çalışıyoruz!",
                 "serverUnavailable": "Sunucu durumunu kontrol edemedik. Durumu manuel olarak kontrol etmeyi deneyebilirsin.",
                 "clientRestrictedNetwork": "Görünüşe göre kısıtlı bir ağdasın (okulda ya da işte gibi), bu da bağlantını etkileyebilir. Bir VPN kullanmayı ya da mobil veriye geçmeyi dene.",
@@ -1976,6 +1981,16 @@
             "connected": "Discord hesabın bağlı.",
             "notConnected": "Bağlı değil",
             "onlyWayIn": "Discord hesabın bağlı. Bağlantısını kesebilmek için bir e-posta adresi ekle."
+        },
+        "update": {
+            "paused": "Yeni maçlar bir güncelleme için duraklatıldı",
+            "playAgainSoon": "Yakında tekrar oynayabilirsin, bu sayfa da kendiliğinden güncellenecek.",
+            "botsOpen": "Botlara karşı hâlâ oynayabilirsin ama yeniden başlatma maçını yarıda kesebilir.",
+            "anyMoment": "Bloob.io bir güncelleme için birazdan yeniden başlayacak.",
+            "restarting": "Bloob.io yeniden başlıyor",
+            "keepOpen": "Bu genellikle uzun sürmez. Bu sayfayı açık tut, otomatik olarak yeniden bağlanacaksın.",
+            "tryingAgain": "Tekrar deneniyor...",
+            "matchEnded": "Bloob.io bir güncelleme için yeniden başladığından maçın sona erdi."
         }
     },
     "share": {

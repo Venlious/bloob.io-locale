@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Polish",
         "rtl": false,
-        "total": 4494,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Nie udało się wykonać tej akcji. Odśwież stronę, jeśli to się powtarza.",
             "invalidEmail": "Podano nieprawidłowy adres e-mail.",
             "invalidAction": "Podano nieprawidłowy typ działania \"{type}\".",
-            "maintenance": "Nie możesz wykonać tej akcji, gdy tryb konserwacji jest aktywny.",
+            "maintenance": "Nowe mecze są wstrzymane na czas aktualizacji. Wkrótce znów zagrasz.",
             "missingArguments": "Brakuje wymaganych argumentów dla tej akcji.",
             "missingAction": "Wymagany jest typ działania.",
             "cannotSelf": "Nie możesz wykonać tej akcji na sobie.",
@@ -902,7 +902,14 @@
         "tricks": "{n} lew | {n} lewa | {n} lew",
         "dailyPlayed": "Zagrało: {n} | Zagrał: {n} | Zagrało: {n}",
         "dailyStreakInARow": "{n} dni z rzędu | {n} dzień z rzędu | {n} dni z rzędu",
-        "rounds": "Rund: {n} | {n} runda | Rund: {n}"
+        "rounds": "Rund: {n} | {n} runda | Rund: {n}",
+        "update": {
+            "matchFinish": "Restart za {n} min. Możesz jeszcze dokończyć ten mecz. | Restart za {n} min. Możesz jeszcze dokończyć ten mecz. | Restart za {n} min. Możesz jeszcze dokończyć ten mecz.",
+            "matchCutOff": "Restart za {n} min. Ten mecz może zostać przerwany. | Restart za {n} min. Ten mecz może zostać przerwany. | Restart za {n} min. Ten mecz może zostać przerwany.",
+            "pausedBackIn": "Nowe mecze są wstrzymane na czas aktualizacji. Wracamy za około {n} min. | Nowe mecze są wstrzymane na czas aktualizacji. Wracamy za około {n} min. | Nowe mecze są wstrzymane na czas aktualizacji. Wracamy za około {n} min.",
+            "restartsIn": "Bloob.io uruchomi się ponownie za {n} min z powodu aktualizacji. | Bloob.io uruchomi się ponownie za {n} min z powodu aktualizacji. | Bloob.io uruchomi się ponownie za {n} min z powodu aktualizacji.",
+            "playAgainAfter": "Bloob.io uruchomi się ponownie za {n} min. Zaraz potem znów zagrasz, a ta strona odświeży się sama. | Bloob.io uruchomi się ponownie za {n} min. Zaraz potem znów zagrasz, a ta strona odświeży się sama. | Bloob.io uruchomi się ponownie za {n} min. Zaraz potem znów zagrasz, a ta strona odświeży się sama."
+        }
     },
     "articles": {
         "title": "Artykuły"
@@ -1065,7 +1072,6 @@
         "createAccount": "Utwórz Konto",
         "unlinkMyAccount": "Odłącz mój konto",
         "deleteMyAccount": "Usuń mój konto",
-        "maintenance": "Konserwacja",
         "admin": "Administrator",
         "nsfw": "NSFW",
         "specificCards": "Określone Karty",
@@ -1664,7 +1670,6 @@
         "unsavedChanges": "Masz niezapisane zmiany, które zostaną usunięte, jeśli będziesz kontynuować.",
         "accountDeletion": "Usunięcie twojego konta jest nieodwracalne i wyczyści twój profil, postępy i statystyki.",
         "notMeWarning": "Po dokonaniu tej operacji zostaniesz wylogowany i przekierowany na stronę, która pozwoli ci wylogować się ze wszystkich urządzeń. Po tym możesz zalogować się normalnie.",
-        "matchesDisabled": "Nie możesz teraz tworzyć ani dołączać do meczu.",
         "fileUpload": "Kliknij, aby przeglądać lub przeciągnij swoje pliki tutaj.",
         "fileUploadMore": "Dodaj więcej plików, przeciągając lub klikając tutaj.",
         "gameJoin": "Dołącz do meczu {title}",
@@ -1879,12 +1884,12 @@
                 "processing": "Sprawdzam połączenie...",
                 "clientOffline": "Sprawdź swoje połączenie",
                 "serverOffline": "Serwer jest offline",
-                "serverMaintenance": "Prace serwisowe na serwerze",
+                "serverMaintenance": "Trwa aktualizacja Bloob.io",
                 "unknown": "Nie znaleziono problemu"
             },
             "content": {
                 "clientOffline": "Wygląda na to, że jesteś offline. Sprawdź swoje połączenie z internetem.",
-                "serverMaintenance": "Serwer gry jest teraz w trakcie konserwacji, żeby poprawić Twoje doświadczenia. Wróć za chwilę!",
+                "serverMaintenance": "Trwa aktualizacja Bloob.io. Wkrótce znów zagrasz!",
                 "serverOffline": "Wygląda na to, że serwer gry niespodziewanie jest offline. Sprawdź stronę statusu po aktualizacje. Pracujemy nad tym, żeby wszystko wróciło do normy!",
                 "serverUnavailable": "Nie udało się sprawdzić statusu serwera. Możesz spróbować sprawdzić status ręcznie.",
                 "clientRestrictedNetwork": "Wygląda na to, że jesteś w ograniczonej sieci (jak w szkole czy w pracy), co może wpływać na Twoje połączenie. Spróbuj użyć VPN-a albo przełącz się na dane mobilne.",
@@ -1976,6 +1981,16 @@
             "connected": "Twoje konto Discord jest połączone.",
             "notConnected": "Nie połączono",
             "onlyWayIn": "Twoje konto Discord jest połączone. Dodaj adres e-mail, żeby móc je rozłączyć."
+        },
+        "update": {
+            "paused": "Nowe mecze są wstrzymane na czas aktualizacji",
+            "playAgainSoon": "Wkrótce znów zagrasz, a ta strona odświeży się sama.",
+            "botsOpen": "Nadal możesz grać z botami, ale restart może przerwać mecz.",
+            "anyMoment": "Bloob.io zaraz uruchomi się ponownie z powodu aktualizacji.",
+            "restarting": "Bloob.io uruchamia się ponownie",
+            "keepOpen": "Zwykle nie trwa to długo. Zostaw tę stronę otwartą, a połączenie wróci automatycznie.",
+            "tryingAgain": "Ponawiam próbę...",
+            "matchEnded": "Twój mecz się zakończył, bo Bloob.io uruchomiło się ponownie z powodu aktualizacji."
         }
     },
     "share": {

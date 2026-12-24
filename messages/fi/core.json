@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Finnish",
         "rtl": false,
-        "total": 4494,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Toimintoa ei voitu suorittaa. Päivitä sivu, jos tämä jatkuu.",
             "invalidEmail": "Annettu sähköpostiosoite on virheellinen.",
             "invalidAction": "Annettiin virheellinen toimintotyyppi \"{type}\".",
-            "maintenance": "Et voi suorittaa tätä toimintoa, kun huoltotila on käytössä.",
+            "maintenance": "Uudet ottelut ovat tauolla päivityksen takia. Pääset pian taas pelaamaan.",
             "missingArguments": "Tälle toiminnolle tarvittavat argumentit puuttuvat.",
             "missingAction": "Toimintotyyppi vaaditaan.",
             "cannotSelf": "Et voi suorittaa tätä toimintoa itsellesi.",
@@ -902,7 +902,14 @@
         "tricks": "{n} tikkiä | {n} tikki | {n} tikkiä",
         "dailyPlayed": "{n} pelannut | {n} pelannut | {n} pelannut",
         "dailyStreakInARow": "{n} päivää putkeen | {n} päivä putkeen | {n} päivää putkeen",
-        "rounds": "{n} kierrosta | {n} kierros | {n} kierrosta"
+        "rounds": "{n} kierrosta | {n} kierros | {n} kierrosta",
+        "update": {
+            "matchFinish": "Uudelleenkäynnistys {n} minuutin päästä. Ehdit vielä pelata tämän ottelun loppuun. | Uudelleenkäynnistys {n} minuutin päästä. Ehdit vielä pelata tämän ottelun loppuun. | Uudelleenkäynnistys {n} minuutin päästä. Ehdit vielä pelata tämän ottelun loppuun.",
+            "matchCutOff": "Uudelleenkäynnistys {n} minuutin päästä. Tämä ottelu voi katketa. | Uudelleenkäynnistys {n} minuutin päästä. Tämä ottelu voi katketa. | Uudelleenkäynnistys {n} minuutin päästä. Tämä ottelu voi katketa.",
+            "pausedBackIn": "Uudet ottelut ovat tauolla päivityksen takia. Jatketaan noin {n} minuutin päästä. | Uudet ottelut ovat tauolla päivityksen takia. Jatketaan noin {n} minuutin päästä. | Uudet ottelut ovat tauolla päivityksen takia. Jatketaan noin {n} minuutin päästä.",
+            "restartsIn": "Bloob.io käynnistyy uudelleen päivitystä varten {n} minuutin päästä. | Bloob.io käynnistyy uudelleen päivitystä varten {n} minuutin päästä. | Bloob.io käynnistyy uudelleen päivitystä varten {n} minuutin päästä.",
+            "playAgainAfter": "Bloob.io käynnistyy uudelleen {n} minuutin päästä. Pääset pelaamaan heti sen jälkeen, ja tämä sivu päivittyy itsestään. | Bloob.io käynnistyy uudelleen {n} minuutin päästä. Pääset pelaamaan heti sen jälkeen, ja tämä sivu päivittyy itsestään. | Bloob.io käynnistyy uudelleen {n} minuutin päästä. Pääset pelaamaan heti sen jälkeen, ja tämä sivu päivittyy itsestään."
+        }
     },
     "articles": {
         "title": "Artikkelit"
@@ -1065,7 +1072,6 @@
         "createAccount": "Luo tili",
         "unlinkMyAccount": "Irrota tili",
         "deleteMyAccount": "Poista tili",
-        "maintenance": "Huolto",
         "admin": "Ylläpito",
         "nsfw": "K18",
         "specificCards": "Tiettyjä Kortteja",
@@ -1664,7 +1670,6 @@
         "unsavedChanges": "Sinulla on tallentamattomia muutoksia, jotka poistuvat, jos jatkat.",
         "accountDeletion": "Tilisi poistaminen on peruuttamatonta ja se tyhjentää profiilisi, edistymisesi ja tilastosi.",
         "notMeWarning": "Jatkamalla kirjaudut ulos ja sinut ohjataan sivulle, joka mahdollistaa uloskirjautumisen kaikilla laitteilla. Tämän jälkeen voit kirjautua sisään normaalisti.",
-        "matchesDisabled": "Et voi luoda tai liittyä otteluun juuri nyt",
         "fileUpload": "Klikkaa selataksesi tai vedä tiedosto(t) tänne",
         "fileUploadMore": "Lisää tiedostoja vetämällä tai klikkaamalla tässä",
         "gameJoin": "Liity {title} otteluun",
@@ -1879,12 +1884,12 @@
                 "processing": "Yhdistetään...",
                 "clientOffline": "Tarkista sun yhteys",
                 "serverOffline": "Palvelin on offline",
-                "serverMaintenance": "Palvelimen huolto",
+                "serverMaintenance": "Bloob.io päivittyy",
                 "unknown": "Ei löytynyt ongelmia"
             },
             "content": {
                 "clientOffline": "Näyttää siltä, että oot offline. Tarkista sun nettiyhteys.",
-                "serverMaintenance": "Peliserveri on nyt huollossa, jotta sun kokemus paranisi. Tule takas pian!",
+                "serverMaintenance": "Bloob.io päivittyy juuri nyt. Pääset pian taas pelaamaan!",
                 "serverOffline": "Näyttää siltä, että peliserveri on yllättäen offline. Tarkista statussivulta päivitykset. Me yritetään saada hommat taas toimimaan!",
                 "serverUnavailable": "Emme pystyneet tarkistamaan serverin tilaa. Voit yrittää tarkistaa sen manuaalisesti.",
                 "clientRestrictedNetwork": "Näyttää siltä, että oot rajoitetulla verkolla (kuten koulussa tai töissä), mikä voi vaikuttaa sun yhteyteen. Kokeile VPN:ää tai vaihda mobiilidataan.",
@@ -1976,6 +1981,16 @@
             "connected": "Discord-tilisi on yhdistetty.",
             "notConnected": "Ei yhdistetty",
             "onlyWayIn": "Discord-tilisi on yhdistetty. Lisää sähköpostiosoite, jotta voit irrottaa sen."
+        },
+        "update": {
+            "paused": "Uudet ottelut ovat tauolla päivityksen takia",
+            "playAgainSoon": "Pääset pian taas pelaamaan, ja tämä sivu päivittyy itsestään.",
+            "botsOpen": "Voit yhä pelata botteja vastaan, mutta uudelleenkäynnistys voi katkaista ottelusi.",
+            "anyMoment": "Bloob.io käynnistyy kohta uudelleen päivitystä varten.",
+            "restarting": "Bloob.io käynnistyy uudelleen",
+            "keepOpen": "Tässä ei yleensä kestä kauan. Pidä tämä sivu auki, niin yhteys palautuu automaattisesti.",
+            "tryingAgain": "Yritetään uudelleen...",
+            "matchEnded": "Ottelusi päättyi, koska Bloob.io käynnistyi uudelleen päivitystä varten."
         }
     },
     "share": {

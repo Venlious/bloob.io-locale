@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal French",
         "rtl": false,
-        "total": 4494,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Cette action n'a pas pu être effectuée. Actualise la page si cela persiste.",
             "invalidEmail": "Une adresse e-mail invalide a été donnée.",
             "invalidAction": "Un action invalide de type \"{type}\" a été donnée.",
-            "maintenance": "Tu ne peux pas effectuer cette action pendant que le mode maintenance est actif.",
+            "maintenance": "Les nouveaux matchs sont en pause pour une mise à jour. Tu pourras bientôt rejouer.",
             "missingArguments": "Arguments nécessaires pour cette action manquants.",
             "missingAction": "Un type d'action est requis.",
             "cannotSelf": "Tu ne peux pas réaliser cette action sur toi-même.",
@@ -902,7 +902,14 @@
         "tricks": "{n} plis | {n} pli | {n} plis",
         "dailyPlayed": "{n} joueurs | {n} joueur | {n} joueurs",
         "dailyStreakInARow": "{n} jours d'affilée | {n} jour d'affilée | {n} jours d'affilée",
-        "rounds": "{n} manches | {n} manche | {n} manches"
+        "rounds": "{n} manches | {n} manche | {n} manches",
+        "update": {
+            "matchFinish": "Redémarrage dans {n} minutes. Tu peux encore finir ce match. | Redémarrage dans {n} minute. Tu peux encore finir ce match. | Redémarrage dans {n} minutes. Tu peux encore finir ce match.",
+            "matchCutOff": "Redémarrage dans {n} minutes. Ce match peut être interrompu. | Redémarrage dans {n} minute. Ce match peut être interrompu. | Redémarrage dans {n} minutes. Ce match peut être interrompu.",
+            "pausedBackIn": "Les nouveaux matchs sont en pause pour une mise à jour. Retour dans environ {n} minutes. | Les nouveaux matchs sont en pause pour une mise à jour. Retour dans environ {n} minute. | Les nouveaux matchs sont en pause pour une mise à jour. Retour dans environ {n} minutes.",
+            "restartsIn": "Bloob.io redémarre dans {n} minutes pour une mise à jour. | Bloob.io redémarre dans {n} minute pour une mise à jour. | Bloob.io redémarre dans {n} minutes pour une mise à jour.",
+            "playAgainAfter": "Bloob.io redémarre dans {n} minutes. Tu pourras rejouer juste après, et cette page se mettra à jour toute seule. | Bloob.io redémarre dans {n} minute. Tu pourras rejouer juste après, et cette page se mettra à jour toute seule. | Bloob.io redémarre dans {n} minutes. Tu pourras rejouer juste après, et cette page se mettra à jour toute seule."
+        }
     },
     "articles": {
         "title": "Articles"
@@ -1065,7 +1072,6 @@
         "createAccount": "Créer un Compte",
         "unlinkMyAccount": "Délier mon compte",
         "deleteMyAccount": "Supprimer mon compte",
-        "maintenance": "Maintenance",
         "admin": "Admin",
         "nsfw": "NSFW",
         "specificCards": "Cartes spécifiques",
@@ -1664,7 +1670,6 @@
         "unsavedChanges": "Tu as des modifications non enregistrées qui seront effacées si tu continues.",
         "accountDeletion": "La suppression de ton compte est irréversible et effacera ton profil, ta progression et tes statistiques.",
         "notMeWarning": "En procédant, tu seras déconnecté et redirigé vers une page qui te permettra de te déconnecter de tous les appareils. Après cela, tu pourras te reconnecter comme d'habitude.",
-        "matchesDisabled": "Tu ne peux pas créer ou rejoindre un match pour le moment",
         "fileUpload": "Clique pour parcourir ou fais glisser tes fichier(s) ici",
         "fileUploadMore": "Ajoute plus de fichiers en faisant glisser ou en cliquant ici",
         "gameJoin": "Se joindre à la partie {title}",
@@ -1879,12 +1884,12 @@
                 "processing": "Vérif en cours de la connexion...",
                 "clientOffline": "Vérifie ta connexion",
                 "serverOffline": "Serveur hors ligne",
-                "serverMaintenance": "Maintenance du serveur",
+                "serverMaintenance": "Bloob.io est en cours de mise à jour",
                 "unknown": "Aucun problème trouvé"
             },
             "content": {
                 "clientOffline": "On dirait que t'es hors ligne. Vérifie ta connexion internet.",
-                "serverMaintenance": "Le serveur du jeu est en maintenance pour améliorer ton expérience. Reviens vite!",
+                "serverMaintenance": "Bloob.io est en cours de mise à jour. Tu pourras bientôt rejouer !",
                 "serverOffline": "On dirait que le serveur du jeu est tombé hors ligne de manière inattendue. Regarde la page de statut pour les mises à jour. On bosse pour tout remettre en ligne!",
                 "serverUnavailable": "On n'a pas pu vérifier le statut du serveur. Tu peux essayer de le vérifier manuellement à la place.",
                 "clientRestrictedNetwork": "On dirait que t'es sur un réseau restreint (comme à l'école ou au boulot), ça peut affecter ta connexion. Essaie d'utiliser un VPN ou passe sur les données mobiles.",
@@ -1976,6 +1981,16 @@
             "connected": "Ton compte Discord est connecté.",
             "notConnected": "Non connecté",
             "onlyWayIn": "Ton compte Discord est connecté. Ajoute une adresse email pour pouvoir le déconnecter."
+        },
+        "update": {
+            "paused": "Les nouveaux matchs sont en pause pour une mise à jour",
+            "playAgainSoon": "Tu pourras bientôt rejouer, et cette page se mettra à jour toute seule.",
+            "botsOpen": "Tu peux encore jouer contre des bots, mais le redémarrage peut interrompre ton match.",
+            "anyMoment": "Bloob.io est sur le point de redémarrer pour une mise à jour.",
+            "restarting": "Bloob.io redémarre",
+            "keepOpen": "En général, ça ne prend pas longtemps. Garde cette page ouverte et tu seras reconnecté automatiquement.",
+            "tryingAgain": "Nouvel essai...",
+            "matchEnded": "Ton match a pris fin car Bloob.io a redémarré pour une mise à jour."
         }
     },
     "share": {
