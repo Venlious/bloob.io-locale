@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal French",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Cette action n'a pas pu être effectuée. Actualise la page si cela persiste.",
             "invalidEmail": "Une adresse e-mail invalide a été donnée.",
             "invalidAction": "Un action invalide de type \"{type}\" a été donnée.",
-            "maintenance": "Tu ne peux pas effectuer cette action pendant que le mode maintenance est actif.",
+            "maintenance": "Les nouveaux matchs sont en pause pour une mise à jour. Tu pourras bientôt rejouer.",
             "missingArguments": "Arguments nécessaires pour cette action manquants.",
             "missingAction": "Un type d'action est requis.",
             "cannotSelf": "Tu ne peux pas réaliser cette action sur toi-même.",
@@ -288,7 +288,7 @@
                     },
                     "data": {
                         "SOLO": "Solo",
-                        "CO_OP": "En équipe",
+                        "CO_OP": "Co-op",
                         "TEAM": "Équipes"
                     }
                 },
@@ -902,7 +902,14 @@
         "tricks": "{n} plis | {n} pli | {n} plis",
         "dailyPlayed": "{n} joueurs | {n} joueur | {n} joueurs",
         "dailyStreakInARow": "{n} jours d'affilée | {n} jour d'affilée | {n} jours d'affilée",
-        "rounds": "{n} manches | {n} manche | {n} manches"
+        "rounds": "{n} manches | {n} manche | {n} manches",
+        "update": {
+            "matchFinish": "Redémarrage dans {n} minutes. Tu peux encore finir ce match. | Redémarrage dans {n} minute. Tu peux encore finir ce match. | Redémarrage dans {n} minutes. Tu peux encore finir ce match.",
+            "matchCutOff": "Redémarrage dans {n} minutes. Ce match peut être interrompu. | Redémarrage dans {n} minute. Ce match peut être interrompu. | Redémarrage dans {n} minutes. Ce match peut être interrompu.",
+            "pausedBackIn": "Les nouveaux matchs sont en pause pour une mise à jour. Retour dans environ {n} minutes. | Les nouveaux matchs sont en pause pour une mise à jour. Retour dans environ {n} minute. | Les nouveaux matchs sont en pause pour une mise à jour. Retour dans environ {n} minutes.",
+            "restartsIn": "Bloob.io redémarre dans {n} minutes pour une mise à jour. | Bloob.io redémarre dans {n} minute pour une mise à jour. | Bloob.io redémarre dans {n} minutes pour une mise à jour.",
+            "playAgainAfter": "Bloob.io redémarre dans {n} minutes. Tu pourras rejouer juste après, et cette page se mettra à jour toute seule. | Bloob.io redémarre dans {n} minute. Tu pourras rejouer juste après, et cette page se mettra à jour toute seule. | Bloob.io redémarre dans {n} minutes. Tu pourras rejouer juste après, et cette page se mettra à jour toute seule."
+        }
     },
     "articles": {
         "title": "Articles"
@@ -1065,7 +1072,6 @@
         "createAccount": "Créer un Compte",
         "unlinkMyAccount": "Délier mon compte",
         "deleteMyAccount": "Supprimer mon compte",
-        "maintenance": "Maintenance",
         "admin": "Admin",
         "nsfw": "NSFW",
         "specificCards": "Cartes spécifiques",
@@ -1402,7 +1408,8 @@
                 "soon": "D'autres joueurs cherchent aussi. Une partie devrait arriver bientôt.",
                 "busy": "Souvent animé à cette heure-ci. Ça ne devrait pas être long.",
                 "quiet": "C'est calme en ce moment. Ça s'anime souvent à partir de {time}.",
-                "quietAll": "C'est calme en ce moment. Ça pourrait prendre un moment."
+                "quietAll": "C'est calme en ce moment. Ça pourrait prendre un moment.",
+                "nobodyYet": "Toujours personne d'autre, mais on continue de chercher."
             },
             "runner": {
                 "play": "Joue en attendant",
@@ -1415,6 +1422,77 @@
                 "words": "ATTENTE ENNUI COOL",
                 "royalFlush": "Quinte flush royale !",
                 "stopWithKey": "{key} pour arrêter de jouer"
+            },
+            "standing": {
+                "title": "Indice de fiabilité",
+                "lowHint": "Ton indice de fiabilité est faible",
+                "level": {
+                    "low": "Faible",
+                    "high": "Bon"
+                },
+                "summary": {
+                    "low": "Quelques parties récentes se sont terminées trop tôt. Termine-en encore quelques-unes et tu retrouves tout le monde.",
+                    "normal": "Termine tes parties pour jouer d'abord contre des joueurs qui font pareil.",
+                    "high": "Tu termines tes parties, donc tu joues d'abord contre des joueurs qui font pareil."
+                },
+                "recent": "Tes dernières parties, de la plus récente à la plus ancienne",
+                "outcome": {
+                    "left": "Quitté avant la fin",
+                    "kicked": "Éliminé pour tours manqués",
+                    "away": "Absent à l'appel"
+                },
+                "howItWorks": "Comment ça marche",
+                "help": {
+                    "title": "Comment marche l'indice de fiabilité",
+                    "intro": "Le matchmaking réunit d'abord entre eux les joueurs qui terminent leurs parties, et ton indice de fiabilité lui permet de le savoir. Personne n'est jamais exclu, et il n'est visible que par toi.",
+                    "changesTitle": "Ce qui le fait varier",
+                    "finishTitle": "Terminer une partie le maintient",
+                    "finishText": "Abandonner avec le bouton compte comme terminer.",
+                    "leaveTitle": "Quitter avant la fin le fait baisser",
+                    "leaveText": "Tout comme être éliminé pour tours manqués, ou être absent quand une partie que tu as trouvée commence.",
+                    "recoverTitle": "Il remonte quand tu joues",
+                    "recoverText": "Seules tes 20 dernières parties comptent."
+                }
+            },
+            "offers": {
+                "title": "Pas envie d'attendre ?",
+                "titleWaited": "Tu attends depuis un moment",
+                "titleBusy": "Ou joue tout de suite",
+                "playBot": "Jouer contre un bot",
+                "playBotIn": "Une partie de {game} contre un bot",
+                "botHint": "On continue de chercher pendant que tu joues",
+                "botHintWaited": "Tu pourras changer dès qu'un joueur arrive",
+                "invite": "Inviter un ami",
+                "inviteHint": "Ouvre une partie privée et partage son lien"
+            },
+            "background": {
+                "looking": "On cherche encore un vrai adversaire",
+                "lookingDetail": "On te demandera avant tout changement",
+                "paused": "On cherchera à nouveau un joueur après cette partie",
+                "pausedNext": "On cherchera à nouveau dès ta prochaine partie",
+                "fellThrough": "Ce joueur ne peut pas jouer pour l'instant, mais on continue de chercher.",
+                "stop": "Arrêter la recherche",
+                "stopped": "Tu as quitté la partie, on ne cherche donc plus d'adversaire.",
+                "leaveKeeps": "Ta partie contre le bot va se terminer, et on continue de chercher un vrai adversaire.",
+                "backToSearching": "Retour à la recherche",
+                "keptPlace": "Ta partie contre le bot est finie, et tu gardes ta place dans la recherche.",
+                "foundTitle": "Un joueur est là !",
+                "found": "{name} veut jouer !",
+                "foundIn": "{name} veut faire une partie de {game} !",
+                "foundSeveral": "Des joueurs sont prêts pour {game} !",
+                "endsMatch": "Changer met fin à ta partie contre le bot",
+                "matchOver": "Ta partie contre le bot est finie, tu ne perds rien",
+                "yourAnswer": "On attend ta réponse",
+                "waitingForAnswer": "En attente de réponse",
+                "waitingFor": "En attente de la réponse de {name}",
+                "saidYes": "Tu as dit oui",
+                "goesOn": "Ta partie contre le bot continue en attendant",
+                "play": "Jouer contre {name}",
+                "playThem": "Jouer contre eux",
+                "finishFirst": "Finir cette partie d'abord",
+                "notNow": "Pas maintenant",
+                "backOut": "Annuler",
+                "seeCard": "Voir le profil de {name}"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "Tu pourrais ne pas pouvoir rejoindre la partie si tu décides de quitter maintenant.",
             "leaveLast": "Puisque tu es la seule personne dans le jeu, la partie sera terminée lorsque tu auras quitté le jeu.",
             "leaveAsHost": "Quelqu'un d'autre deviendra l'hôte lorsque tu quitteras.",
-            "leaveOrForfeit": "Abandonner compte comme une défaite, mais pas comme si tu avais quitté la partie."
+            "leaveOrForfeit": "Abandonner compte comme une défaite, mais pas comme si tu avais quitté la partie.",
+            "leaveStanding": "Les joueurs qui terminent leurs parties sont réunis entre eux en priorité."
         },
         "daily": {
             "title": "Défi du jour",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Tu as des modifications non enregistrées qui seront effacées si tu continues.",
         "accountDeletion": "La suppression de ton compte est irréversible et effacera ton profil, ta progression et tes statistiques.",
         "notMeWarning": "En procédant, tu seras déconnecté et redirigé vers une page qui te permettra de te déconnecter de tous les appareils. Après cela, tu pourras te reconnecter comme d'habitude.",
-        "matchesDisabled": "Tu ne peux pas créer ou rejoindre un match pour le moment",
         "fileUpload": "Clique pour parcourir ou fais glisser tes fichier(s) ici",
         "fileUploadMore": "Ajoute plus de fichiers en faisant glisser ou en cliquant ici",
         "gameJoin": "Se joindre à la partie {title}",
-        "gameHelp": "Aide {title}",
         "areYouSure": "Es-tu sûr?",
         "automaticTitle": "Associe le titre à ton niveau",
         "customizePreset": "Personnalise ce préréglage selon tes préférences.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analytiques",
-                "description": "Bloob.io suit anonymement les données analytiques à l'aide d'un serveur analytique privé et respectueux de la vie privée. Tes données ne sont jamais partagées avec d'autres. Tu peux te désinscrire si tu le souhaites.",
+                "description": "Les données analytiques nous aident à choisir à quoi consacrer notre temps, comme les jeux à améliorer et les langues à ajouter. Elles sont hébergées sur notre propre serveur, et rien n'est partagé avec des tiers. Un identifiant de visiteur compte les visites et reconnaît les joueurs qui reviennent. Tu peux les désactiver dans ce navigateur.",
                 "blocked": "Les données analytiques ne sont pas actives. Ton navigateur ou extension peut l'avoir bloqué.",
                 "dnt": "Ton navigateur a le paramètre \"Ne pas suivre\" (DNT) activé. Nous respectons ta demande et ne te suivons pas."
             },
             "research": {
                 "title": "Recherche",
-                "description": "Certaines parties peuvent être enregistrées anonymement pour des chercheurs qui étudient la façon dont les gens jouent. Rien qui permette de t'identifier n'est jamais partagé, et tu peux exclure tes parties à tout moment.",
+                "description": "Dans certains jeux, un code relie tes manches entre elles à des fins de recherche. Désactive cette option pour exclure tes prochaines parties.",
                 "label": "Inclure mes parties"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Contrôle tes données",
-                "description": "Tu as toujours le plein contrôle de tes données sur Bloob.io. Tu peux jouer à Bloob.io de manière anonyme. Si tu veux supprimer tes données, tu peux le faire ici.",
+                "description": "Tu peux jouer en tant qu'invité. La politique de confidentialité précise ce que nous conservons après la suppression d'un compte.",
                 "descriptionUnlink": "Si tu as un compte, tu devras d'abord dissocier ton email et revenir ici.",
                 "descriptionSocialLink": "Ton compte est lié à une autre plateforme ({social}) et tu peux gérer tes données là-bas."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Vérif en cours de la connexion...",
                 "clientOffline": "Vérifie ta connexion",
                 "serverOffline": "Serveur hors ligne",
-                "serverMaintenance": "Maintenance du serveur",
+                "serverMaintenance": "Bloob.io est en cours de mise à jour",
                 "unknown": "Aucun problème trouvé"
             },
             "content": {
                 "clientOffline": "On dirait que t'es hors ligne. Vérifie ta connexion internet.",
-                "serverMaintenance": "Le serveur du jeu est en maintenance pour améliorer ton expérience. Reviens vite!",
+                "serverMaintenance": "Bloob.io est en cours de mise à jour. Tu pourras bientôt rejouer !",
                 "serverOffline": "On dirait que le serveur du jeu est tombé hors ligne de manière inattendue. Regarde la page de statut pour les mises à jour. On bosse pour tout remettre en ligne!",
                 "serverUnavailable": "On n'a pas pu vérifier le statut du serveur. Tu peux essayer de le vérifier manuellement à la place.",
                 "clientRestrictedNetwork": "On dirait que t'es sur un réseau restreint (comme à l'école ou au boulot), ça peut affecter ta connexion. Essaie d'utiliser un VPN ou passe sur les données mobiles.",
@@ -1904,6 +1981,16 @@
             "connected": "Ton compte Discord est connecté.",
             "notConnected": "Non connecté",
             "onlyWayIn": "Ton compte Discord est connecté. Ajoute une adresse email pour pouvoir le déconnecter."
+        },
+        "update": {
+            "paused": "Les nouveaux matchs sont en pause pour une mise à jour",
+            "playAgainSoon": "Tu pourras bientôt rejouer, et cette page se mettra à jour toute seule.",
+            "botsOpen": "Tu peux encore jouer contre des bots, mais le redémarrage peut interrompre ton match.",
+            "anyMoment": "Bloob.io est sur le point de redémarrer pour une mise à jour.",
+            "restarting": "Bloob.io redémarre",
+            "keepOpen": "En général, ça ne prend pas longtemps. Garde cette page ouverte et tu seras reconnecté automatiquement.",
+            "tryingAgain": "Nouvel essai...",
+            "matchEnded": "Ton match a pris fin car Bloob.io a redémarré pour une mise à jour."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Tutoriel",
         "skip": "Passer le tutoriel",
         "gotIt": "C'est compris",
-        "keepPlaying": "Continuer à jouer"
+        "keepPlaying": "Continuer à jouer",
+        "learnByPlaying": "Plutôt apprendre en jouant ?",
+        "play": "Lancer le tutoriel",
+        "learnByPlayingShort": "Ou apprendre en jouant :"
     },
     "shop": {
         "welcome": {

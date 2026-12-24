@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal American English",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "That action could not be completed. Please refresh the page if this keeps happening.",
             "invalidEmail": "An invalid email address was given.",
             "invalidAction": "An invalid action type \"{type}\" was given.",
-            "maintenance": "You cannot perform this action while maintenance mode is active.",
+            "maintenance": "New matches are paused for an update. You can play again soon.",
             "missingArguments": "Missing needed arguments for this action.",
             "missingAction": "An action type is required.",
             "cannotSelf": "You cannot perform this action to yourself.",
@@ -902,7 +902,14 @@
         "tricks": "{n} tricks | {n} trick | {n} tricks",
         "dailyPlayed": "{n} played | {n} played | {n} played",
         "dailyStreakInARow": "{n} days in a row | {n} day in a row | {n} days in a row",
-        "rounds": "{n} rounds | {n} round | {n} rounds"
+        "rounds": "{n} rounds | {n} round | {n} rounds",
+        "update": {
+            "matchFinish": "Restarting in {n} minutes. You can still finish this match. | Restarting in {n} minute. You can still finish this match. | Restarting in {n} minutes. You can still finish this match.",
+            "matchCutOff": "Restarting in {n} minutes. This match may be cut off. | Restarting in {n} minute. This match may be cut off. | Restarting in {n} minutes. This match may be cut off.",
+            "pausedBackIn": "New matches are paused for an update. Back in about {n} minutes. | New matches are paused for an update. Back in about {n} minute. | New matches are paused for an update. Back in about {n} minutes.",
+            "restartsIn": "Bloob.io restarts for an update in {n} minutes. | Bloob.io restarts for an update in {n} minute. | Bloob.io restarts for an update in {n} minutes.",
+            "playAgainAfter": "Bloob.io restarts in {n} minutes. You can play again right after, and this page will update by itself. | Bloob.io restarts in {n} minute. You can play again right after, and this page will update by itself. | Bloob.io restarts in {n} minutes. You can play again right after, and this page will update by itself."
+        }
     },
     "articles": {
         "title": "Articles"
@@ -1065,7 +1072,6 @@
         "createAccount": "Create Account",
         "unlinkMyAccount": "Unlink My Account",
         "deleteMyAccount": "Delete My Account",
-        "maintenance": "Maintenance",
         "admin": "Admin",
         "nsfw": "NSFW",
         "specificCards": "Specific Cards",
@@ -1402,7 +1408,8 @@
                 "soon": "Others are searching too. A match should be close.",
                 "busy": "Usually busy at this hour. It should not take long.",
                 "quiet": "Quiet right now. It usually gets busier from {time}.",
-                "quietAll": "Quiet right now. It could take a while."
+                "quietAll": "Quiet right now. It could take a while.",
+                "nobodyYet": "Nobody else yet, but we're still looking."
             },
             "runner": {
                 "play": "Play while you wait",
@@ -1415,6 +1422,77 @@
                 "words": "WAIT BORED FUN",
                 "royalFlush": "Royal flush!",
                 "stopWithKey": "{key} to stop playing"
+            },
+            "standing": {
+                "title": "Match standing",
+                "lowHint": "Your match standing is low",
+                "level": {
+                    "low": "Low",
+                    "high": "Good"
+                },
+                "summary": {
+                    "low": "A couple of recent matches ended early. Finish a few more and you're back with everyone.",
+                    "normal": "Finish your matches to be matched first with players who do too.",
+                    "high": "You finish your matches, so you're matched first with players who do too."
+                },
+                "recent": "Your latest matches, newest first",
+                "outcome": {
+                    "left": "Left early",
+                    "kicked": "Kicked for missed turns",
+                    "away": "Away when found"
+                },
+                "howItWorks": "How it works",
+                "help": {
+                    "title": "How match standing works",
+                    "intro": "Matchmaking pairs players who finish their matches with each other first, and your match standing is how it tells. Nobody is ever kept out, and only you can see yours.",
+                    "changesTitle": "What changes it",
+                    "finishTitle": "Finishing a match keeps it up",
+                    "finishText": "Forfeiting with the button counts as finishing.",
+                    "leaveTitle": "Leaving early lowers it",
+                    "leaveText": "So does being kicked for missed turns, or being away when a match you found starts.",
+                    "recoverTitle": "It recovers as you play",
+                    "recoverText": "Only your last 20 matches count."
+                }
+            },
+            "offers": {
+                "title": "Don't want to wait?",
+                "titleWaited": "You've been waiting a while",
+                "titleBusy": "Or play right away",
+                "playBot": "Play a bot",
+                "playBotIn": "Play a bot in {game}",
+                "botHint": "We'll keep looking while you play",
+                "botHintWaited": "You can switch when a player turns up",
+                "invite": "Invite a friend",
+                "inviteHint": "Open a private match and share its link"
+            },
+            "background": {
+                "looking": "Still looking for a real opponent",
+                "lookingDetail": "We'll ask you before anything changes",
+                "paused": "We'll look for a player again after this match",
+                "pausedNext": "We'll look again when your next match starts",
+                "fellThrough": "That player can't play right now, but we're still looking.",
+                "stop": "Stop looking",
+                "stopped": "You left the match, so we stopped looking for an opponent.",
+                "leaveKeeps": "Your bot match will end, and we'll keep looking for a real opponent.",
+                "backToSearching": "Back to searching",
+                "keptPlace": "Your bot match is over, and you kept your place in the search.",
+                "foundTitle": "A player is here!",
+                "found": "{name} wants to play!",
+                "foundIn": "{name} wants to play {game}!",
+                "foundSeveral": "Players are ready for {game}!",
+                "endsMatch": "Switching ends your bot match",
+                "matchOver": "Your bot match is over, so nothing is lost",
+                "yourAnswer": "Waiting for your answer",
+                "waitingForAnswer": "Waiting for their answer",
+                "waitingFor": "Waiting for {name}'s answer",
+                "saidYes": "You said yes",
+                "goesOn": "Your bot match goes on until they do too",
+                "play": "Play {name}",
+                "playThem": "Play them",
+                "finishFirst": "Finish this first",
+                "notNow": "Not now",
+                "backOut": "Back out",
+                "seeCard": "See {name}'s player card"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "You may not be able to join back if you choose to leave.",
             "leaveLast": "Since you are the only person in the game, the match will be closed when you leave.",
             "leaveAsHost": "Somebody else will become the new host when you leave.",
-            "leaveOrForfeit": "Forfeiting counts as a loss, but not as quitting."
+            "leaveOrForfeit": "Forfeiting counts as a loss, but not as quitting.",
+            "leaveStanding": "Players who finish their matches get matched with each other first."
         },
         "daily": {
             "title": "Daily",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "You have unsaved changes which will be erased if you proceed.",
         "accountDeletion": "Deleting your account is irreversible and will clear your profile, progress, and statistics.",
         "notMeWarning": "By proceeding you will be logged out and redirected to a page that allows you to log out on all devices. After this you can login again like you would normally.",
-        "matchesDisabled": "You cannot make or join a match right now",
         "fileUpload": "Click to browse or drag your file(s) in here",
         "fileUploadMore": "Add more files by dragging or clicking here",
         "gameJoin": "Join {title} Match",
-        "gameHelp": "{title} Help",
         "areYouSure": "Are you sure?",
         "automaticTitle": "Match title to your level",
         "customizePreset": "Customize this preset to your liking.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analytics",
-                "description": "Bloob.io anonymously tracks analytics using a privacy-friendly, self-hosted analytics server. Your data is never shared with others. You may opt out if you wish.",
+                "description": "Analytics help us decide where to put our time, like which games to improve and which languages to add. They run on our own self-hosted server, and nothing is shared with third parties. A visitor ID counts visits and recognizes returning players. You can turn this off for this browser.",
                 "blocked": "Analytics are not active. Your browser or extension may have blocked it.",
                 "dnt": "Your browser has the \"Do Not Track\" (DNT) setting enabled. We honor your request and are not tracking you."
             },
             "research": {
                 "title": "Research",
-                "description": "Some games may be recorded anonymously for researchers who study how people play. Nothing that identifies you is ever shared, and you can leave your games out at any time.",
+                "description": "Some games use a code to link your rounds for research. Turn this off to exclude future matches.",
                 "label": "Include my games"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Control Your Data",
-                "description": "You are always in full control of your data on Bloob.io. Bloob.io can be played anonymously. In the event you do want to delete your data you can do so here.",
+                "description": "You can play as a guest. See the Privacy Policy for what we keep after account deletion.",
                 "descriptionUnlink": "If you have an account you will first need to unlink your email and come back here.",
                 "descriptionSocialLink": "Your account is linked to another platform ({social}) and your data can be controlled there."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Checking connection...",
                 "clientOffline": "Check your connection",
                 "serverOffline": "Server is offline",
-                "serverMaintenance": "Server maintenance",
+                "serverMaintenance": "Bloob.io is being updated",
                 "unknown": "No problem found"
             },
             "content": {
                 "clientOffline": "It looks like you are offline. Please check your internet connection.",
-                "serverMaintenance": "The game server is currently undergoing maintenance to improve your experience. Check back soon!",
+                "serverMaintenance": "Bloob.io is being updated right now. You can play again soon!",
                 "serverOffline": "It appears the game server is unexpectedly offline. Please check the status page for updates. We're working on getting things back online!",
                 "serverUnavailable": "We were unable to check the server status. You can try checking the status manually instead.",
                 "clientRestrictedNetwork": "It seems you're on a restricted network (like at school or work), which may affect your connection. Try using a VPN or switch to mobile data.",
@@ -1904,6 +1981,16 @@
             "connected": "Your Discord account is connected.",
             "notConnected": "Not connected",
             "onlyWayIn": "Your Discord account is connected. Add an email address to be able to disconnect it."
+        },
+        "update": {
+            "paused": "New matches are paused for an update",
+            "playAgainSoon": "You can play again soon, and this page will update by itself.",
+            "botsOpen": "You can still play against bots, but the restart may cut your match off.",
+            "anyMoment": "Bloob.io is about to restart for an update.",
+            "restarting": "Bloob.io is restarting",
+            "keepOpen": "This usually doesn't take long. Keep this page open and you will be reconnected automatically.",
+            "tryingAgain": "Trying again...",
+            "matchEnded": "Your match ended because Bloob.io restarted for an update."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Tutorial",
         "skip": "Skip tutorial",
         "gotIt": "Got it",
-        "keepPlaying": "Keep playing"
+        "keepPlaying": "Keep playing",
+        "learnByPlaying": "Rather learn by playing?",
+        "play": "Play the tutorial",
+        "learnByPlayingShort": "Or learn by playing:"
     },
     "shop": {
         "welcome": {

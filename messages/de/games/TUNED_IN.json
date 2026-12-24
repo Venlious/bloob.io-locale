@@ -2,26 +2,26 @@
     "options": {
         "consensus": {
             "title": "Gemeinsamer Indikator",
-            "help": "Wenn's aktiviert ist, hat das Team oder die Koop-Gruppe einen gemeinsamen Indikator, und alle bewegen sich zusammen – wo auch immer das Ding landet, ist die Antwort. Wenn's deaktiviert ist, hat jeder Spieler seinen eigenen Indikator, und die Antwort des Teams ist der Durchschnitt der Endpositionen aller."
+            "help": "Wenn aktiviert, teilt sich das Team oder die Koop-Gruppe einen einzigen Indikator, den alle gemeinsam bewegen, und wo er landet, ist die Antwort. Wenn deaktiviert, hat jeder Spieler seinen eigenen Indikator, und die Antwort des Teams ist der Durchschnitt aller Endpositionen."
         },
         "winAmountRounds": {
             "title": "Runden",
             "help": "Wie viele Runden das Match dauert. Die Rundenzahl passt sich automatisch an, je nachdem, wie viele Spieler im Match sind: 4 Runden für 2 Spieler, 3 für 3-4, 2 für 5-6 und 1 für 7 oder mehr."
         },
         "pickingTime": {
-            "title": "Hinweis Schreibzeit"
+            "title": "Schreibzeit für Hinweise"
         },
         "revealTime": {
-            "title": "Ergebnisanzeige-Zeit",
+            "title": "Anzeigedauer der Ergebnisse",
             "help": "Wie lange die Ergebnisse angezeigt werden, nachdem jeder Hinweis aufgedeckt wurde."
         },
         "promptSelection": {
-            "title": "Auswahl der Aufforderung",
-            "help": "Wenn's aktiviert ist, können die Spieler in jeder Runde aus 3 verschiedenen Spektren wählen, anstatt einen zugewiesen zu bekommen."
+            "title": "Skalenauswahl",
+            "help": "Wenn aktiviert, können die Spieler in jeder Runde aus 3 verschiedenen Skalen wählen, anstatt eine zugewiesen zu bekommen."
         },
         "stepScoring": {
-            "title": "Schrittwertung",
-            "help": "Wenn's aktiviert ist, gibt's Punkte in festen Stufen (75/50/25) je nach Abstand zum Ziel, anstatt dass es glatt skaliert."
+            "title": "Stufenwertung",
+            "help": "Wenn aktiviert, gibt es Punkte in festen Stufen (75/50/25) je nach Abstand zum Ziel statt einer stufenlosen Wertung."
         },
         "authorPoints": {
             "title": "Hinweisgeber-Bonus",
@@ -29,87 +29,89 @@
         },
         "visibility": {
             "title": "Live-Positionen",
-            "help": "Steuert, wer sehen kann, wo andere in Echtzeit auf dem Spektrum hinbewegen.",
+            "help": "Legt fest, wer in Echtzeit sehen kann, wohin sich die anderen auf der Skala bewegen.",
             "data": {
                 "ALL": "Alle",
                 "TEAM": "Nur Team",
                 "PRIVATE": "Versteckt"
             },
             "description": {
-                "ALL": "Alle Spieler sehen die Live-Positionen von einander im Spektrum.",
+                "ALL": "Alle Spieler sehen die Live-Positionen der anderen auf der Skala.",
                 "TEAM": "Spieler sehen nur die Live-Positionen ihrer Teamkollegen.",
-                "PRIVATE": "Niemand kann sehen, wo die anderen im Spektrum sind."
+                "PRIVATE": "Niemand kann sehen, wo die anderen auf der Skala sind."
             }
         }
     },
     "presets": {
         "default": {
-            "title": "Gegen",
+            "title": "Gegeneinander",
             "description": [
                 "Alle gegen alle",
-                "Punkte je nachdem, wie nah dein Tipp dran ist"
+                "Punkte je nachdem, wie nah deine Schätzung ist"
             ]
         },
         "teams": {
             "title": "Teams",
             "description": [
                 "Tretet in Teams an, die ihr euch aussucht",
-                "Schätzung ist der Durchschnitt eures Teams"
+                "Eure Schätzung ist der Teamdurchschnitt"
             ]
         },
         "coopConsensus": {
             "title": "Klassischer Koop",
             "description": [
-                "Arbeitet zusammen als ein Team",
-                "Bewegt gemeinsam einen einzigen gemeinsamen Indikator",
-                "Punkte werden in festen Bereichen vergeben"
+                "Arbeitet als ein Team zusammen",
+                "Bewegt gemeinsam einen einzigen Indikator",
+                "Punkte gibt es in festen Stufen"
             ]
         },
         "coopDemocracy": {
-            "title": "Demokratie Co-op",
+            "title": "Demokratie-Koop",
             "description": [
-                "Arbeitet zusammen wie ein Team",
-                "Schätzung ist der Durchschnitt eures Teams"
+                "Arbeitet als ein Team zusammen",
+                "Eure Schätzung ist der Teamdurchschnitt"
             ]
         }
     },
-    "help": {
-        "rules": {
-            "title": "Wie man spielt",
-            "description": [
-                "In jeder Runde kriegt jeder Spieler ein geheimes Ziel auf einer Skala (z.B. Heiß ← → Kalt) und schreibt einen Hinweis, ohne die Wörter der Skala zu benutzen.",
-                "Dann dürfen alle Spieler raten, wo der Hinweis bei den anderen landet. Je näher die Vermutung, desto mehr Punkte kriegst du."
-            ]
+    "howToPlay": {
+        "clue": {
+            "title": "Hinweis schreiben",
+            "text": "Du siehst ein geheimes Ziel auf einer Skala. Schreib einen Hinweis darauf, wo es liegt, ohne die Wörter der Skala."
         },
-        "modes": {
-            "title": "Spielmodi",
-            "description": [
-                "Solo: Jeder rät für sich selbst und bekommt individuell Punkte.",
-                "Co-op: Die ganze Gruppe teilt sich einen Punktestand.",
-                "Team: Wählt eine Teamfarbe in der Lobby; jedes Team bekommt eigene Punkte."
-            ]
+        "guess": {
+            "title": "Stelle erraten",
+            "text": "Lies den Hinweis eines anderen Spielers und zieh deinen Indikator dorthin, wo du sein Ziel vermutest."
         },
-        "customize": {
-            "title": "Regeln anpassen",
-            "description": [
-                "Ändere die Punktevergabe, Indikatoren und mehr in den Lobby-Einstellungen. Einstellungen wie den Wechsel zu schrittbasierten Punkten anstatt distanzbasierten."
-            ]
+        "reveal": {
+            "title": "Näher gibt mehr",
+            "text": "Das Ziel wird aufgedeckt. Je näher ein Indikator an der Mitte des Ziels ist, desto mehr Punkte gibt es."
+        },
+        "teams": {
+            "title": "Als Team spielen",
+            "text": "In Teams zählt der Durchschnitt der Indikatoren eines Teams. In Koop könnt ihr euch auch einen Indikator teilen."
+        },
+        "demo": {
+            "left": "Heiß",
+            "right": "Kalt",
+            "pack": "Körperlich",
+            "yourClue": "Suppe",
+            "miaClue": "Lava"
         }
     },
     "info": {
         "multipleLanguages": {
             "title": "Mehrere Sprachen erkannt",
-            "description": "Wir haben bemerkt, dass Spieler verschiedene Sprachen benutzen. Um sicherzustellen, dass alle die Hinweise verstehen, wählt alle Sprachen aus, die ihr versteht — sobald jeder mindestens eine gemeinsame hat, geht's los.",
-            "leave": "Ich kann an keiner dieser Sprachen teilnehmen",
-            "leaveDescription": "Das ist völlig in Ordnung — es werden keine Statistiken oder Gewinne für jemanden aufgezeichnet, wenn du jetzt gehst.",
-            "agreedTitle": "Du bist bereit!",
-            "agreedDescription": "Alle sind einig, dass sie {language} für ihre Hinweise benutzen!"
+            "description": "Wir haben bemerkt, dass Spieler verschiedene Sprachen benutzen. Damit alle die Hinweise verstehen, wähle alle Sprachen aus, die du verstehst. Das Spiel startet, sobald alle mindestens eine gemeinsame haben.",
+            "leave": "Ich kann in keiner dieser Sprachen mitspielen",
+            "leaveDescription": "Das ist völlig in Ordnung. Wenn du jetzt gehst, werden für niemanden Statistiken oder Siege erfasst.",
+            "agreedTitle": "Alles bereit!",
+            "agreedDescription": "Alle sind sich einig, {language} für ihre Hinweise zu benutzen!"
         },
         "cluePicking": {
             "title": "Schreib deinen Hinweis",
-            "description": "Halte deinen Hinweis vage, aber genau – die anderen werden ihn nutzen, um deine Position zu erraten."
+            "description": "Halte deinen Hinweis vage, aber genau, denn die anderen nutzen ihn, um dein Ziel zu erraten."
         },
-        "clueOther": "{name}'s Hinweis",
+        "clueOther": "Hinweis von {name}",
         "clueSelf": "Dein Hinweis",
         "stayQuietHint": "Gib keine zusätzlichen Tipps, während die anderen raten!",
         "tunedInWinThreshold": "Sammelt zusammen mindestens {threshold} Punkte, um zu gewinnen!"

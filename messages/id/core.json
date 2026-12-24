@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Indonesian",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Tindakan itu tidak bisa diselesaikan. Muat ulang halaman kalau ini terus terjadi.",
             "invalidEmail": "Alamat email yang diberikan tidak valid.",
             "invalidAction": "Tipe aksi \"{type}\" yang diberikan tidak valid.",
-            "maintenance": "Kamu nggak bisa melakukan aksi ini pas mode perawatan lagi aktif.",
+            "maintenance": "Match baru lagi dijeda karena ada update. Sebentar lagi kamu bisa main lagi.",
             "missingArguments": "Kurang argumen yang dibutuhkan buat aksi ini.",
             "missingAction": "Tipe aksi harus ada.",
             "cannotSelf": "Kamu nggak bisa melakukan aksi ini ke diri sendiri.",
@@ -902,7 +902,14 @@
         "tricks": "{n} trik | {n} trik | {n} trik",
         "dailyPlayed": "{n} main | {n} main | {n} main",
         "dailyStreakInARow": "{n} hari beruntun | {n} hari beruntun | {n} hari beruntun",
-        "rounds": "{n} ronde | {n} ronde | {n} ronde"
+        "rounds": "{n} ronde | {n} ronde | {n} ronde",
+        "update": {
+            "matchFinish": "Restart dalam {n} menit. Kamu masih bisa menyelesaikan match ini. | Restart dalam {n} menit. Kamu masih bisa menyelesaikan match ini. | Restart dalam {n} menit. Kamu masih bisa menyelesaikan match ini.",
+            "matchCutOff": "Restart dalam {n} menit. Match ini bisa terputus. | Restart dalam {n} menit. Match ini bisa terputus. | Restart dalam {n} menit. Match ini bisa terputus.",
+            "pausedBackIn": "Match baru lagi dijeda karena ada update. Balik lagi sekitar {n} menit lagi. | Match baru lagi dijeda karena ada update. Balik lagi sekitar {n} menit lagi. | Match baru lagi dijeda karena ada update. Balik lagi sekitar {n} menit lagi.",
+            "restartsIn": "Bloob.io bakal restart buat update dalam {n} menit. | Bloob.io bakal restart buat update dalam {n} menit. | Bloob.io bakal restart buat update dalam {n} menit.",
+            "playAgainAfter": "Bloob.io bakal restart dalam {n} menit. Habis itu kamu langsung bisa main lagi, dan halaman ini bakal update sendiri. | Bloob.io bakal restart dalam {n} menit. Habis itu kamu langsung bisa main lagi, dan halaman ini bakal update sendiri. | Bloob.io bakal restart dalam {n} menit. Habis itu kamu langsung bisa main lagi, dan halaman ini bakal update sendiri."
+        }
     },
     "articles": {
         "title": "Artikel"
@@ -1065,7 +1072,6 @@
         "createAccount": "Buat Akun",
         "unlinkMyAccount": "Lepaskan Tautan Akun Saya",
         "deleteMyAccount": "Hapus Akun Saya",
-        "maintenance": "Pemeliharaan",
         "admin": "Admin",
         "nsfw": "NSFW",
         "specificCards": "Kartu Spesifik",
@@ -1402,7 +1408,8 @@
                 "soon": "Yang lain juga lagi nyari. Pertandingan harusnya udah dekat.",
                 "busy": "Biasanya ramai di jam segini. Harusnya nggak lama.",
                 "quiet": "Lagi sepi sekarang. Biasanya mulai ramai dari {time}.",
-                "quietAll": "Lagi sepi sekarang. Bisa agak lama."
+                "quietAll": "Lagi sepi sekarang. Bisa agak lama.",
+                "nobodyYet": "Masih belum ada orang lain, tapi kami tetap nyari."
             },
             "runner": {
                 "play": "Main sambil nunggu",
@@ -1415,6 +1422,77 @@
                 "words": "TUNGGU BOSAN SERU",
                 "royalFlush": "Royal flush!",
                 "stopWithKey": "{key} buat berhenti main"
+            },
+            "standing": {
+                "title": "Komitmen main",
+                "lowHint": "Komitmen mainmu rendah",
+                "level": {
+                    "low": "Rendah",
+                    "high": "Bagus"
+                },
+                "summary": {
+                    "low": "Beberapa pertandingan terakhirmu selesai lebih awal. Selesaikan beberapa lagi dan kamu balik main bareng semuanya.",
+                    "normal": "Selesaikan pertandinganmu biar duluan dipasangkan sama pemain yang juga begitu.",
+                    "high": "Kamu menyelesaikan pertandinganmu, jadi kamu duluan dipasangkan sama pemain yang juga begitu."
+                },
+                "recent": "Pertandingan terakhirmu, dari yang terbaru",
+                "outcome": {
+                    "left": "Keluar lebih awal",
+                    "kicked": "Dikeluarkan karena melewatkan giliran",
+                    "away": "Nggak ada pas lawan ketemu"
+                },
+                "howItWorks": "Cara kerjanya",
+                "help": {
+                    "title": "Cara kerja komitmen main",
+                    "intro": "Pencarian lawan duluan memasangkan sesama pemain yang menyelesaikan pertandingannya, dan komitmen main yang nunjukin siapa saja mereka. Nggak ada yang pernah dilarang ikut pencarian, dan cuma kamu yang bisa lihat punyamu.",
+                    "changesTitle": "Apa yang mengubahnya",
+                    "finishTitle": "Menyelesaikan pertandingan menjaganya",
+                    "finishText": "Menyerah pakai tombol dihitung selesai.",
+                    "leaveTitle": "Keluar lebih awal menurunkannya",
+                    "leaveText": "Begitu juga dikeluarkan karena melewatkan giliran, atau nggak ada saat pertandingan yang kamu cari dimulai.",
+                    "recoverTitle": "Pulih seiring kamu main",
+                    "recoverText": "Cuma 20 pertandingan terakhirmu yang dihitung."
+                }
+            },
+            "offers": {
+                "title": "Nggak mau nunggu?",
+                "titleWaited": "Kamu udah nunggu cukup lama",
+                "titleBusy": "Atau langsung main",
+                "playBot": "Main lawan bot",
+                "playBotIn": "Main {game} lawan bot",
+                "botHint": "Kami tetap nyari selama kamu main",
+                "botHintWaited": "Kamu bisa pindah kalau ada pemain",
+                "invite": "Undang teman",
+                "inviteHint": "Buka pertandingan privat dan bagikan link-nya"
+            },
+            "background": {
+                "looking": "Masih nyari lawan beneran",
+                "lookingDetail": "Kami nanya dulu sebelum ada yang berubah",
+                "paused": "Kami bakal nyari pemain lagi setelah pertandingan ini",
+                "pausedNext": "Kami nyari lagi pas pertandingan berikutnya mulai",
+                "fellThrough": "Pemain itu lagi nggak bisa main, tapi kami tetap nyari.",
+                "stop": "Berhenti nyari",
+                "stopped": "Kamu keluar dari pertandingan, jadi kami berhenti nyari lawan.",
+                "leaveKeeps": "Pertandingan lawan bot bakal berakhir, dan kami tetap nyari lawan beneran.",
+                "backToSearching": "Balik nyari lawan",
+                "keptPlace": "Pertandingan lawan bot udah kelar, dan posisimu di antrean tetap aman.",
+                "foundTitle": "Ada pemain!",
+                "found": "{name} mau main!",
+                "foundIn": "{name} mau main {game}!",
+                "foundSeveral": "Beberapa pemain udah siap main {game}!",
+                "endsMatch": "Kalau pindah, pertandinganmu lawan bot berakhir",
+                "matchOver": "Pertandingan lawan bot udah kelar, jadi nggak rugi",
+                "yourAnswer": "Nungguin jawabanmu",
+                "waitingForAnswer": "Nungguin jawaban",
+                "waitingFor": "Nungguin jawaban {name}",
+                "saidYes": "Kamu udah bilang iya",
+                "goesOn": "Pertandingan lawan bot lanjut sampai dia juga setuju",
+                "play": "Main lawan {name}",
+                "playThem": "Main lawan mereka",
+                "finishFirst": "Selesaikan ini dulu",
+                "notNow": "Nggak sekarang",
+                "backOut": "Batalin",
+                "seeCard": "Lihat kartu pemain {name}"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "Kalau kamu memilih untuk keluar, mungkin kamu nggak bisa gabung lagi lho.",
             "leaveLast": "Karena kamu orang satu-satunya di game ini, pertandingan bakal ditutup kalau kamu keluar.",
             "leaveAsHost": "Orang lain bakal jadi tuan rumah baru kalau kamu keluar.",
-            "leaveOrForfeit": "Menyerah dihitung kalah, tapi nggak dihitung kabur."
+            "leaveOrForfeit": "Menyerah dihitung kalah, tapi nggak dihitung kabur.",
+            "leaveStanding": "Pemain yang menyelesaikan pertandingannya bakal dipasangkan satu sama lain duluan."
         },
         "daily": {
             "title": "Harian",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Ada perubahan yang belum disimpan, nanti bakal hilang kalau kamu lanjut.",
         "accountDeletion": "Hapus akun itu ga bisa dibalikin dan bakal menghapus profil, progres, dan statistik kamu.",
         "notMeWarning": "Kalau kamu lanjut, kamu bakal keluar dan dialihkan ke halaman yang memungkinkan kamu untuk keluar di semua perangkat. Setelah itu kamu bisa masuk lagi seperti biasa.",
-        "matchesDisabled": "Kamu nggak bisa bikin atau gabung pertandingan sekarang",
         "fileUpload": "Klik untuk jelajah atau tarik file kamu ke sini",
         "fileUploadMore": "Tambah lebih banyak file dengan menarik atau klik di sini",
         "gameJoin": "Gabung Pertandingan {title}",
-        "gameHelp": "Bantuan {title}",
         "areYouSure": "Kamu yakin?",
         "automaticTitle": "Cocokin judul sama level kamu",
         "customizePreset": "Sesuaikan preset ini sesuai selera kamu.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analitik",
-                "description": "Bloob.io melacak analitik secara anonim menggunakan server analitik yang ramah privasi dan di-host sendiri. Data kamu tidak pernah dibagikan dengan orang lain. Kamu bisa memilih untuk tidak ikut jika mau.",
+                "description": "Analitik membantu kami memutuskan ke mana waktu kami dicurahkan, misalnya game mana yang perlu ditingkatkan dan bahasa apa yang perlu ditambahkan. Analitik berjalan di server milik kami sendiri, dan tidak ada yang dibagikan ke pihak ketiga. ID pengunjung menghitung kunjungan dan mengenali pemain yang kembali. Kamu bisa mematikan analitik di browser ini.",
                 "blocked": "Analitik tidak aktif. Browser atau ekstensi kamu mungkin telah memblokirnya.",
                 "dnt": "Browser kamu memiliki pengaturan \"Jangan Lacak\" (DNT) yang diaktifkan. Kami menghormati permintaan kamu dan tidak melacak kamu."
             },
             "research": {
                 "title": "Riset",
-                "description": "Beberapa game mungkin direkam secara anonim untuk peneliti yang mempelajari cara orang bermain. Data yang bisa mengenali kamu nggak pernah dibagikan, dan kamu bisa mengeluarkan game kamu kapan saja.",
+                "description": "Untuk riset, di beberapa game kami memakai kode yang menghubungkan ronde-ronde kamu satu sama lain. Matikan opsi ini agar pertandingan kamu berikutnya tidak disertakan.",
                 "label": "Sertakan game-ku"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Kendalikan Data Kamu",
-                "description": "Kamu selalu punya kendali penuh atas data kamu di Bloob.io. Bloob.io bisa dimainkan secara anonim. Kalau kamu mau hapus data kamu, bisa lakukan di sini.",
+                "description": "Kamu bisa bermain sebagai tamu. Kebijakan Privasi menjelaskan data yang kami simpan setelah akun dihapus.",
                 "descriptionUnlink": "Kalau kamu punya akun, kamu harus melepaskan email kamu dulu dan balik ke sini lagi.",
                 "descriptionSocialLink": "Akun kamu terhubung ke platform lain ({social}) dan data kamu bisa diatur di sana."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Lagi cek koneksi...",
                 "clientOffline": "Cek koneksimu",
                 "serverOffline": "Server lagi offline",
-                "serverMaintenance": "Lagi maintenance server",
+                "serverMaintenance": "Bloob.io lagi di-update",
                 "unknown": "Gak ada masalah ditemukan"
             },
             "content": {
                 "clientOffline": "Kayaknya kamu offline. Cek koneksi internetmu, ya.",
-                "serverMaintenance": "Server gamenya lagi maintenance biar pengalamanmu lebih oke. Cek lagi nanti, ya!",
+                "serverMaintenance": "Bloob.io lagi di-update sekarang. Sebentar lagi kamu bisa main lagi!",
                 "serverOffline": "Sepertinya server gamenya tiba-tiba offline. Cek halaman status buat update. Kita lagi berusaha biar semuanya bisa online lagi!",
                 "serverUnavailable": "Kita nggak bisa cek status server. Coba cek statusnya manual aja, deh.",
                 "clientRestrictedNetwork": "Kayaknya kamu di jaringan yang dibatasi (kayak di sekolah atau kantor), yang bisa bikin koneksimu terganggu. Coba pakai VPN atau ganti ke data seluler.",
@@ -1904,6 +1981,16 @@
             "connected": "Akun Discord kamu sudah terhubung.",
             "notConnected": "Belum terhubung",
             "onlyWayIn": "Akun Discord kamu sudah terhubung. Tambahkan alamat email supaya bisa memutuskannya."
+        },
+        "update": {
+            "paused": "Match baru lagi dijeda karena ada update",
+            "playAgainSoon": "Sebentar lagi kamu bisa main lagi, dan halaman ini bakal update sendiri.",
+            "botsOpen": "Kamu masih bisa main lawan bot, tapi match-nya bisa terputus pas restart.",
+            "anyMoment": "Bloob.io sebentar lagi restart buat update.",
+            "restarting": "Bloob.io lagi restart",
+            "keepOpen": "Biasanya nggak lama kok. Biarkan halaman ini terbuka, nanti kamu tersambung lagi otomatis.",
+            "tryingAgain": "Mencoba lagi...",
+            "matchEnded": "Match kamu berakhir karena Bloob.io restart buat update."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Tutorial",
         "skip": "Lewati tutorial",
         "gotIt": "Mengerti",
-        "keepPlaying": "Lanjut main"
+        "keepPlaying": "Lanjut main",
+        "learnByPlaying": "Lebih suka belajar sambil main?",
+        "play": "Main tutorialnya",
+        "learnByPlayingShort": "Atau belajar sambil main:"
     },
     "shop": {
         "welcome": {

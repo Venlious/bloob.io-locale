@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Norwegian (Bokmål)",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Handlingen kunne ikke fullføres. Last inn siden på nytt hvis dette fortsetter.",
             "invalidEmail": "En ugyldig e-postadresse ble oppgitt.",
             "invalidAction": "En ugyldig handlingstype \"{type}\" ble gitt.",
-            "maintenance": "Du kan ikke utføre denne handlingen mens vedlikeholdsmodus er aktiv.",
+            "maintenance": "Nye kamper er satt på pause på grunn av en oppdatering. Du kan snart spille igjen.",
             "missingArguments": "Mangler nødvendige argumenter for denne handlingen.",
             "missingAction": "En handlingstype er nødvendig.",
             "cannotSelf": "Du kan ikke utføre denne handlingen på deg selv.",
@@ -902,7 +902,14 @@
         "tricks": "{n} stikk | {n} stikk | {n} stikk",
         "dailyPlayed": "{n} har spilt | {n} har spilt | {n} har spilt",
         "dailyStreakInARow": "{n} dager på rad | {n} dag på rad | {n} dager på rad",
-        "rounds": "{n} runder | {n} runde | {n} runder"
+        "rounds": "{n} runder | {n} runde | {n} runder",
+        "update": {
+            "matchFinish": "Starter på nytt om {n} minutter. Du kan fortsatt fullføre denne kampen. | Starter på nytt om {n} minutt. Du kan fortsatt fullføre denne kampen. | Starter på nytt om {n} minutter. Du kan fortsatt fullføre denne kampen.",
+            "matchCutOff": "Starter på nytt om {n} minutter. Denne kampen kan bli avbrutt. | Starter på nytt om {n} minutt. Denne kampen kan bli avbrutt. | Starter på nytt om {n} minutter. Denne kampen kan bli avbrutt.",
+            "pausedBackIn": "Nye kamper er satt på pause på grunn av en oppdatering. Tilbake om omtrent {n} minutter. | Nye kamper er satt på pause på grunn av en oppdatering. Tilbake om omtrent {n} minutt. | Nye kamper er satt på pause på grunn av en oppdatering. Tilbake om omtrent {n} minutter.",
+            "restartsIn": "Bloob.io starter på nytt om {n} minutter for en oppdatering. | Bloob.io starter på nytt om {n} minutt for en oppdatering. | Bloob.io starter på nytt om {n} minutter for en oppdatering.",
+            "playAgainAfter": "Bloob.io starter på nytt om {n} minutter. Du kan spille igjen rett etterpå, og denne siden oppdaterer seg selv. | Bloob.io starter på nytt om {n} minutt. Du kan spille igjen rett etterpå, og denne siden oppdaterer seg selv. | Bloob.io starter på nytt om {n} minutter. Du kan spille igjen rett etterpå, og denne siden oppdaterer seg selv."
+        }
     },
     "articles": {
         "title": "Artikler"
@@ -1065,7 +1072,6 @@
         "createAccount": "Opprett konto",
         "unlinkMyAccount": "Fjern koblingen til kontoen min",
         "deleteMyAccount": "Slett kontoen min",
-        "maintenance": "Vedlikehold",
         "admin": "Admin",
         "nsfw": "NSFW (ikke trygt for arbeid)",
         "specificCards": "Spesifikke kort",
@@ -1402,7 +1408,8 @@
                 "soon": "Andre søker også. En kamp burde være nær.",
                 "busy": "Vanligvis travelt på denne tiden. Det burde ikke ta lang tid.",
                 "quiet": "Rolig akkurat nå. Det blir vanligvis travlere fra {time}.",
-                "quietAll": "Rolig akkurat nå. Det kan ta en stund."
+                "quietAll": "Rolig akkurat nå. Det kan ta en stund.",
+                "nobodyYet": "Fortsatt ingen andre her, men vi leter videre."
             },
             "runner": {
                 "play": "Spill mens du venter",
@@ -1415,6 +1422,77 @@
                 "words": "VENT KJEDELIG GØY",
                 "royalFlush": "Royal flush!",
                 "stopWithKey": "{key} for å slutte å spille"
+            },
+            "standing": {
+                "title": "Kampstatus",
+                "lowHint": "Kampstatusen din er lav",
+                "level": {
+                    "low": "Lav",
+                    "high": "God"
+                },
+                "summary": {
+                    "low": "Et par av de siste kampene dine endte tidlig. Fullfør noen til, så er du tilbake sammen med alle.",
+                    "normal": "Fullfør kampene dine, så møter du først spillere som gjør det samme.",
+                    "high": "Du fullfører kampene dine, så du møter først spillere som gjør det samme."
+                },
+                "recent": "De siste kampene dine, nyeste først",
+                "outcome": {
+                    "left": "Forlatt tidlig",
+                    "kicked": "Sparket ut for tapte turer",
+                    "away": "Borte da kampen ble funnet"
+                },
+                "howItWorks": "Slik fungerer det",
+                "help": {
+                    "title": "Slik fungerer kampstatus",
+                    "intro": "Matchmaking setter først sammen spillere som fullfører kampene sine, og det er kampstatusen din som viser hvem det er. Ingen blir noen gang holdt utenfor, og bare du kan se din.",
+                    "changesTitle": "Dette påvirker den",
+                    "finishTitle": "Å fullføre en kamp holder den oppe",
+                    "finishText": "Å gi opp med knappen teller som å fullføre.",
+                    "leaveTitle": "Å forlate tidlig senker den",
+                    "leaveText": "Det gjør også å bli sparket ut for tapte turer, eller å være borte når en kamp du søkte etter, starter.",
+                    "recoverTitle": "Den tar seg opp igjen når du spiller",
+                    "recoverText": "Bare de siste 20 kampene dine teller."
+                }
+            },
+            "offers": {
+                "title": "Vil du ikke vente?",
+                "titleWaited": "Du har ventet en stund",
+                "titleBusy": "Eller spill med en gang",
+                "playBot": "Spill mot en bot",
+                "playBotIn": "Spill {game} mot en bot",
+                "botHint": "Vi leter videre mens du spiller",
+                "botHintWaited": "Du kan bytte når det dukker opp en spiller",
+                "invite": "Inviter en venn",
+                "inviteHint": "Åpne en privat kamp og del lenken"
+            },
+            "background": {
+                "looking": "Leter fortsatt etter en ekte motstander",
+                "lookingDetail": "Vi spør deg før noe endres",
+                "paused": "Vi leter etter en spiller igjen etter denne kampen",
+                "pausedNext": "Vi leter igjen når neste kamp starter",
+                "fellThrough": "Den spilleren kan ikke spille akkurat nå, men vi leter videre.",
+                "stop": "Slutt å lete",
+                "stopped": "Du forlot kampen, så vi sluttet å lete etter en motstander.",
+                "leaveKeeps": "Kampen mot boten avsluttes, og vi leter videre etter en ekte motstander.",
+                "backToSearching": "Tilbake til søket",
+                "keptPlace": "Kampen mot boten er over, og du har beholdt plassen din i køen.",
+                "foundTitle": "En spiller er her!",
+                "found": "{name} vil spille!",
+                "foundIn": "{name} vil spille {game}!",
+                "foundSeveral": "Det er spillere klare for {game}!",
+                "endsMatch": "Bytter du, avsluttes kampen mot boten",
+                "matchOver": "Kampen mot boten er over, så ingenting går tapt",
+                "yourAnswer": "Venter på svaret ditt",
+                "waitingForAnswer": "Venter på svar",
+                "waitingFor": "Venter på svar fra {name}",
+                "saidYes": "Du sa ja",
+                "goesOn": "Kampen mot boten fortsetter til den andre også sier ja",
+                "play": "Spill mot {name}",
+                "playThem": "Spill mot dem",
+                "finishFirst": "Fullfør denne først",
+                "notNow": "Ikke nå",
+                "backOut": "Angre",
+                "seeCard": "Se spillerkortet til {name}"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "Du kan kanskje ikke komme tilbake hvis du velger å forlate.",
             "leaveLast": "Siden du er den eneste personen i spillet, vil kampen bli stengt når du forlater.",
             "leaveAsHost": "Noen andre vil bli den nye verten når du drar.",
-            "leaveOrForfeit": "Å gi opp teller som et tap, men ikke som å forlate kampen."
+            "leaveOrForfeit": "Å gi opp teller som et tap, men ikke som å forlate kampen.",
+            "leaveStanding": "Spillere som fullfører kampene sine, blir satt sammen med hverandre først."
         },
         "daily": {
             "title": "Dagens spill",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Du har ulagrede endringer som vil bli slettet hvis du fortsetter.",
         "accountDeletion": "Å slette kontoen din er uopprettelig og vil slette profilen din, fremgangen og statistikken.",
         "notMeWarning": "Hvis du fortsetter, vil du bli logget ut og omdirigert til en side som lar deg logge ut på alle enheter. Etter dette kan du logge inn igjen som du vanligvis ville gjort.",
-        "matchesDisabled": "Du kan ikke lage eller bli med i en kamp akkurat nå",
         "fileUpload": "Klikk for å bla gjennom eller dra filene dine hit",
         "fileUploadMore": "Legg til flere filer ved å dra eller klikke her",
         "gameJoin": "Bli med i {title} kamp",
-        "gameHelp": "{title} Hjelp",
         "areYouSure": "Er du sikker?",
         "automaticTitle": "Match tittel til nivået ditt",
         "customizePreset": "Tilpass denne forhåndsinnstillingen etter din smak.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analyse",
-                "description": "Bloob.io sporer anonymt analyse ved hjelp av en personvernvennlig, selvhostet analyse server. Dine data deles aldri med andre. Du kan velge å trekke deg hvis du ønsker det.",
+                "description": "Analyse hjelper oss å bestemme hva vi skal bruke tiden vår på, for eksempel hvilke spill vi skal forbedre og hvilke språk vi skal legge til. Den kjører på vår egen server, og ingenting deles med tredjeparter. Vi bruker en besøks-ID for å telle besøk og gjenkjenne spillere som kommer tilbake. Du kan slå av analyse i denne nettleseren.",
                 "blocked": "Analyse er ikke aktiv. Nettleseren din eller utvidelsen kan ha blokkert det.",
                 "dnt": "Nettleseren din har \"Ikke spor\" (DNT) innstillingen aktivert. Vi respekterer forespørselen din og sporer deg ikke."
             },
             "research": {
                 "title": "Forskning",
-                "description": "Noen spill kan bli registrert anonymt for forskere som studerer hvordan folk spiller. Ingenting som kan identifisere deg blir noen gang delt, og du kan når som helst holde spillene dine utenfor.",
+                "description": "I enkelte spill bruker vi en kode for å koble rundene dine sammen til forskning. Slå av dette for å utelate fremtidige kamper.",
                 "label": "Ta med spillene mine"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Kontroller Dataene Dine",
-                "description": "Du har alltid full kontroll over dataene dine på Bloob.io. Bloob.io kan spilles anonymt. Hvis du ønsker å slette dataene dine kan du gjøre det her.",
+                "description": "Du kan spille som gjest. Personvernerklæringen forklarer hva vi beholder når kontoen slettes.",
                 "descriptionUnlink": "Hvis du har en konto må du først fjerne koblingen til e-posten din og komme tilbake hit.",
                 "descriptionSocialLink": "Kontoen din er koblet til en annen plattform ({social}), og du kan styre dataene dine der."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Sjekker tilkobling...",
                 "clientOffline": "Sjekk tilkoblingen din",
                 "serverOffline": "Serveren er nede",
-                "serverMaintenance": "Servervedlikehold",
+                "serverMaintenance": "Bloob.io oppdateres",
                 "unknown": "Ingen problemer funnet"
             },
             "content": {
                 "clientOffline": "Det ser ut som du er offline. Sjekk internettforbindelsen din.",
-                "serverMaintenance": "Spillserveren er for øyeblikket under vedlikehold for å forbedre opplevelsen din. Sjekk tilbake snart!",
+                "serverMaintenance": "Bloob.io oppdateres akkurat nå. Du kan snart spille igjen!",
                 "serverOffline": "Det ser ut som spillserveren er uventet offline. Sjekk status-siden for oppdateringer. Vi jobber med å få ting oppe igjen!",
                 "serverUnavailable": "Vi klarte ikke å sjekke serverstatusen. Du kan prøve å sjekke statusen manuelt i stedet.",
                 "clientRestrictedNetwork": "Det ser ut som du er på et begrenset nettverk (som på skolen eller jobben), noe som kan påvirke forbindelsen din. Prøv å bruke en VPN eller bytt til mobildata.",
@@ -1904,6 +1981,16 @@
             "connected": "Discord-kontoen din er koblet til.",
             "notConnected": "Ikke koblet til",
             "onlyWayIn": "Discord-kontoen din er koblet til. Legg til en e-postadresse for å kunne koble den fra."
+        },
+        "update": {
+            "paused": "Nye kamper er satt på pause på grunn av en oppdatering",
+            "playAgainSoon": "Du kan snart spille igjen, og denne siden oppdaterer seg selv.",
+            "botsOpen": "Du kan fortsatt spille mot bots, men omstarten kan avbryte kampen din.",
+            "anyMoment": "Bloob.io starter snart på nytt for en oppdatering.",
+            "restarting": "Bloob.io starter på nytt",
+            "keepOpen": "Det tar vanligvis ikke lang tid. Hold denne siden åpen, så blir du koblet til igjen automatisk.",
+            "tryingAgain": "Prøver igjen...",
+            "matchEnded": "Kampen din ble avsluttet fordi Bloob.io startet på nytt for en oppdatering."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Veiledning",
         "skip": "Hopp over veiledningen",
         "gotIt": "Skjønner",
-        "keepPlaying": "Spill videre"
+        "keepPlaying": "Spill videre",
+        "learnByPlaying": "Vil du heller lære ved å spille?",
+        "play": "Start veiledningen",
+        "learnByPlayingShort": "Eller lær ved å spille:"
     },
     "shop": {
         "welcome": {

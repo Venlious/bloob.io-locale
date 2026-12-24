@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Polish",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Nie udało się wykonać tej akcji. Odśwież stronę, jeśli to się powtarza.",
             "invalidEmail": "Podano nieprawidłowy adres e-mail.",
             "invalidAction": "Podano nieprawidłowy typ działania \"{type}\".",
-            "maintenance": "Nie możesz wykonać tej akcji, gdy tryb konserwacji jest aktywny.",
+            "maintenance": "Nowe mecze są wstrzymane na czas aktualizacji. Wkrótce znów zagrasz.",
             "missingArguments": "Brakuje wymaganych argumentów dla tej akcji.",
             "missingAction": "Wymagany jest typ działania.",
             "cannotSelf": "Nie możesz wykonać tej akcji na sobie.",
@@ -902,7 +902,14 @@
         "tricks": "{n} lew | {n} lewa | {n} lew",
         "dailyPlayed": "Zagrało: {n} | Zagrał: {n} | Zagrało: {n}",
         "dailyStreakInARow": "{n} dni z rzędu | {n} dzień z rzędu | {n} dni z rzędu",
-        "rounds": "Rund: {n} | {n} runda | Rund: {n}"
+        "rounds": "Rund: {n} | {n} runda | Rund: {n}",
+        "update": {
+            "matchFinish": "Restart za {n} min. Możesz jeszcze dokończyć ten mecz. | Restart za {n} min. Możesz jeszcze dokończyć ten mecz. | Restart za {n} min. Możesz jeszcze dokończyć ten mecz.",
+            "matchCutOff": "Restart za {n} min. Ten mecz może zostać przerwany. | Restart za {n} min. Ten mecz może zostać przerwany. | Restart za {n} min. Ten mecz może zostać przerwany.",
+            "pausedBackIn": "Nowe mecze są wstrzymane na czas aktualizacji. Wracamy za około {n} min. | Nowe mecze są wstrzymane na czas aktualizacji. Wracamy za około {n} min. | Nowe mecze są wstrzymane na czas aktualizacji. Wracamy za około {n} min.",
+            "restartsIn": "Bloob.io uruchomi się ponownie za {n} min z powodu aktualizacji. | Bloob.io uruchomi się ponownie za {n} min z powodu aktualizacji. | Bloob.io uruchomi się ponownie za {n} min z powodu aktualizacji.",
+            "playAgainAfter": "Bloob.io uruchomi się ponownie za {n} min. Zaraz potem znów zagrasz, a ta strona odświeży się sama. | Bloob.io uruchomi się ponownie za {n} min. Zaraz potem znów zagrasz, a ta strona odświeży się sama. | Bloob.io uruchomi się ponownie za {n} min. Zaraz potem znów zagrasz, a ta strona odświeży się sama."
+        }
     },
     "articles": {
         "title": "Artykuły"
@@ -1065,7 +1072,6 @@
         "createAccount": "Utwórz Konto",
         "unlinkMyAccount": "Odłącz mój konto",
         "deleteMyAccount": "Usuń mój konto",
-        "maintenance": "Konserwacja",
         "admin": "Administrator",
         "nsfw": "NSFW",
         "specificCards": "Określone Karty",
@@ -1402,7 +1408,8 @@
                 "soon": "Inni też szukają. Mecz powinien być blisko.",
                 "busy": "O tej porze zwykle jest dużo graczy. Nie powinno to długo potrwać.",
                 "quiet": "Teraz jest spokojnie. Zwykle więcej graczy jest od {time}.",
-                "quietAll": "Teraz jest spokojnie. To może chwilę potrwać."
+                "quietAll": "Teraz jest spokojnie. To może chwilę potrwać.",
+                "nobodyYet": "Nadal nie ma nikogo innego, ale szukamy dalej."
             },
             "runner": {
                 "play": "Zagraj w trakcie czekania",
@@ -1415,6 +1422,77 @@
                 "words": "CZEKAJ NUDA FRAJDA",
                 "royalFlush": "Poker królewski!",
                 "stopWithKey": "{key}, aby przestać grać"
+            },
+            "standing": {
+                "title": "Reputacja meczowa",
+                "lowHint": "Twoja reputacja meczowa jest niska",
+                "level": {
+                    "low": "Nisko",
+                    "high": "Dobrze"
+                },
+                "summary": {
+                    "low": "Kilka ostatnich meczów skończyło się przedwcześnie. Dokończ jeszcze parę, a znów zagrasz ze wszystkimi.",
+                    "normal": "Kończ swoje mecze, a w pierwszej kolejności trafisz na graczy, którzy też to robią.",
+                    "high": "Kończysz swoje mecze, więc w pierwszej kolejności trafiasz na graczy, którzy też to robią."
+                },
+                "recent": "Twoje ostatnie mecze, od najnowszego",
+                "outcome": {
+                    "left": "Opuszczono przed czasem",
+                    "kicked": "Wyrzucono za spóźnione ruchy",
+                    "away": "Nie było cię, gdy znaleziono mecz"
+                },
+                "howItWorks": "Jak to działa",
+                "help": {
+                    "title": "Jak działa reputacja meczowa",
+                    "intro": "Matchmaking w pierwszej kolejności łączy graczy, którzy kończą swoje mecze, a po twojej reputacji meczowej poznaje, kto to robi. Nikt nigdy nie jest z niego wykluczany i tylko ty widzisz swoją.",
+                    "changesTitle": "Co na nią wpływa",
+                    "finishTitle": "Dokończenie meczu ją utrzymuje",
+                    "finishText": "Poddanie się przyciskiem liczy się jako dokończenie.",
+                    "leaveTitle": "Wyjście przed czasem ją obniża",
+                    "leaveText": "Tak samo wyrzucenie za spóźnione ruchy albo nieobecność, gdy zaczyna się znaleziony dla ciebie mecz.",
+                    "recoverTitle": "Odbudowuje się, gdy grasz",
+                    "recoverText": "Liczy się tylko 20 ostatnich meczów."
+                }
+            },
+            "offers": {
+                "title": "Nie chcesz czekać?",
+                "titleWaited": "Czekasz już dłuższą chwilę",
+                "titleBusy": "Albo zagraj od razu",
+                "playBot": "Zagraj z botem",
+                "playBotIn": "Zagraj z botem w {game}",
+                "botHint": "Szukamy dalej, gdy grasz",
+                "botHintWaited": "Możesz się przełączyć, gdy pojawi się gracz",
+                "invite": "Zaproś znajomego",
+                "inviteHint": "Otwórz prywatny mecz i udostępnij link"
+            },
+            "background": {
+                "looking": "Wciąż szukamy prawdziwego przeciwnika",
+                "lookingDetail": "Zapytamy cię, zanim coś się zmieni",
+                "paused": "Po tym meczu znów poszukamy gracza",
+                "pausedNext": "Znów poszukamy, gdy zacznie się następny mecz",
+                "fellThrough": "Ten gracz nie może teraz grać, ale szukamy dalej.",
+                "stop": "Przestań szukać",
+                "stopped": "Po wyjściu z meczu przestaliśmy szukać przeciwnika.",
+                "leaveKeeps": "Mecz z botem się zakończy, a my nadal będziemy szukać prawdziwego przeciwnika.",
+                "backToSearching": "Wróć do szukania",
+                "keptPlace": "Mecz z botem się skończył, a twoje miejsce w kolejce zostało zachowane.",
+                "foundTitle": "Jest gracz!",
+                "found": "{name} chce zagrać!",
+                "foundIn": "{name} chce zagrać w {game}!",
+                "foundSeveral": "Gracze są gotowi do gry w {game}!",
+                "endsMatch": "Przełączenie zakończy twój mecz z botem",
+                "matchOver": "Mecz z botem się skończył, więc nic nie tracisz",
+                "yourAnswer": "Czekamy na twoją odpowiedź",
+                "waitingForAnswer": "Czekamy na odpowiedź",
+                "waitingFor": "Czekamy na odpowiedź: {name}",
+                "saidYes": "Twoja odpowiedź: tak",
+                "goesOn": "Mecz z botem trwa, aż przeciwnik też się zgodzi",
+                "play": "Zagraj z: {name}",
+                "playThem": "Zagraj z nimi",
+                "finishFirst": "Najpierw dokończ ten mecz",
+                "notNow": "Nie teraz",
+                "backOut": "Wycofaj się",
+                "seeCard": "Zobacz kartę gracza: {name}"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "Nie możesz dołączyć z powrotem, jeśli zdecydujesz się odejść.",
             "leaveLast": "Ponieważ jesteś jedyną osobą w grze, mecz zostanie zamknięty, gdy odejdziesz.",
             "leaveAsHost": "Ktoś inny stanie się nowym gospodarzem, gdy odejdziesz.",
-            "leaveOrForfeit": "Poddanie się liczy się jako porażka, ale nie jako opuszczenie meczu."
+            "leaveOrForfeit": "Poddanie się liczy się jako porażka, ale nie jako opuszczenie meczu.",
+            "leaveStanding": "Gracze, którzy kończą swoje mecze, są łączeni ze sobą w pierwszej kolejności."
         },
         "daily": {
             "title": "Wyzwanie dnia",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Masz niezapisane zmiany, które zostaną usunięte, jeśli będziesz kontynuować.",
         "accountDeletion": "Usunięcie twojego konta jest nieodwracalne i wyczyści twój profil, postępy i statystyki.",
         "notMeWarning": "Po dokonaniu tej operacji zostaniesz wylogowany i przekierowany na stronę, która pozwoli ci wylogować się ze wszystkich urządzeń. Po tym możesz zalogować się normalnie.",
-        "matchesDisabled": "Nie możesz teraz tworzyć ani dołączać do meczu.",
         "fileUpload": "Kliknij, aby przeglądać lub przeciągnij swoje pliki tutaj.",
         "fileUploadMore": "Dodaj więcej plików, przeciągając lub klikając tutaj.",
         "gameJoin": "Dołącz do meczu {title}",
-        "gameHelp": "{title} Pomoc",
         "areYouSure": "Czy na pewno?",
         "automaticTitle": "Dopasuj tytuł do swojego poziomu",
         "customizePreset": "Dostosuj ten preset do swojego gustu.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analizy",
-                "description": "Bloob.io anonimowo śledzi analizy za pomocą prywatnego, samodzielnie hostowanego serwera analitycznego. Twoje dane nigdy nie są udostępniane innym. Możesz wycofać się, jeśli chcesz.",
+                "description": "Analizy pomagają nam decydować, czemu poświęcić czas, na przykład które gry ulepszyć i jakie języki dodać. Działają na naszym własnym serwerze i nic nie jest przekazywane stronom trzecim. Identyfikator odwiedzającego pozwala nam liczyć wizyty i rozpoznawać powracających graczy. Możesz wyłączyć analizy w tej przeglądarce.",
                 "blocked": "Analizy nie są aktywne. Twoja przeglądarka lub rozszerzenie mogły je zablokować.",
                 "dnt": "Twoja przeglądarka ma włączone ustawienie \"Do Not Track\" (DNT). Szanujemy Twoją prośbę i nie śledzimy Cię."
             },
             "research": {
                 "title": "Badania",
-                "description": "Niektóre gry mogą być anonimowo zapisywane dla badaczy, którzy sprawdzają, jak ludzie grają. Nic, co mogłoby cię zidentyfikować, nigdy nie jest udostępniane, a swoje gry możesz wykluczyć w każdej chwili.",
+                "description": "W niektórych grach łączymy ze sobą Twoje rundy za pomocą kodu do celów badawczych. Wyłącz tę opcję, aby Twoje przyszłe mecze nie były uwzględniane w badaniach.",
                 "label": "Uwzględniaj moje gry"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Kontroluj Swoje Dane",
-                "description": "Zawsze masz pełną kontrolę nad swoimi danymi na Bloob.io. Bloob.io można grać anonimowo. Jeśli chcesz usunąć swoje dane, możesz to zrobić tutaj.",
+                "description": "Możesz grać jako gość. Polityka prywatności wyjaśnia, co zachowujemy po usunięciu konta.",
                 "descriptionUnlink": "Jeśli masz konto, najpierw musisz odłączyć swój email i wrócić tutaj.",
                 "descriptionSocialLink": "Twoje konto jest połączone z inną platformą ({social}) i tam możesz zarządzać swoimi danymi."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Sprawdzam połączenie...",
                 "clientOffline": "Sprawdź swoje połączenie",
                 "serverOffline": "Serwer jest offline",
-                "serverMaintenance": "Prace serwisowe na serwerze",
+                "serverMaintenance": "Trwa aktualizacja Bloob.io",
                 "unknown": "Nie znaleziono problemu"
             },
             "content": {
                 "clientOffline": "Wygląda na to, że jesteś offline. Sprawdź swoje połączenie z internetem.",
-                "serverMaintenance": "Serwer gry jest teraz w trakcie konserwacji, żeby poprawić Twoje doświadczenia. Wróć za chwilę!",
+                "serverMaintenance": "Trwa aktualizacja Bloob.io. Wkrótce znów zagrasz!",
                 "serverOffline": "Wygląda na to, że serwer gry niespodziewanie jest offline. Sprawdź stronę statusu po aktualizacje. Pracujemy nad tym, żeby wszystko wróciło do normy!",
                 "serverUnavailable": "Nie udało się sprawdzić statusu serwera. Możesz spróbować sprawdzić status ręcznie.",
                 "clientRestrictedNetwork": "Wygląda na to, że jesteś w ograniczonej sieci (jak w szkole czy w pracy), co może wpływać na Twoje połączenie. Spróbuj użyć VPN-a albo przełącz się na dane mobilne.",
@@ -1904,6 +1981,16 @@
             "connected": "Twoje konto Discord jest połączone.",
             "notConnected": "Nie połączono",
             "onlyWayIn": "Twoje konto Discord jest połączone. Dodaj adres e-mail, żeby móc je rozłączyć."
+        },
+        "update": {
+            "paused": "Nowe mecze są wstrzymane na czas aktualizacji",
+            "playAgainSoon": "Wkrótce znów zagrasz, a ta strona odświeży się sama.",
+            "botsOpen": "Nadal możesz grać z botami, ale restart może przerwać mecz.",
+            "anyMoment": "Bloob.io zaraz uruchomi się ponownie z powodu aktualizacji.",
+            "restarting": "Bloob.io uruchamia się ponownie",
+            "keepOpen": "Zwykle nie trwa to długo. Zostaw tę stronę otwartą, a połączenie wróci automatycznie.",
+            "tryingAgain": "Ponawiam próbę...",
+            "matchEnded": "Twój mecz się zakończył, bo Bloob.io uruchomiło się ponownie z powodu aktualizacji."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Samouczek",
         "skip": "Pomiń samouczek",
         "gotIt": "Jasne",
-        "keepPlaying": "Graj dalej"
+        "keepPlaying": "Graj dalej",
+        "learnByPlaying": "Wolisz uczyć się, grając?",
+        "play": "Przejdź samouczek",
+        "learnByPlayingShort": "Albo ucz się, grając:"
     },
     "shop": {
         "welcome": {

@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Finnish",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Toimintoa ei voitu suorittaa. Päivitä sivu, jos tämä jatkuu.",
             "invalidEmail": "Annettu sähköpostiosoite on virheellinen.",
             "invalidAction": "Annettiin virheellinen toimintotyyppi \"{type}\".",
-            "maintenance": "Et voi suorittaa tätä toimintoa, kun huoltotila on käytössä.",
+            "maintenance": "Uudet ottelut ovat tauolla päivityksen takia. Pääset pian taas pelaamaan.",
             "missingArguments": "Tälle toiminnolle tarvittavat argumentit puuttuvat.",
             "missingAction": "Toimintotyyppi vaaditaan.",
             "cannotSelf": "Et voi suorittaa tätä toimintoa itsellesi.",
@@ -902,7 +902,14 @@
         "tricks": "{n} tikkiä | {n} tikki | {n} tikkiä",
         "dailyPlayed": "{n} pelannut | {n} pelannut | {n} pelannut",
         "dailyStreakInARow": "{n} päivää putkeen | {n} päivä putkeen | {n} päivää putkeen",
-        "rounds": "{n} kierrosta | {n} kierros | {n} kierrosta"
+        "rounds": "{n} kierrosta | {n} kierros | {n} kierrosta",
+        "update": {
+            "matchFinish": "Uudelleenkäynnistys {n} minuutin päästä. Ehdit vielä pelata tämän ottelun loppuun. | Uudelleenkäynnistys {n} minuutin päästä. Ehdit vielä pelata tämän ottelun loppuun. | Uudelleenkäynnistys {n} minuutin päästä. Ehdit vielä pelata tämän ottelun loppuun.",
+            "matchCutOff": "Uudelleenkäynnistys {n} minuutin päästä. Tämä ottelu voi katketa. | Uudelleenkäynnistys {n} minuutin päästä. Tämä ottelu voi katketa. | Uudelleenkäynnistys {n} minuutin päästä. Tämä ottelu voi katketa.",
+            "pausedBackIn": "Uudet ottelut ovat tauolla päivityksen takia. Jatketaan noin {n} minuutin päästä. | Uudet ottelut ovat tauolla päivityksen takia. Jatketaan noin {n} minuutin päästä. | Uudet ottelut ovat tauolla päivityksen takia. Jatketaan noin {n} minuutin päästä.",
+            "restartsIn": "Bloob.io käynnistyy uudelleen päivitystä varten {n} minuutin päästä. | Bloob.io käynnistyy uudelleen päivitystä varten {n} minuutin päästä. | Bloob.io käynnistyy uudelleen päivitystä varten {n} minuutin päästä.",
+            "playAgainAfter": "Bloob.io käynnistyy uudelleen {n} minuutin päästä. Pääset pelaamaan heti sen jälkeen, ja tämä sivu päivittyy itsestään. | Bloob.io käynnistyy uudelleen {n} minuutin päästä. Pääset pelaamaan heti sen jälkeen, ja tämä sivu päivittyy itsestään. | Bloob.io käynnistyy uudelleen {n} minuutin päästä. Pääset pelaamaan heti sen jälkeen, ja tämä sivu päivittyy itsestään."
+        }
     },
     "articles": {
         "title": "Artikkelit"
@@ -1065,7 +1072,6 @@
         "createAccount": "Luo tili",
         "unlinkMyAccount": "Irrota tili",
         "deleteMyAccount": "Poista tili",
-        "maintenance": "Huolto",
         "admin": "Ylläpito",
         "nsfw": "K18",
         "specificCards": "Tiettyjä Kortteja",
@@ -1402,7 +1408,8 @@
                 "soon": "Muutkin etsivät. Matsin pitäisi löytyä pian.",
                 "busy": "Yleensä vilkasta tähän aikaan. Ei pitäisi kestää kauan.",
                 "quiet": "Hiljaista juuri nyt. Yleensä vilkastuu klo {time} alkaen.",
-                "quietAll": "Hiljaista juuri nyt. Tässä voi mennä hetki."
+                "quietAll": "Hiljaista juuri nyt. Tässä voi mennä hetki.",
+                "nobodyYet": "Ei vielä ketään muuta, mutta etsitään edelleen."
             },
             "runner": {
                 "play": "Pelaa odottaessasi",
@@ -1415,6 +1422,77 @@
                 "words": "ODOTA TYLSÄÄ HAUSKA",
                 "royalFlush": "Kuningasvärisuora!",
                 "stopWithKey": "Lopeta pelaaminen painamalla {key}"
+            },
+            "standing": {
+                "title": "Matsimaine",
+                "lowHint": "Sun matsimaine on heikko",
+                "level": {
+                    "low": "Heikko",
+                    "high": "Hyvä"
+                },
+                "summary": {
+                    "low": "Pari viime matsia päättyi kesken. Pelaa vielä muutama loppuun, niin pääset taas muiden joukkoon.",
+                    "normal": "Pelaa matsit loppuun, niin saat ensin vastaan pelaajia, jotka tekevät samoin.",
+                    "high": "Pelaat matsit loppuun, joten saat ensin vastaan pelaajia, jotka tekevät samoin."
+                },
+                "recent": "Sun viimeisimmät matsit, uusin ensin",
+                "outcome": {
+                    "left": "Keskeytetty",
+                    "kicked": "Potkittu ulos missattujen vuorojen takia",
+                    "away": "Poissa, kun matsi löytyi"
+                },
+                "howItWorks": "Miten se toimii",
+                "help": {
+                    "title": "Miten matsimaine toimii",
+                    "intro": "Matsinhaku yhdistää ensin pelaajat, jotka pelaavat matsinsa loppuun, ja sun matsimaineesta se näkee, kuka tekee niin. Ketään ei koskaan jätetä ulkopuolelle, ja vain sä näet omasi.",
+                    "changesTitle": "Mikä siihen vaikuttaa",
+                    "finishTitle": "Matsin pelaaminen loppuun pitää sen ylhäällä",
+                    "finishText": "Luovutus napilla lasketaan loppuun pelaamiseksi.",
+                    "leaveTitle": "Kesken lähteminen laskee sitä",
+                    "leaveText": "Samoin potkut missatuista vuoroista tai poissaolo, kun hakemasi matsi alkaa.",
+                    "recoverTitle": "Se palautuu, kun pelaat",
+                    "recoverText": "Vain sun 20 viimeisintä matsia lasketaan."
+                }
+            },
+            "offers": {
+                "title": "Etkö halua odottaa?",
+                "titleWaited": "Olet odottanut jo hetken",
+                "titleBusy": "Tai pelaa heti",
+                "playBot": "Pelaa bottia vastaan",
+                "playBotIn": "Pelaa bottia vastaan pelissä {game}",
+                "botHint": "Etsitään edelleen, kun pelaat",
+                "botHintWaited": "Voit vaihtaa, kun pelaaja löytyy",
+                "invite": "Kutsu kaveri",
+                "inviteHint": "Avaa yksityinen matsi ja jaa sen linkki"
+            },
+            "background": {
+                "looking": "Etsitään yhä oikeaa vastustajaa",
+                "lookingDetail": "Kysytään sulta ennen kuin mikään muuttuu",
+                "paused": "Etsitään pelaajaa taas tämän matsin jälkeen",
+                "pausedNext": "Etsitään taas, kun sun seuraava matsi alkaa",
+                "fellThrough": "Se pelaaja ei pääse pelaamaan nyt, mutta etsitään edelleen.",
+                "stop": "Lopeta haku",
+                "stopped": "Poistuit matsista, joten vastustajan etsiminen lopetettiin.",
+                "leaveKeeps": "Matsi bottia vastaan päättyy, ja etsitään edelleen oikeaa vastustajaa.",
+                "backToSearching": "Takaisin hakuun",
+                "keptPlace": "Matsi bottia vastaan on ohi, ja sun paikka haussa säilyi.",
+                "foundTitle": "Pelaaja löytyi!",
+                "found": "{name} haluaa pelata!",
+                "foundIn": "{name} haluaa pelata peliä {game}!",
+                "foundSeveral": "Pelaajia on valmiina peliin {game}!",
+                "endsMatch": "Jos vaihdat, sun matsi bottia vastaan päättyy",
+                "matchOver": "Matsi bottia vastaan on ohi, et menetä mitään",
+                "yourAnswer": "Odotetaan sun vastausta",
+                "waitingForAnswer": "Odotetaan vastausta",
+                "waitingFor": "Odotetaan {name}:n vastausta",
+                "saidYes": "Sanoit kyllä",
+                "goesOn": "Matsi bottia vastaan jatkuu, kunnes hänkin suostuu",
+                "play": "Pelaa {name}:n kanssa",
+                "playThem": "Pelaa heidän kanssaan",
+                "finishFirst": "Pelaa tämä ensin loppuun",
+                "notNow": "Ei nyt",
+                "backOut": "Peru",
+                "seeCard": "Katso {name}:n profiili"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "Et ehkä pysty liittymään takaisin, jos päätät lähteä.",
             "leaveLast": "Koska olet pelin ainoa henkilö, ottelu suljetaan, kun lähdet.",
             "leaveAsHost": "Kun lähdet, joku muu ottaa isännän roolin.",
-            "leaveOrForfeit": "Luovutus lasketaan tappioksi, mutta ei keskeyttämiseksi."
+            "leaveOrForfeit": "Luovutus lasketaan tappioksi, mutta ei keskeyttämiseksi.",
+            "leaveStanding": "Pelaajat, jotka pelaavat matsinsa loppuun, pääsevät ensin toistensa pariksi."
         },
         "daily": {
             "title": "Päivän peli",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Sinulla on tallentamattomia muutoksia, jotka poistuvat, jos jatkat.",
         "accountDeletion": "Tilisi poistaminen on peruuttamatonta ja se tyhjentää profiilisi, edistymisesi ja tilastosi.",
         "notMeWarning": "Jatkamalla kirjaudut ulos ja sinut ohjataan sivulle, joka mahdollistaa uloskirjautumisen kaikilla laitteilla. Tämän jälkeen voit kirjautua sisään normaalisti.",
-        "matchesDisabled": "Et voi luoda tai liittyä otteluun juuri nyt",
         "fileUpload": "Klikkaa selataksesi tai vedä tiedosto(t) tänne",
         "fileUploadMore": "Lisää tiedostoja vetämällä tai klikkaamalla tässä",
         "gameJoin": "Liity {title} otteluun",
-        "gameHelp": "{title} Apua",
         "areYouSure": "Oletko varma?",
         "automaticTitle": "Sovita otsikko sun tasoon",
         "customizePreset": "Muokkaa tätä esiasetusta mieltymystesi mukaan.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analytiikka",
-                "description": "Bloob.io seuraa anonyymisti analytiikkaa yksityisyyttä kunnioittavalla, itse isännöidyllä analytiikkapalvelimella. Tietojasi ei jaeta koskaan muiden kanssa. Voit halutessasi kieltäytyä tästä.",
+                "description": "Analytiikka auttaa meitä päättämään, mihin käytämme aikaamme, esimerkiksi mitä pelejä parannamme ja mitä kieliä lisäämme. Se toimii omalla palvelimellamme, eikä mitään jaeta kolmansille osapuolille. Kävijätunnisteen avulla laskemme käyntejä ja tunnistamme palaavat pelaajat. Voit poistaa analytiikan käytöstä tässä selaimessa.",
                 "blocked": "Analytiikka ei ole aktiivinen. Selaimesi tai laajennuksesi saattaa olla estänyt sen.",
                 "dnt": "Selaimesi on asetettu \"Älä seuraa\" (DNT) -tilaan. Kunnioitamme pyyntöäsi emmekä seuraa sinua."
             },
             "research": {
                 "title": "Tutkimus",
-                "description": "Joitakin pelejä voidaan tallentaa nimettömästi tutkijoille, jotka tutkivat, miten ihmiset pelaavat. Mitään, mistä sinut voisi tunnistaa, ei koskaan jaeta, ja voit jättää pelisi pois milloin tahansa.",
+                "description": "Joissakin peleissä yhdistämme kierroksesi koodilla tutkimusta varten. Poista asetus käytöstä, niin tulevia otteluitasi ei oteta mukaan.",
                 "label": "Ota pelini mukaan"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Hallitse Tietojasi",
-                "description": "Olet aina täysin hallinnassa omista tiedoistasi Bloob.io:ssa. Bloob.io:ta voi pelata anonyymisti. Jos haluat poistaa tietosi, voit tehdä sen täällä.",
+                "description": "Voit pelata vieraana. Tietosuojaseloste kertoo, mitä säilytämme tilin poistamisen jälkeen.",
                 "descriptionUnlink": "Jos sinulla on tili, sinun on ensin irrotettava sähköpostisi ja palattava tänne.",
                 "descriptionSocialLink": "Sun tili on linkitetty toiseen palveluun ({social}), ja sun tietoja voi hallita siellä."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Yhdistetään...",
                 "clientOffline": "Tarkista sun yhteys",
                 "serverOffline": "Palvelin on offline",
-                "serverMaintenance": "Palvelimen huolto",
+                "serverMaintenance": "Bloob.io päivittyy",
                 "unknown": "Ei löytynyt ongelmia"
             },
             "content": {
                 "clientOffline": "Näyttää siltä, että oot offline. Tarkista sun nettiyhteys.",
-                "serverMaintenance": "Peliserveri on nyt huollossa, jotta sun kokemus paranisi. Tule takas pian!",
+                "serverMaintenance": "Bloob.io päivittyy juuri nyt. Pääset pian taas pelaamaan!",
                 "serverOffline": "Näyttää siltä, että peliserveri on yllättäen offline. Tarkista statussivulta päivitykset. Me yritetään saada hommat taas toimimaan!",
                 "serverUnavailable": "Emme pystyneet tarkistamaan serverin tilaa. Voit yrittää tarkistaa sen manuaalisesti.",
                 "clientRestrictedNetwork": "Näyttää siltä, että oot rajoitetulla verkolla (kuten koulussa tai töissä), mikä voi vaikuttaa sun yhteyteen. Kokeile VPN:ää tai vaihda mobiilidataan.",
@@ -1904,6 +1981,16 @@
             "connected": "Discord-tilisi on yhdistetty.",
             "notConnected": "Ei yhdistetty",
             "onlyWayIn": "Discord-tilisi on yhdistetty. Lisää sähköpostiosoite, jotta voit irrottaa sen."
+        },
+        "update": {
+            "paused": "Uudet ottelut ovat tauolla päivityksen takia",
+            "playAgainSoon": "Pääset pian taas pelaamaan, ja tämä sivu päivittyy itsestään.",
+            "botsOpen": "Voit yhä pelata botteja vastaan, mutta uudelleenkäynnistys voi katkaista ottelusi.",
+            "anyMoment": "Bloob.io käynnistyy kohta uudelleen päivitystä varten.",
+            "restarting": "Bloob.io käynnistyy uudelleen",
+            "keepOpen": "Tässä ei yleensä kestä kauan. Pidä tämä sivu auki, niin yhteys palautuu automaattisesti.",
+            "tryingAgain": "Yritetään uudelleen...",
+            "matchEnded": "Ottelusi päättyi, koska Bloob.io käynnistyi uudelleen päivitystä varten."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Opastus",
         "skip": "Ohita opastus",
         "gotIt": "Selvä",
-        "keepPlaying": "Jatka pelaamista"
+        "keepPlaying": "Jatka pelaamista",
+        "learnByPlaying": "Opitko mieluummin pelaamalla?",
+        "play": "Aloita opastus",
+        "learnByPlayingShort": "Tai opi pelaamalla:"
     },
     "shop": {
         "welcome": {

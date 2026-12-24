@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Turkish",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Bu işlem tamamlanamadı. Bu sürekli oluyorsa sayfayı yenile.",
             "invalidEmail": "Geçersiz bir e-posta adresi verildi.",
             "invalidAction": "Geçersiz bir eylem türü \"{type}\" verildi.",
-            "maintenance": "Bakım modu aktifken bu işlemi gerçekleştiremezsin.",
+            "maintenance": "Yeni maçlar bir güncelleme için duraklatıldı. Yakında tekrar oynayabilirsin.",
             "missingArguments": "Bu işlem için gerekli argümanlar eksik.",
             "missingAction": "Bir işlem türü gerekiyor.",
             "cannotSelf": "Bu işlemi kendine yapamazsın.",
@@ -685,7 +685,7 @@
             "nameWonRound": "{name} turu kazandı",
             "yourTurnBreaking": "Sen {extra} kırıyorsun",
             "nameTurnBreaking": "{name} kırılıyor",
-            "roundSummary": "Tur Tur Özeti",
+            "roundSummary": "Tur Özeti",
             "roundCount": "{current} tur, toplam {total} turdan",
             "roundCurrent": "Tur {current}",
             "questionCount": "Soru {current} / {total}",
@@ -902,7 +902,14 @@
         "tricks": "{n} el | {n} el | {n} el",
         "dailyPlayed": "{n} kişi oynadı | {n} kişi oynadı | {n} kişi oynadı",
         "dailyStreakInARow": "Üst üste {n} gün | Üst üste {n} gün | Üst üste {n} gün",
-        "rounds": "{n} tur | {n} tur | {n} tur"
+        "rounds": "{n} tur | {n} tur | {n} tur",
+        "update": {
+            "matchFinish": "{n} dakika içinde yeniden başlıyor. Bu maçı hâlâ bitirebilirsin. | {n} dakika içinde yeniden başlıyor. Bu maçı hâlâ bitirebilirsin. | {n} dakika içinde yeniden başlıyor. Bu maçı hâlâ bitirebilirsin.",
+            "matchCutOff": "{n} dakika içinde yeniden başlıyor. Bu maç yarıda kesilebilir. | {n} dakika içinde yeniden başlıyor. Bu maç yarıda kesilebilir. | {n} dakika içinde yeniden başlıyor. Bu maç yarıda kesilebilir.",
+            "pausedBackIn": "Yeni maçlar bir güncelleme için duraklatıldı. Yaklaşık {n} dakika sonra geri döneceğiz. | Yeni maçlar bir güncelleme için duraklatıldı. Yaklaşık {n} dakika sonra geri döneceğiz. | Yeni maçlar bir güncelleme için duraklatıldı. Yaklaşık {n} dakika sonra geri döneceğiz.",
+            "restartsIn": "Bloob.io bir güncelleme için {n} dakika içinde yeniden başlayacak. | Bloob.io bir güncelleme için {n} dakika içinde yeniden başlayacak. | Bloob.io bir güncelleme için {n} dakika içinde yeniden başlayacak.",
+            "playAgainAfter": "Bloob.io {n} dakika içinde yeniden başlayacak. Hemen ardından tekrar oynayabilirsin, bu sayfa da kendiliğinden güncellenecek. | Bloob.io {n} dakika içinde yeniden başlayacak. Hemen ardından tekrar oynayabilirsin, bu sayfa da kendiliğinden güncellenecek. | Bloob.io {n} dakika içinde yeniden başlayacak. Hemen ardından tekrar oynayabilirsin, bu sayfa da kendiliğinden güncellenecek."
+        }
     },
     "articles": {
         "title": "Yazılar"
@@ -1065,7 +1072,6 @@
         "createAccount": "Hesap Oluştur",
         "unlinkMyAccount": "Hesabımın Bağlantısını Kaldır",
         "deleteMyAccount": "Hesabımı Sil",
-        "maintenance": "Bakım",
         "admin": "Yönetici",
         "nsfw": "Uygunsuz İçerik",
         "specificCards": "Belirli Kartlar",
@@ -1402,7 +1408,8 @@
                 "soon": "Başkaları da arıyor. Maç yakın olmalı.",
                 "busy": "Bu saatte genelde kalabalık. Uzun sürmemeli.",
                 "quiet": "Şu an sakin. Genelde {time} itibarıyla hareketlenir.",
-                "quietAll": "Şu an sakin. Biraz sürebilir."
+                "quietAll": "Şu an sakin. Biraz sürebilir.",
+                "nobodyYet": "Hâlâ başka kimse yok ama aramaya devam ediyoruz."
             },
             "runner": {
                 "play": "Beklerken oyna",
@@ -1415,6 +1422,77 @@
                 "words": "BEKLE SIKICI EĞLENCE",
                 "royalFlush": "Floş royal!",
                 "stopWithKey": "Oynamayı bırakmak için {key}"
+            },
+            "standing": {
+                "title": "Güvenilirlik",
+                "lowHint": "Güvenilirliğin düşük",
+                "level": {
+                    "low": "Düşük",
+                    "high": "İyi"
+                },
+                "summary": {
+                    "low": "Son maçlarından birkaçı erken bitti. Birkaç maç daha bitirince yine herkesle eşleşirsin.",
+                    "normal": "Maçlarını bitir, önce senin gibi bitirenlerle eşleş.",
+                    "high": "Maçlarını bitiriyorsun, bu yüzden önce senin gibi bitirenlerle eşleşiyorsun."
+                },
+                "recent": "Son maçların, en yeniden eskiye",
+                "outcome": {
+                    "left": "Erken çıktın",
+                    "kicked": "Sıra kaçırdığın için atıldın",
+                    "away": "Maç bulununca yoktun"
+                },
+                "howItWorks": "Nasıl çalışır",
+                "help": {
+                    "title": "Güvenilirlik nasıl çalışır",
+                    "intro": "Eşleştirme, maçlarını bitiren oyuncuları önce birbiriyle buluşturur ve kimin bitirdiğini güvenilirliğinden anlar. Kimse asla eşleştirmenin dışında bırakılmaz ve güvenilirliğini sadece sen görebilirsin.",
+                    "changesTitle": "Neler etkiler",
+                    "finishTitle": "Maç bitirmek yüksek tutar",
+                    "finishText": "Butonla pes etmek de bitirmek sayılır.",
+                    "leaveTitle": "Erken çıkmak düşürür",
+                    "leaveText": "Sıra kaçırdığın için atılmak ya da bulduğun maç başlarken orada olmamak da öyle.",
+                    "recoverTitle": "Oynadıkça düzelir",
+                    "recoverText": "Sadece son 20 maçın sayılır."
+                }
+            },
+            "offers": {
+                "title": "Beklemek istemiyor musun?",
+                "titleWaited": "Bir süredir bekliyorsun",
+                "titleBusy": "Ya da hemen oyna",
+                "playBot": "Bota karşı oyna",
+                "playBotIn": "Bota karşı {game} oyna",
+                "botHint": "Sen oynarken aramaya devam ederiz",
+                "botHintWaited": "Bir oyuncu gelince geçiş yapabilirsin",
+                "invite": "Bir arkadaşını davet et",
+                "inviteHint": "Özel bir maç aç ve bağlantısını paylaş"
+            },
+            "background": {
+                "looking": "Hâlâ gerçek bir rakip arıyoruz",
+                "lookingDetail": "Bir şey değişmeden önce sana soracağız",
+                "paused": "Bu maçtan sonra yeniden oyuncu arayacağız",
+                "pausedNext": "Sonraki maçın başlayınca yeniden arayacağız",
+                "fellThrough": "O oyuncu şu an oynayamıyor ama aramaya devam ediyoruz.",
+                "stop": "Aramayı bırak",
+                "stopped": "Maçtan ayrıldın, bu yüzden rakip aramayı bıraktık.",
+                "leaveKeeps": "Bota karşı maçın bitecek ve gerçek bir rakip aramaya devam edeceğiz.",
+                "backToSearching": "Aramaya dön",
+                "keptPlace": "Bota karşı maçın bitti ve aramadaki yerini korudun.",
+                "foundTitle": "Bir oyuncu geldi!",
+                "found": "{name} oynamak istiyor!",
+                "foundIn": "{name} {game} oynamak istiyor!",
+                "foundSeveral": "{game} için oyuncular hazır!",
+                "endsMatch": "Geçiş yaparsan bota karşı maçın biter",
+                "matchOver": "Bota karşı maçın bitti, bir şey kaybetmezsin",
+                "yourAnswer": "Senin yanıtını bekliyoruz",
+                "waitingForAnswer": "Yanıt bekleniyor",
+                "waitingFor": "{name} adlı oyuncunun yanıtı bekleniyor",
+                "saidYes": "Evet dedin",
+                "goesOn": "O da evet diyene kadar bota karşı maçın sürer",
+                "play": "{name} ile oyna",
+                "playThem": "Onlarla oyna",
+                "finishFirst": "Önce bunu bitir",
+                "notNow": "Şimdi değil",
+                "backOut": "Vazgeç",
+                "seeCard": "{name} adlı oyuncunun kartını gör"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "Eğer çıkmayı seçersen, geri dönemeyebilirsin.",
             "leaveLast": "Oyunda tek kişi olduğun için, çıkınca maç kapanacak.",
             "leaveAsHost": "Çıkınca başka biri yeni ev sahibi olacak.",
-            "leaveOrForfeit": "Pes etmek yenilgi sayılır ama maçı terk etmek sayılmaz."
+            "leaveOrForfeit": "Pes etmek yenilgi sayılır ama maçı terk etmek sayılmaz.",
+            "leaveStanding": "Maçlarını bitiren oyuncular önce birbiriyle eşleşir."
         },
         "daily": {
             "title": "Günlük",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Kaydedilmemiş değişikliklerin var ve ilerlersen bunlar silinecek.",
         "accountDeletion": "Hesabını silmek geri alınamaz ve profilini, ilerlemeni ve istatistiklerini temizler.",
         "notMeWarning": "İlerlersen oturumun kapatılacak ve tüm cihazlarda oturumu kapatmanı sağlayan bir sayfaya yönlendirileceksin. Bundan sonra normalde olduğu gibi tekrar giriş yapabilirsin.",
-        "matchesDisabled": "Şu anda bir maça katılamaz veya oluşturamazsın",
         "fileUpload": "Tıkla ve göz at ya da dosyanı buraya sürükle",
         "fileUploadMore": "Buraya tıklayarak veya sürükleyerek daha fazla dosya ekle",
         "gameJoin": "{title} Maçına Katıl",
-        "gameHelp": "{title} Yardım",
         "areYouSure": "Emin misin?",
         "automaticTitle": "Seviyene uygun bir başlık seç.",
         "customizePreset": "Bu ön ayarı istediğin gibi özelleştir.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analitik",
-                "description": "Bloob.io, gizlilik dostu, kendi sunucusunda barındırılan analitik sunucusunu kullanarak anonim olarak analitik izler. Verilerin asla başkalarıyla paylaşılmaz. İstersen bu durumdan çıkabilirsin.",
+                "description": "Analitikler, hangi oyunları geliştireceğimiz ve hangi dilleri ekleyeceğimiz gibi konularda zamanımızı nereye ayıracağımıza karar vermemize yardım ediyor. Kendi sunucumuzda çalışıyorlar ve hiçbir şey üçüncü taraflarla paylaşılmıyor. Ziyaretçi kimliği, ziyaretleri sayar ve geri dönen oyuncuları tanır. Analitiği bu tarayıcıda kapatabilirsin.",
                 "blocked": "Analitikler aktif değil. Tarayıcın veya eklentin bunu engellemiş olabilir.",
                 "dnt": "Tarayıcında \"Takip Etme\" (DNT) ayarı etkin. Talebini onaylıyoruz ve seni takip etmiyoruz."
             },
             "research": {
                 "title": "Araştırma",
-                "description": "Bazı oyunlar, insanların nasıl oynadığını inceleyen araştırmacılar için anonim olarak kaydedilebilir. Seni tanımlayabilecek hiçbir şey asla paylaşılmaz ve oyunlarını istediğin zaman hariç tutabilirsin.",
+                "description": "Bazı oyunlarda araştırma için turlarını bir kodla birbirine bağlarız. Gelecek maçlarının dahil edilmesini istemiyorsan bu seçeneği kapat.",
                 "label": "Oyunlarımı dahil et"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Verilerini Kontrol Et",
-                "description": "Bloob.io'da verilerinin her zaman tam kontrolü senin elinde. Bloob.io anonim olarak oynanabilir. Eğer verilerini silmek istersen, buradan yapabilirsin.",
+                "description": "Misafir olarak oynayabilirsin. Hesap silindikten sonra hangi verileri sakladığımızı Gizlilik Politikası'nda bulabilirsin.",
                 "descriptionUnlink": "Eğer bir hesabın varsa, önce e-postanı kaldırman ve sonra buraya geri gelmen gerekiyor.",
                 "descriptionSocialLink": "Hesabın başka bir platforma ({social}) bağlı ve verilerin orada kontrol edilebilir."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Bağlantı kontrol ediliyor...",
                 "clientOffline": "Bağlantını kontrol et",
                 "serverOffline": "Sunucu kapalı",
-                "serverMaintenance": "Sunucu bakımı",
+                "serverMaintenance": "Bloob.io güncelleniyor",
                 "unknown": "Sorun bulunamadı"
             },
             "content": {
                 "clientOffline": "Görünüşe göre çevrimdışı gibisin. İnternet bağlantını kontrol et.",
-                "serverMaintenance": "Oyun sunucusu şu anda deneyimini geliştirmek için bakımda. Yakında geri dön!",
+                "serverMaintenance": "Bloob.io şu anda güncelleniyor. Yakında tekrar oynayabilirsin!",
                 "serverOffline": "Görünüşe göre oyun sunucusu beklenmedik bir şekilde çevrimdışı. Güncellemeler için durum sayfasını kontrol et. Her şeyi tekrar çevrimiçi hale getirmek için çalışıyoruz!",
                 "serverUnavailable": "Sunucu durumunu kontrol edemedik. Durumu manuel olarak kontrol etmeyi deneyebilirsin.",
                 "clientRestrictedNetwork": "Görünüşe göre kısıtlı bir ağdasın (okulda ya da işte gibi), bu da bağlantını etkileyebilir. Bir VPN kullanmayı ya da mobil veriye geçmeyi dene.",
@@ -1904,6 +1981,16 @@
             "connected": "Discord hesabın bağlı.",
             "notConnected": "Bağlı değil",
             "onlyWayIn": "Discord hesabın bağlı. Bağlantısını kesebilmek için bir e-posta adresi ekle."
+        },
+        "update": {
+            "paused": "Yeni maçlar bir güncelleme için duraklatıldı",
+            "playAgainSoon": "Yakında tekrar oynayabilirsin, bu sayfa da kendiliğinden güncellenecek.",
+            "botsOpen": "Botlara karşı hâlâ oynayabilirsin ama yeniden başlatma maçını yarıda kesebilir.",
+            "anyMoment": "Bloob.io bir güncelleme için birazdan yeniden başlayacak.",
+            "restarting": "Bloob.io yeniden başlıyor",
+            "keepOpen": "Bu genellikle uzun sürmez. Bu sayfayı açık tut, otomatik olarak yeniden bağlanacaksın.",
+            "tryingAgain": "Tekrar deneniyor...",
+            "matchEnded": "Bloob.io bir güncelleme için yeniden başladığından maçın sona erdi."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Öğretici",
         "skip": "Öğreticiyi atla",
         "gotIt": "Anladım",
-        "keepPlaying": "Oynamaya devam et"
+        "keepPlaying": "Oynamaya devam et",
+        "learnByPlaying": "Oynayarak öğrenmeyi mi tercih edersin?",
+        "play": "Öğreticiyi başlat",
+        "learnByPlayingShort": "Ya da oynayarak öğren:"
     },
     "shop": {
         "welcome": {

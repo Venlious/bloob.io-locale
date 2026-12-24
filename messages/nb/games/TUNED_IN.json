@@ -2,114 +2,116 @@
     "options": {
         "consensus": {
             "title": "Delt indikator",
-            "help": "Når det er aktivert, deler laget eller co-op-gruppen en enkelt indikator som alle beveger seg sammen med — uansett hvor den ender opp, er det svaret. Når det er deaktivert, har hver spiller sin egen indikator, og lagets svar er gjennomsnittet av alles endelige posisjon."
+            "help": "Når det er aktivert, deler laget eller samarbeidsgruppen én indikator som alle flytter sammen, og der den havner, er svaret. Når det er deaktivert, har hver spiller sin egen indikator, og lagets svar er gjennomsnittet av alles sluttposisjoner."
         },
         "winAmountRounds": {
             "title": "Runder",
             "help": "Hvor mange runder kampen varer. Justerer automatisk antall runder basert på hvor mange spillere som er med: 4 runder for 2 spillere, 3 for 3-4, 2 for 5-6, og 1 for 7 eller flere."
         },
         "pickingTime": {
-            "title": "Tid for å skrive ledetråder"
+            "title": "Tid for å skrive hint"
         },
         "revealTime": {
             "title": "Visningstid for resultater",
-            "help": "Hvor lenge resultatene vises etter at hver ledetråd er avslørt."
+            "help": "Hvor lenge resultatene vises etter at hvert hint er avslørt."
         },
         "promptSelection": {
-            "title": "Valg av prompt",
-            "help": "Når det er aktivert, kan spillerne velge mellom 3 forskjellige spektra hver runde i stedet for å få tildelt ett."
+            "title": "Valg av skala",
+            "help": "Når det er aktivert, kan spillerne velge mellom 3 forskjellige skalaer hver runde i stedet for å få tildelt én."
         },
         "stepScoring": {
             "title": "Stegpoeng",
-            "help": "Når det er aktivert, får du poeng i faste bånd (75/50/25) basert på avstanden fra målet i stedet for at det skalerer jevnt."
+            "help": "Når det er aktivert, får du poeng i faste steg (75/50/25) basert på avstanden til målet i stedet for at poengene øker jevnt."
         },
         "authorPoints": {
-            "title": "Ledetråd Giver Bonus",
-            "help": "Når det er aktivert, tjener den som gir ledetråder halvparten av gjennomsnittspoengene som gjetterne får fra ledetråden sin, avrundet nedover. Bare i solo-modus."
+            "title": "Bonus for hintgiver",
+            "help": "Når det er aktivert, får den som gir hintet halvparten av gjennomsnittspoengene gjetterne får fra hintet, avrundet nedover. Bare i enkeltspill."
         },
         "visibility": {
-            "title": "Live posisjoner",
-            "help": "Kontroller hvem som kan se hvor andre beveger seg på spekteret i sanntid.",
+            "title": "Live-posisjoner",
+            "help": "Bestemmer hvem som kan se hvor andre beveger seg på skalaen i sanntid.",
             "data": {
                 "ALL": "Alle",
                 "TEAM": "Bare lag",
                 "PRIVATE": "Skjult"
             },
             "description": {
-                "ALL": "Alle spillere ser hverandres live posisjon på spekteret.",
-                "TEAM": "Spillere ser bare live posisjonene til lagkameratene sine.",
-                "PRIVATE": "Ingen kan se hvor andre er på spekteret."
+                "ALL": "Alle spillere ser hverandres live-posisjon på skalaen.",
+                "TEAM": "Spillere ser bare live-posisjonene til lagkameratene sine.",
+                "PRIVATE": "Ingen kan se hvor andre er på skalaen."
             }
         }
     },
     "presets": {
         "default": {
-            "title": "Mot",
+            "title": "Mot hverandre",
             "description": [
                 "Alle mot alle",
-                "Poeng basert på hvor nærme gjetningen din er"
+                "Poeng basert på hvor nær gjetningen din er"
             ]
         },
         "teams": {
             "title": "Lag",
             "description": [
                 "Konkurrer i lag du velger",
-                "Gjetningen er gjennomsnittet av laget ditt"
+                "Gjetningen er lagets gjennomsnitt"
             ]
         },
         "coopConsensus": {
             "title": "Klassisk Co-op",
             "description": [
-                "Jobbe sammen som ett lag",
+                "Jobb sammen som ett lag",
                 "Flytt en felles indikator sammen",
-                "Poeng blir scoret i faste bånd"
+                "Poeng gis i faste steg"
             ]
         },
         "coopDemocracy": {
-            "title": "Demokrati Kooperativ",
+            "title": "Demokratisk Co-op",
             "description": [
                 "Jobb sammen som ett lag",
-                "Gjetningen er gjennomsnittet til laget ditt"
+                "Gjetningen er lagets gjennomsnitt"
             ]
         }
     },
-    "help": {
-        "rules": {
-            "title": "Hvordan spille",
-            "description": [
-                "Hver runde får hver spiller et hemmelig mål på et spektrum (f.eks. Hot ← → Cold) og skriver et hint om det, uten å bruke ordene fra skalaen.",
-                "Alle spillerne får så gjette hvor hintet lander for hverandres hint. Jo nærmere gjetningen er, jo flere poeng får du."
-            ]
+    "howToPlay": {
+        "clue": {
+            "title": "Skriv et hint",
+            "text": "Du ser et hemmelig mål på en skala. Skriv et hint om hvor det er, uten å bruke skalaens egne ord."
         },
-        "modes": {
-            "title": "Spillmoduser",
-            "description": [
-                "Solo: Alle gjetter på egenhånd og får poeng individuelt.",
-                "Co-op: Hele gruppa deler ett poeng sammen.",
-                "Team: Velg en lagfarge i lobbyen; hvert lag får poeng separat."
-            ]
+        "guess": {
+            "title": "Gjett stedet",
+            "text": "Les en annen spillers hint og dra indikatoren din dit du tror målet deres er."
         },
-        "customize": {
-            "title": "Tilpass reglene",
-            "description": [
-                "Juster poengsystemet, indikatorene og mer i lobbyinnstillingene. Innstillinger som å bytte til trinnbasert poenggiving i stedet for avstandsbasert."
-            ]
+        "reveal": {
+            "title": "Nærmere gir mer",
+            "text": "Målet avsløres. Jo nærmere midten en indikator er, jo flere poeng gir den."
+        },
+        "teams": {
+            "title": "Spill som lag",
+            "text": "På lag er gjetningen gjennomsnittet av lagets indikatorer. I samarbeid kan dere også dele én indikator."
+        },
+        "demo": {
+            "left": "Varm",
+            "right": "Kald",
+            "pack": "Fysisk",
+            "yourClue": "Suppe",
+            "miaClue": "Lava"
         }
     },
     "info": {
         "multipleLanguages": {
             "title": "Flere språk oppdaget",
-            "description": "Vi la merke til at spillerne bruker forskjellige språk. For å sikre at alle forstår ledetrådene, velg alle språkene du forstår — når alle har minst ett felles, starter spillet.",
-            "leave": "Jeg kan ikke delta på noe av disse språkene",
-            "leaveDescription": "Det er helt greit — ingen statistikk eller seire vil bli registrert for noen hvis du forlater nå.",
+            "description": "Vi la merke til at spillerne bruker forskjellige språk. Velg alle språkene du forstår, så alle skjønner hintene. Spillet starter når alle har minst ett språk felles.",
+            "leave": "Jeg kan ikke delta på noen av disse språkene",
+            "leaveDescription": "Det er helt greit. Hvis du går nå, blir det ikke registrert statistikk eller seire for noen.",
             "agreedTitle": "Du er klar!",
-            "agreedDescription": "Alle er enige om å bruke {language} for ledetrådene sine!"
+            "agreedDescription": "Alle er enige om å bruke {language} til hintene sine!"
         },
         "cluePicking": {
-            "title": "Skriv ledetråden din",
-            "description": "Hold ledetråden vag, men presis — andre vil bruke den til å gjette hvor du er."
+            "title": "Skriv hintet ditt",
+            "description": "Hold hintet vagt, men presist, for de andre bruker det til å gjette hvor målet ditt er."
         },
-        "clueOther": "{name}'s hint",
+        "clueOther": "Hint fra {name}",
         "clueSelf": "Ditt hint",
         "stayQuietHint": "Ikke gi noen ekstra hint mens andre gjetter!",
         "tunedInWinThreshold": "Få minst {threshold} poeng sammen for å vinne!"

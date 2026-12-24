@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal simplified Chinese",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "该操作无法完成。如果一直这样，请刷新页面。",
             "invalidEmail": "提供的邮箱地址无效。",
             "invalidAction": "提供的操作类型“{type}”无效。",
-            "maintenance": "维护模式期间无法执行此操作。",
+            "maintenance": "因更新，新对局已暂停。很快就能继续玩了。",
             "missingArguments": "缺少执行此操作所需的参数。",
             "missingAction": "需要提供操作类型。",
             "cannotSelf": "不能对自己执行此操作。",
@@ -902,7 +902,14 @@
         "tricks": "{n}墩 | {n}墩 | {n}墩",
         "dailyPlayed": "{n}人玩过 | {n}人玩过 | {n}人玩过",
         "dailyStreakInARow": "连续{n}天 | 连续{n}天 | 连续{n}天",
-        "rounds": "{n} 轮 | {n} 轮 | {n} 轮"
+        "rounds": "{n} 轮 | {n} 轮 | {n} 轮",
+        "update": {
+            "matchFinish": "将在{n}分钟后重启。你仍可完成本场对局。 | 将在{n}分钟后重启。你仍可完成本场对局。 | 将在{n}分钟后重启。你仍可完成本场对局。",
+            "matchCutOff": "将在{n}分钟后重启。本场对局可能会中断。 | 将在{n}分钟后重启。本场对局可能会中断。 | 将在{n}分钟后重启。本场对局可能会中断。",
+            "pausedBackIn": "因更新，新对局已暂停。大约{n}分钟后恢复。 | 因更新，新对局已暂停。大约{n}分钟后恢复。 | 因更新，新对局已暂停。大约{n}分钟后恢复。",
+            "restartsIn": "Bloob.io 将在{n}分钟后重启以进行更新。 | Bloob.io 将在{n}分钟后重启以进行更新。 | Bloob.io 将在{n}分钟后重启以进行更新。",
+            "playAgainAfter": "Bloob.io 将在{n}分钟后重启。重启后即可继续玩，本页面会自动更新。 | Bloob.io 将在{n}分钟后重启。重启后即可继续玩，本页面会自动更新。 | Bloob.io 将在{n}分钟后重启。重启后即可继续玩，本页面会自动更新。"
+        }
     },
     "articles": {
         "title": "文章"
@@ -1065,7 +1072,6 @@
         "createAccount": "创建账号",
         "unlinkMyAccount": "解除账号绑定",
         "deleteMyAccount": "删除我的账号",
-        "maintenance": "维护",
         "admin": "管理员",
         "nsfw": "NSFW（18禁）",
         "specificCards": "特定卡牌",
@@ -1402,7 +1408,8 @@
                 "soon": "其他人也在匹配，应该很快就能找到对局。",
                 "busy": "这个时段通常人多，应该不会等太久。",
                 "quiet": "现在人较少，通常{time}起会更热闹。",
-                "quietAll": "现在人少，可能要等一会儿。"
+                "quietAll": "现在人少，可能要等一会儿。",
+                "nobodyYet": "暂时还没有其他人，我们会继续为你匹配。"
             },
             "runner": {
                 "play": "等待时玩一玩",
@@ -1415,6 +1422,77 @@
                 "words": "等待 无聊 好玩",
                 "royalFlush": "皇家同花顺！",
                 "stopWithKey": "按{key}停止游戏"
+            },
+            "standing": {
+                "title": "对局完成度",
+                "lowHint": "你的对局完成度偏低",
+                "level": {
+                    "low": "偏低",
+                    "high": "良好"
+                },
+                "summary": {
+                    "low": "最近有几局提前结束了。再打完几局，就能和大家正常匹配啦。",
+                    "normal": "打完每一局，就能优先匹配到同样会打完对局的玩家。",
+                    "high": "你总能打完对局，所以会优先匹配到同样会打完的玩家。"
+                },
+                "recent": "最近的对局，最新的在前",
+                "outcome": {
+                    "left": "中途退出",
+                    "kicked": "错过回合被踢出",
+                    "away": "匹配成功时不在"
+                },
+                "howItWorks": "如何运作",
+                "help": {
+                    "title": "对局完成度如何运作",
+                    "intro": "匹配会优先让打完对局的玩家互相匹配，对局完成度就是判断的依据。不会有人因此被拒于匹配之外，而且只有你能看到自己的完成度。",
+                    "changesTitle": "影响因素",
+                    "finishTitle": "打完对局可保持完成度",
+                    "finishText": "用按钮认输也算打完对局。",
+                    "leaveTitle": "中途退出会降低完成度",
+                    "leaveText": "因错过回合被踢出，或在你匹配到的对局开始时不在，也会降低完成度。",
+                    "recoverTitle": "继续玩就会恢复",
+                    "recoverText": "只计算你最近的20局。"
+                }
+            },
+            "offers": {
+                "title": "不想等了？",
+                "titleWaited": "你已经等了一会儿",
+                "titleBusy": "或者马上开玩",
+                "playBot": "和人机对战",
+                "playBotIn": "和人机玩{game}",
+                "botHint": "你玩的时候我们会继续为你匹配",
+                "botHintWaited": "有玩家出现时你可以切换",
+                "invite": "邀请一位好友",
+                "inviteHint": "创建一场私人对局并分享链接"
+            },
+            "background": {
+                "looking": "仍在为你匹配真人对手",
+                "lookingDetail": "有任何变动前都会先问你",
+                "paused": "这场对局结束后，我们会再为你匹配玩家",
+                "pausedNext": "下一场对局开始时，我们会再为你匹配玩家",
+                "fellThrough": "那位玩家暂时没法对局，不过我们会继续为你匹配。",
+                "stop": "停止匹配",
+                "stopped": "你离开了对局，所以已停止为你匹配对手。",
+                "leaveKeeps": "你和人机的对局会结束，我们会继续为你匹配真人对手。",
+                "backToSearching": "返回匹配",
+                "keptPlace": "人机对局已经结束，你的匹配进度已保留。",
+                "foundTitle": "有玩家来了！",
+                "found": "{name}想和你玩！",
+                "foundIn": "{name}想和你玩{game}！",
+                "foundSeveral": "有几位玩家准备好玩{game}了！",
+                "endsMatch": "切换后，你和人机的对局就会结束",
+                "matchOver": "人机对局已经结束，切换不会有损失",
+                "yourAnswer": "正在等你回复",
+                "waitingForAnswer": "正在等待对方回复",
+                "waitingFor": "正在等{name}回复",
+                "saidYes": "你已同意",
+                "goesOn": "对方也同意之前，人机对局会继续",
+                "play": "和{name}玩",
+                "playThem": "和他们玩",
+                "finishFirst": "先玩完这局",
+                "notNow": "暂不",
+                "backOut": "撤回",
+                "seeCard": "查看{name}的玩家卡片"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "离开后可能无法重新加入。",
             "leaveLast": "你是本局唯一的玩家，离开后对局将关闭。",
             "leaveAsHost": "你离开后，其他玩家将成为新房主。",
-            "leaveOrForfeit": "认输算作失败，但不算中途退出。"
+            "leaveOrForfeit": "认输算作失败，但不算中途退出。",
+            "leaveStanding": "打完对局的玩家会优先互相匹配。"
         },
         "daily": {
             "title": "每日挑战",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "你有未保存的更改，继续操作将清除这些更改。",
         "accountDeletion": "删除账号后无法恢复，你的个人资料、游戏进度和统计数据将被清除。",
         "notMeWarning": "继续后，你将被登出，并跳转到可在所有设备上登出的页面。之后可按正常方式重新登录。",
-        "matchesDisabled": "你现在无法创建或加入对局",
         "fileUpload": "点击选择文件，或将文件拖到此处",
         "fileUploadMore": "拖拽文件或点击此处添加更多文件",
         "gameJoin": "加入{title}对局",
-        "gameHelp": "{title}帮助",
         "areYouSure": "你确定吗？",
         "automaticTitle": "按等级自动匹配称号",
         "customizePreset": "按你的喜好自定义此预设。",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "数据分析",
-                "description": "Bloob.io使用注重隐私的自托管分析服务器匿名收集分析数据。你的数据绝不会与他人共享，你也可随时选择退出。",
+                "description": "分析功能帮助我们决定把时间花在哪里，比如改进哪些游戏、添加哪些语言。它运行在我们自己的服务器上，数据不会与任何第三方共享。访客 ID 用于计算访问次数并识别回访玩家。你可以在此浏览器中关闭分析功能。",
                 "blocked": "分析功能未启用。你的浏览器或扩展程序可能已将其拦截。",
                 "dnt": "你的浏览器已启用“Do Not Track”（DNT）设置。我们尊重你的选择，不会追踪你。"
             },
             "research": {
                 "title": "研究",
-                "description": "部分对局可能会被匿名记录，供研究玩家行为的研究人员使用。绝不会分享可识别你身份的信息，你也可随时选择不参与记录。",
+                "description": "部分游戏会使用识别码关联你的各轮游戏数据以供研究。关闭此选项后，之后的对局将不再纳入研究。",
                 "label": "记录我的对局"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "管理你的数据",
-                "description": "你始终完全掌控自己在Bloob.io上的数据，也可匿名游玩。如需删除数据，可在此操作。",
+                "description": "你可以以访客身份游玩。请参阅隐私政策，了解删除账号后我们会保留哪些数据。",
                 "descriptionUnlink": "若你已有账号，请先解除邮箱绑定，再回到此处。",
                 "descriptionSocialLink": "你的账号已关联其他平台（{social}），可在该平台管理你的数据。"
             },
@@ -1807,12 +1884,12 @@
                 "processing": "正在检查连接...",
                 "clientOffline": "检查网络连接",
                 "serverOffline": "服务器离线",
-                "serverMaintenance": "服务器维护中",
+                "serverMaintenance": "Bloob.io 正在更新",
                 "unknown": "未发现问题"
             },
             "content": {
                 "clientOffline": "你似乎已离线，请检查网络连接。",
-                "serverMaintenance": "游戏服务器正在维护，以提升游戏体验，请稍后再来！",
+                "serverMaintenance": "Bloob.io 正在更新，很快就能继续玩了！",
                 "serverOffline": "游戏服务器似乎意外离线，请查看状态页面了解最新情况。我们正在努力恢复服务！",
                 "serverUnavailable": "无法检查服务器状态，你可尝试手动查看。",
                 "clientRestrictedNetwork": "你似乎正在使用受限网络（例如学校或公司的网络），可能会影响连接。试试使用VPN或切换到移动数据。",
@@ -1904,6 +1981,16 @@
             "connected": "你的Discord账号已绑定。",
             "notConnected": "未绑定",
             "onlyWayIn": "你的Discord账号已绑定。添加邮箱地址后才能解除绑定。"
+        },
+        "update": {
+            "paused": "因更新，新对局已暂停",
+            "playAgainSoon": "很快就能继续玩了，本页面会自动更新。",
+            "botsOpen": "你仍可与人机对战，但重启可能会中断对局。",
+            "anyMoment": "Bloob.io 即将重启以进行更新。",
+            "restarting": "Bloob.io 正在重启",
+            "keepOpen": "通常很快就好。保持本页面打开，就会自动重新连接。",
+            "tryingAgain": "正在重试...",
+            "matchEnded": "因 Bloob.io 重启更新，你的对局已结束。"
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "教程",
         "skip": "跳过教程",
         "gotIt": "知道了",
-        "keepPlaying": "继续游戏"
+        "keepPlaying": "继续游戏",
+        "learnByPlaying": "更想边玩边学？",
+        "play": "开始教程",
+        "learnByPlayingShort": "或者边玩边学："
     },
     "shop": {
         "welcome": {

@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Brazilian Portuguese",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Não foi possível concluir essa ação. Atualize a página se isso continuar acontecendo.",
             "invalidEmail": "Foi fornecido um endereço de e-mail inválido.",
             "invalidAction": "Uma ação inválida tipo \"{type}\" foi dada.",
-            "maintenance": "Você não pode executar esta ação enquanto o modo de manutenção estiver ativo.",
+            "maintenance": "Novas partidas estão pausadas para uma atualização. Você vai poder jogar de novo em breve.",
             "missingArguments": "Argumentos insuficientes para esta ação.",
             "missingAction": "Um tipo de ação é necessário.",
             "cannotSelf": "Você não pode realizar esta ação para si mesmo.",
@@ -902,7 +902,14 @@
         "tricks": "{n} vazas | {n} vaza | {n} vazas",
         "dailyPlayed": "{n} jogaram | {n} jogou | {n} jogaram",
         "dailyStreakInARow": "{n} dias seguidos | {n} dia seguido | {n} dias seguidos",
-        "rounds": "{n} rodadas | {n} rodada | {n} rodadas"
+        "rounds": "{n} rodadas | {n} rodada | {n} rodadas",
+        "update": {
+            "matchFinish": "Reiniciando em {n} minutos. Você ainda pode terminar esta partida. | Reiniciando em {n} minuto. Você ainda pode terminar esta partida. | Reiniciando em {n} minutos. Você ainda pode terminar esta partida.",
+            "matchCutOff": "Reiniciando em {n} minutos. Esta partida pode ser interrompida. | Reiniciando em {n} minuto. Esta partida pode ser interrompida. | Reiniciando em {n} minutos. Esta partida pode ser interrompida.",
+            "pausedBackIn": "Novas partidas estão pausadas para uma atualização. Voltamos em cerca de {n} minutos. | Novas partidas estão pausadas para uma atualização. Voltamos em cerca de {n} minuto. | Novas partidas estão pausadas para uma atualização. Voltamos em cerca de {n} minutos.",
+            "restartsIn": "O Bloob.io reinicia em {n} minutos para uma atualização. | O Bloob.io reinicia em {n} minuto para uma atualização. | O Bloob.io reinicia em {n} minutos para uma atualização.",
+            "playAgainAfter": "O Bloob.io reinicia em {n} minutos. Você pode jogar de novo logo depois, e esta página se atualiza sozinha. | O Bloob.io reinicia em {n} minuto. Você pode jogar de novo logo depois, e esta página se atualiza sozinha. | O Bloob.io reinicia em {n} minutos. Você pode jogar de novo logo depois, e esta página se atualiza sozinha."
+        }
     },
     "articles": {
         "title": "Artigos"
@@ -1065,7 +1072,6 @@
         "createAccount": "Criar Conta",
         "unlinkMyAccount": "Desvincular minha conta",
         "deleteMyAccount": "Excluir minha conta",
-        "maintenance": "Manutenção",
         "admin": "Administrador",
         "nsfw": "NSFW",
         "specificCards": "Cartas específicas",
@@ -1402,7 +1408,8 @@
                 "soon": "Outras pessoas também estão procurando. Uma partida deve sair logo.",
                 "busy": "Costuma estar movimentado neste horário. Não deve demorar.",
                 "quiet": "Está calmo agora. Costuma ficar mais movimentado a partir das {time}.",
-                "quietAll": "Está calmo agora. Pode demorar um pouco."
+                "quietAll": "Está calmo agora. Pode demorar um pouco.",
+                "nobodyYet": "Ainda não há mais ninguém, mas continuamos procurando."
             },
             "runner": {
                 "play": "Jogue enquanto espera",
@@ -1415,6 +1422,77 @@
                 "words": "ESPERA TÉDIO LEGAL",
                 "royalFlush": "Royal flush!",
                 "stopWithKey": "{key} para parar de jogar"
+            },
+            "standing": {
+                "title": "Reputação nas partidas",
+                "lowHint": "Sua reputação nas partidas está baixa",
+                "level": {
+                    "low": "Baixa",
+                    "high": "Boa"
+                },
+                "summary": {
+                    "low": "Algumas partidas recentes terminaram antes da hora. Termine mais algumas e você volta a jogar com todo mundo.",
+                    "normal": "Termine suas partidas pra cair primeiro com jogadores que também terminam as deles.",
+                    "high": "Você termina suas partidas, então cai primeiro com jogadores que também terminam as deles."
+                },
+                "recent": "Suas últimas partidas, da mais recente pra mais antiga",
+                "outcome": {
+                    "left": "Abandonado",
+                    "kicked": "Kickado por turnos perdidos",
+                    "away": "Ausente ao achar partida"
+                },
+                "howItWorks": "Como funciona",
+                "help": {
+                    "title": "Como funciona a reputação nas partidas",
+                    "intro": "O matchmaking junta primeiro os jogadores que terminam suas partidas, e é pela sua reputação nas partidas que ele sabe. Ninguém nunca fica de fora, e só você pode ver a sua.",
+                    "changesTitle": "O que faz ela mudar",
+                    "finishTitle": "Terminar uma partida mantém ela alta",
+                    "finishText": "Desistir pelo botão conta como terminar.",
+                    "leaveTitle": "Sair antes da hora faz ela cair",
+                    "leaveText": "Assim como ser kickado por turnos perdidos, ou não estar lá quando começa uma partida que você achou.",
+                    "recoverTitle": "Ela se recupera enquanto você joga",
+                    "recoverText": "Só as suas últimas 20 partidas contam."
+                }
+            },
+            "offers": {
+                "title": "Não quer esperar?",
+                "titleWaited": "Você está esperando há um tempo",
+                "titleBusy": "Ou jogue agora mesmo",
+                "playBot": "Jogar contra um bot",
+                "playBotIn": "Jogar {game} contra um bot",
+                "botHint": "Continuamos procurando enquanto você joga",
+                "botHintWaited": "Você pode trocar quando aparecer um jogador",
+                "invite": "Convidar um amigo",
+                "inviteHint": "Abra uma partida privada e compartilhe o link"
+            },
+            "background": {
+                "looking": "Ainda procurando um oponente de verdade",
+                "lookingDetail": "Vamos te perguntar antes de mudar qualquer coisa",
+                "paused": "Vamos procurar um jogador de novo depois desta partida",
+                "pausedNext": "Vamos procurar de novo na sua próxima partida",
+                "fellThrough": "Esse jogador não pode jogar agora, mas continuamos procurando.",
+                "stop": "Parar de procurar",
+                "stopped": "Você saiu da partida, então paramos de procurar um oponente.",
+                "leaveKeeps": "Sua partida contra o bot vai acabar, e vamos continuar procurando um oponente de verdade.",
+                "backToSearching": "Voltar à busca",
+                "keptPlace": "Sua partida contra o bot acabou, e você manteve seu lugar na fila.",
+                "foundTitle": "Um jogador chegou!",
+                "found": "{name} quer jogar!",
+                "foundIn": "{name} quer jogar {game}!",
+                "foundSeveral": "Há jogadores prontos para {game}!",
+                "endsMatch": "Trocar encerra sua partida contra o bot",
+                "matchOver": "Sua partida contra o bot acabou, você não perde nada",
+                "yourAnswer": "Aguardando sua resposta",
+                "waitingForAnswer": "Aguardando a resposta",
+                "waitingFor": "Aguardando a resposta de {name}",
+                "saidYes": "Você disse sim",
+                "goesOn": "Sua partida contra o bot continua enquanto isso",
+                "play": "Jogar contra {name}",
+                "playThem": "Jogar contra eles",
+                "finishFirst": "Terminar esta primeiro",
+                "notNow": "Agora não",
+                "backOut": "Voltar atrás",
+                "seeCard": "Ver o perfil de {name}"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "É possível que você não consiga voltar, se optar por sair.",
             "leaveLast": "Como você é a única pessoa no jogo, a partida será encerrada quando você sair.",
             "leaveAsHost": "Alguém se tornará o novo anfitrião quando você sair.",
-            "leaveOrForfeit": "Desistir conta como derrota, mas não como abandono."
+            "leaveOrForfeit": "Desistir conta como derrota, mas não como abandono.",
+            "leaveStanding": "Quem termina suas partidas joga primeiro com quem faz o mesmo."
         },
         "daily": {
             "title": "Desafio diário",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Você fez alterações não salvas que serão apagadas se você continuar.",
         "accountDeletion": "Excluir sua conta é irreversível e limpará seu perfil, progresso e estatísticas.",
         "notMeWarning": "Ao prosseguir, você será desconectado e redirecionado para uma página que permite sair em todos os dispositivos. Depois disso, você pode fazer login novamente como faria normalmente.",
-        "matchesDisabled": "Você não pode criar ou entrar em uma partida agora",
         "fileUpload": "Clique para navegar ou arraste seu(s) arquivo(s) aqui",
         "fileUploadMore": "Adicione mais arquivos arrastando ou clicando aqui",
         "gameJoin": "Ingressar na partida {title}",
-        "gameHelp": "Ajuda {title}",
         "areYouSure": "Você tem certeza?",
         "automaticTitle": "Combine o título com o seu nível",
         "customizePreset": "Personalize essa predefinição do jeito que você quiser.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Análises",
-                "description": "O Bloob.io rastreia anonimamente análises usando um servidor de análises hospedado de forma privada. Seus dados nunca são compartilhados com outros. Você pode optar por sair se desejar.",
+                "description": "As análises nos ajudam a decidir onde investir nosso tempo, como quais jogos melhorar e quais idiomas adicionar. Elas rodam no nosso próprio servidor, e nada é compartilhado com terceiros. Um ID de visitante conta as visitas e reconhece os jogadores que voltam. Você pode desativá-las neste navegador.",
                 "blocked": "As análises não estão ativas. Seu navegador ou extensão pode ter bloqueado isso.",
                 "dnt": "Seu navegador tem a configuração \"Não Rastrear\" (DNT) habilitada. Respeitamos seu pedido e não estamos rastreando você."
             },
             "research": {
                 "title": "Pesquisa",
-                "description": "Algumas partidas podem ser gravadas anonimamente para pesquisadores que estudam como as pessoas jogam. Nunca compartilhamos nada que identifique você, e você pode deixar suas partidas de fora a qualquer momento.",
+                "description": "Em alguns jogos, um código vincula suas rodadas para fins de pesquisa. Desative esta opção para excluir as próximas partidas da pesquisa.",
                 "label": "Incluir minhas partidas"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Controle Seus Dados",
-                "description": "Você sempre tem total controle dos seus dados no Bloob.io. O Bloob.io pode ser jogado anonimamente. Se você quiser deletar seus dados, pode fazer isso aqui.",
+                "description": "Você pode jogar como convidado. A política de privacidade explica o que guardamos após a exclusão da conta.",
                 "descriptionUnlink": "Se você tem uma conta, primeiro precisa desvincular seu email e voltar aqui.",
                 "descriptionSocialLink": "Sua conta tá ligada a outra plataforma ({social}) e seus dados podem ser controlados lá."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Checando a conexão...",
                 "clientOffline": "Verifica sua conexão",
                 "serverOffline": "Servidor tá offline",
-                "serverMaintenance": "Manutenção do servidor",
+                "serverMaintenance": "O Bloob.io está sendo atualizado",
                 "unknown": "Nenhum problema encontrado"
             },
             "content": {
                 "clientOffline": "Parece que você tá offline. Dá uma olhada na sua conexão com a internet.",
-                "serverMaintenance": "O servidor do jogo tá passando por manutenção pra melhorar sua experiência. Volta logo!",
+                "serverMaintenance": "O Bloob.io está sendo atualizado agora. Você vai poder jogar de novo em breve!",
                 "serverOffline": "Parece que o servidor do jogo tá offline de repente. Confere a página de status pra atualizações. Tamo trabalhando pra colocar tudo de volta no ar!",
                 "serverUnavailable": "Não conseguimos checar o status do servidor. Você pode tentar conferir o status manualmente.",
                 "clientRestrictedNetwork": "Parece que você tá numa rede restrita (tipo na escola ou no trabalho), o que pode afetar sua conexão. Tenta usar uma VPN ou mudar pra dados móveis.",
@@ -1904,6 +1981,16 @@
             "connected": "Sua conta do Discord está conectada.",
             "notConnected": "Não conectado",
             "onlyWayIn": "Sua conta do Discord está conectada. Adicione um endereço de e-mail para poder desconectar ela."
+        },
+        "update": {
+            "paused": "Novas partidas estão pausadas para uma atualização",
+            "playAgainSoon": "Você vai poder jogar de novo em breve, e esta página se atualiza sozinha.",
+            "botsOpen": "Você ainda pode jogar contra bots, mas o reinício pode interromper sua partida.",
+            "anyMoment": "O Bloob.io está prestes a reiniciar para uma atualização.",
+            "restarting": "O Bloob.io está reiniciando",
+            "keepOpen": "Normalmente não demora. Deixe esta página aberta e você será reconectado automaticamente.",
+            "tryingAgain": "Tentando de novo...",
+            "matchEnded": "Sua partida terminou porque o Bloob.io reiniciou para uma atualização."
         }
     },
     "share": {
@@ -2054,9 +2141,12 @@
     },
     "tutorial": {
         "title": "Tutorial",
-        "skip": "Saltar tutorial",
-        "gotIt": "Percebi",
-        "keepPlaying": "Continuar a jogar"
+        "skip": "Pular tutorial",
+        "gotIt": "Entendi",
+        "keepPlaying": "Continuar jogando",
+        "learnByPlaying": "Prefere aprender jogando?",
+        "play": "Jogar o tutorial",
+        "learnByPlayingShort": "Ou aprenda jogando:"
     },
     "shop": {
         "welcome": {

@@ -62,61 +62,26 @@
             ]
         }
     },
-    "help": {
-        "objective": {
-            "title": "游戏目标",
-            "description": [
-                "快艇骰子的目标是掷出特定的骰子组合，取得最高总分。",
-                "先熟悉界面：有掷骰区、计分表和掷骰按钮。"
-            ]
-        },
-        "rolling_dice": {
+    "howToPlay": {
+        "roll": {
             "title": "掷骰子",
-            "description": [
-                "轮到你时，点击“掷骰”按钮，或按住骰子拖动即可掷骰。",
-                "默认每位玩家每回合可掷 3 次。"
-            ]
+            "text": "每回合最多掷三次，每次掷五颗骰子。你那一列会用橙色显示这次投掷能得多少分。"
         },
-        "holding_dice": {
-            "title": "保留骰子",
-            "description": [
-                "第一次掷骰后，点击任意骰子即可将其“保留”，下一次掷骰时保留的骰子不会改变。再点一次即可取消保留。",
-                "例如第一次掷出三个 6，就把它们保留下来，再掷其余骰子，争取凑出更多 6 以提高分数。"
-            ]
+        "hold": {
+            "title": "保留需要的骰子",
+            "text": "点击骰子将其保留，然后重掷其余的。再次点击可将它放回骰碗。"
         },
-        "earning_points": {
-            "title": "计分",
-            "description": [
-                "计分表包含多个计分项，每项要求各不相同。",
-                "将鼠标悬停在计分表的计分项上，可查看其要求和可得分数。"
-            ]
-        },
-        "picking_category": {
-            "title": "选择计分项",
-            "description": [
-                "掷骰后，计分表会显示各计分项可得的分数，尽量选分最高的！",
-                "点击橙色数字即可确认该项得分。"
-            ]
+        "score": {
+            "title": "选择一项",
+            "text": "把骰子记入一个空着的项目，回合即结束。没有合适的项目时，必须在某一项记 0 分。"
         },
         "bonus": {
-            "title": "奖励",
-            "description": [
-                "上半区总分达到 63 分或以上，奖励 35 分！",
-                "掷出快艇立即得 50 分。之后再掷出快艇？将其记入任意能得分的格子，还可额外得 100 分！"
-            ]
+            "title": "上半区奖励",
+            "text": "一点到六点合计达到 63 分或以上，即可获得 35 分奖励。"
         },
-        "tips": {
-            "title": "小贴士",
-            "description": [
-                "也可以点击空着的橙色格子记 0 分。当某计分项只能得很少分时，这样处理可能更划算。",
-                "例如为了争取上半区奖励时，这样做就可能有用。"
-            ]
-        },
-        "shortcuts": {
-            "title": "快捷键",
-            "description": [
-                "想一次移动多颗相同点数的骰子？用鼠标中键点击，或按住 Shift 点击一颗骰子，所有同点数的骰子会一并移动！"
-            ]
+        "yacht": {
+            "title": "快艇！",
+            "text": "五颗骰子点数相同就是快艇，得 50 分。记过一次快艇后，之后每次快艇再加 100 分。总分最高者获胜。"
         }
     },
     "info": {
@@ -166,5 +131,49 @@
         "noPointsWarning": "这一记法不得分，而其他选项可以得分。",
         "namePointsForMove": "{name} 在这一项得了 {points}。",
         "selfPointsForMove": "你在这一项得了 {points}。"
+    },
+    "statistics": {
+        "title": "快艇骰子统计",
+        "failed": "无法加载统计数据。请稍后再试。",
+        "empty": "还没有记录任何对局。按标准规则打完一局快艇骰子，它就会出现在这里。",
+        "average": "平均分",
+        "distribution": "分数分布",
+        "range": "{from}至{to}分",
+        "scorecardCount": "没有对局 | {count}局 | {count}局",
+        "yours": "你的成绩",
+        "ranking": "你的排名",
+        "topShare": "前{share}",
+        "beatsOfTen": "每10名玩家中你大约能赢{count}名",
+        "noGamesYet": "按标准规则打完一局快艇骰子，即可看到你的位置。",
+        "yourRecent": "你最近的对局",
+        "place": "{players}人中第{place}名",
+        "categories": "类别",
+        "category": "类别",
+        "scored": "得分率",
+        "bots": "电脑还没有计分卡。 | 电脑在{count}张计分卡中平均得{average}分。 | 电脑在{count}张计分卡中平均得{average}分。",
+        "dice": "骰子公平吗？",
+        "diceHelp": "每颗骰子都在服务器上掷出，所以没有人能改变掷出的结果。虚线表示公平骰子应有的位置。",
+        "faceCount": "{face}：{count}",
+        "diceFair": "是的，骰子是公平的",
+        "diceFairEvidence": "在{count}颗骰子中，每个点数出现的比例都约为六分之一。",
+        "diceUnfair": "有些点数出现得太频繁",
+        "diceUnfairEvidence": "在{count}颗骰子中，单靠运气出现这种情况的概率只有{chance}。",
+        "rules": "只统计标准规则的对局：3次掷骰，上半区达到63分奖励35分，每多一个快艇得100分，没有百搭。其他规则会改变好分数的标准，因此这些对局不计入。",
+        "summary": "一局普通的对局大约以{median}分结束。十局中有一局能达到{top}分，最高纪录是{best}分。",
+        "typical": "常见分数",
+        "yourAverage": "你的平均分",
+        "yourBest": "你的最高分",
+        "gamesPlayed": "已玩对局",
+        "won": "获胜",
+        "solo": "单人对局",
+        "typicalIs": "常见分数是{score}分。",
+        "when": "时间",
+        "score": "分数",
+        "againstTypical": "对比常见分数",
+        "result": "结果",
+        "rulesNote": "只统计标准规则的对局。",
+        "seeRules": "查看规则",
+        "categoriesSummary": "{bonus}的对局拿到了上半区奖励，{yacht}的对局掷出了快艇。",
+        "tabEveryone": "所有玩家"
     }
 }

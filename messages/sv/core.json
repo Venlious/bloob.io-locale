@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Swedish",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Åtgärden kunde inte slutföras. Uppdatera sidan om det fortsätter.",
             "invalidEmail": "En ogiltig e-postadress angavs.",
             "invalidAction": "En ogiltig aktionstyp \"{type}\" gavs.",
-            "maintenance": "Du kan inte utföra denna åtgärd medan underhållsläget är aktivt.",
+            "maintenance": "Nya matcher är pausade på grund av en uppdatering. Du kan snart spela igen.",
             "missingArguments": "Saknar nödvändiga argument för denna åtgärd.",
             "missingAction": "En aktionstyp krävs.",
             "cannotSelf": "Du kan inte utföra denna åtgärd på dig själv.",
@@ -902,7 +902,14 @@
         "tricks": "{n} stick | {n} stick | {n} stick",
         "dailyPlayed": "{n} har spelat | {n} har spelat | {n} har spelat",
         "dailyStreakInARow": "{n} dagar i rad | {n} dag i rad | {n} dagar i rad",
-        "rounds": "{n} rundor | {n} runda | {n} rundor"
+        "rounds": "{n} rundor | {n} runda | {n} rundor",
+        "update": {
+            "matchFinish": "Startar om om {n} minuter. Du kan fortfarande spela klart den här matchen. | Startar om om {n} minut. Du kan fortfarande spela klart den här matchen. | Startar om om {n} minuter. Du kan fortfarande spela klart den här matchen.",
+            "matchCutOff": "Startar om om {n} minuter. Den här matchen kan avbrytas. | Startar om om {n} minut. Den här matchen kan avbrytas. | Startar om om {n} minuter. Den här matchen kan avbrytas.",
+            "pausedBackIn": "Nya matcher är pausade på grund av en uppdatering. Tillbaka om ungefär {n} minuter. | Nya matcher är pausade på grund av en uppdatering. Tillbaka om ungefär {n} minut. | Nya matcher är pausade på grund av en uppdatering. Tillbaka om ungefär {n} minuter.",
+            "restartsIn": "Bloob.io startar om för en uppdatering om {n} minuter. | Bloob.io startar om för en uppdatering om {n} minut. | Bloob.io startar om för en uppdatering om {n} minuter.",
+            "playAgainAfter": "Bloob.io startar om om {n} minuter. Du kan spela igen direkt efteråt, och den här sidan uppdaterar sig själv. | Bloob.io startar om om {n} minut. Du kan spela igen direkt efteråt, och den här sidan uppdaterar sig själv. | Bloob.io startar om om {n} minuter. Du kan spela igen direkt efteråt, och den här sidan uppdaterar sig själv."
+        }
     },
     "articles": {
         "title": "Artiklar"
@@ -1065,7 +1072,6 @@
         "createAccount": "Skapa konto",
         "unlinkMyAccount": "Koppla bort mitt konto",
         "deleteMyAccount": "Radera mitt konto",
-        "maintenance": "Underhåll",
         "admin": "Admin",
         "nsfw": "Olämpligt innehåll",
         "specificCards": "Specifika kort",
@@ -1402,7 +1408,8 @@
                 "soon": "Andra söker också. En match borde vara nära.",
                 "busy": "Brukar vara mycket folk den här tiden. Det borde inte ta lång tid.",
                 "quiet": "Lugnt just nu. Det brukar bli mer folk från {time}.",
-                "quietAll": "Lugnt just nu. Det kan ta ett tag."
+                "quietAll": "Lugnt just nu. Det kan ta ett tag.",
+                "nobodyYet": "Fortfarande ingen annan här, men vi letar vidare."
             },
             "runner": {
                 "play": "Spela medan du väntar",
@@ -1415,6 +1422,77 @@
                 "words": "VÄNTA TRÅKIGT KUL",
                 "royalFlush": "Royal flush!",
                 "stopWithKey": "{key} för att sluta spela"
+            },
+            "standing": {
+                "title": "Pålitlighet",
+                "lowHint": "Din pålitlighet är låg",
+                "level": {
+                    "low": "Låg",
+                    "high": "Bra"
+                },
+                "summary": {
+                    "low": "Ett par av dina senaste matcher slutade i förtid. Spela klart några till så är du tillbaka med alla andra.",
+                    "normal": "Spela klart dina matcher för att först matchas med spelare som också gör det.",
+                    "high": "Du spelar klart dina matcher, så du matchas först med spelare som också gör det."
+                },
+                "recent": "Dina senaste matcher, nyaste först",
+                "outcome": {
+                    "left": "Lämnat tidigt",
+                    "kicked": "Utsparkad för missade turer",
+                    "away": "Borta när matchen hittades"
+                },
+                "howItWorks": "Så funkar det",
+                "help": {
+                    "title": "Så funkar din pålitlighet",
+                    "intro": "Matchmaking parar först ihop spelare som spelar klart sina matcher med varandra, och det är din pålitlighet som visar vilka. Ingen stängs någonsin ute, och bara du kan se din.",
+                    "changesTitle": "Vad som påverkar den",
+                    "finishTitle": "Att spela klart en match håller den uppe",
+                    "finishText": "Att ge upp med knappen räknas som att spela klart.",
+                    "leaveTitle": "Att lämna en match tidigt sänker den",
+                    "leaveText": "Det gör också att bli utsparkad för missade turer, eller att vara borta när en match du hittat startar.",
+                    "recoverTitle": "Den stiger igen när du spelar",
+                    "recoverText": "Bara dina senaste 20 matcher räknas."
+                }
+            },
+            "offers": {
+                "title": "Vill du inte vänta?",
+                "titleWaited": "Du har väntat ett tag",
+                "titleBusy": "Eller spela direkt",
+                "playBot": "Spela mot en bot",
+                "playBotIn": "Spela {game} mot en bot",
+                "botHint": "Vi letar vidare medan du spelar",
+                "botHintWaited": "Du kan byta när en spelare dyker upp",
+                "invite": "Bjud in en vän",
+                "inviteHint": "Öppna en privat match och dela länken"
+            },
+            "background": {
+                "looking": "Letar fortfarande efter en riktig motståndare",
+                "lookingDetail": "Vi frågar dig innan något ändras",
+                "paused": "Vi letar efter en spelare igen efter den här matchen",
+                "pausedNext": "Vi letar igen när din nästa match börjar",
+                "fellThrough": "Den spelaren kan inte spela just nu, men vi letar vidare.",
+                "stop": "Sluta leta",
+                "stopped": "Du lämnade matchen, så vi slutade leta efter en motståndare.",
+                "leaveKeeps": "Din match mot boten avslutas, och vi letar vidare efter en riktig motståndare.",
+                "backToSearching": "Tillbaka till sökningen",
+                "keptPlace": "Din match mot boten är slut, och du har kvar din plats i sökningen.",
+                "foundTitle": "En spelare är här!",
+                "found": "{name} vill spela!",
+                "foundIn": "{name} vill spela {game}!",
+                "foundSeveral": "Spelare är redo för {game}!",
+                "endsMatch": "Om du byter avslutas din match mot boten",
+                "matchOver": "Din match mot boten är slut, så inget går förlorat",
+                "yourAnswer": "Väntar på ditt svar",
+                "waitingForAnswer": "Väntar på svar",
+                "waitingFor": "Väntar på svar från {name}",
+                "saidYes": "Du sa ja",
+                "goesOn": "Matchen mot boten pågår tills den andra också säger ja",
+                "play": "Spela mot {name}",
+                "playThem": "Spela mot dem",
+                "finishFirst": "Spela klart den här först",
+                "notNow": "Inte nu",
+                "backOut": "Ångra",
+                "seeCard": "Visa spelarkortet för {name}"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "Du kanske inte kan komma tillbaka om du väljer att lämna.",
             "leaveLast": "Eftersom du är den enda personen i spelet, kommer matchen att stängas när du lämnar.",
             "leaveAsHost": "Nån annan blir den nya värden när du sticker.",
-            "leaveOrForfeit": "Att ge upp räknas som en förlust, men inte som att lämna matchen."
+            "leaveOrForfeit": "Att ge upp räknas som en förlust, men inte som att lämna matchen.",
+            "leaveStanding": "Spelare som spelar klart sina matcher matchas med varandra först."
         },
         "daily": {
             "title": "Dagens spel",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Du har osparade ändringar som kommer att raderas om du fortsätter.",
         "accountDeletion": "Att radera ditt konto är oåterkalleligt och kommer att rensa din profil, framsteg och statistik.",
         "notMeWarning": "Om du fortsätter kommer du att loggas ut och omdirigeras till en sida som låter dig logga ut på alla enheter. Efter det kan du logga in igen som vanligt.",
-        "matchesDisabled": "Du kan inte skapa eller gå med i en match just nu",
         "fileUpload": "Klicka för att bläddra eller dra dina filer hit",
         "fileUploadMore": "Lägg till fler filer genom att dra eller klicka här",
         "gameJoin": "Gå med i {title} matchen",
-        "gameHelp": "{title} Hjälp",
         "areYouSure": "Är du säker?",
         "automaticTitle": "Matcha titel till din nivå",
         "customizePreset": "Anpassa denna förinställning efter din smak.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analys",
-                "description": "Bloob.io spårar anonymt analys med en integritetsvänlig, självhostad analysserver. Dina data delas aldrig med andra. Du kan välja att hoppa över om du vill.",
+                "description": "Analys hjälper oss att bestämma vad vi ska lägga vår tid på, till exempel vilka spel vi ska förbättra och vilka språk vi ska lägga till. Den körs på vår egen server, och inget delas med tredje part. Vi använder ett besökar-ID för att räkna besök och känna igen återkommande spelare. Du kan stänga av analys i den här webbläsaren.",
                 "blocked": "Analys är inte aktiva. Din webbläsare eller tillägg kan ha blockerat det.",
                 "dnt": "Din webbläsare har inställningen \"Spåra inte\" (DNT) aktiverad. Vi respekterar din begäran och spårar dig inte."
             },
             "research": {
                 "title": "Forskning",
-                "description": "Vissa spel kan spelas in anonymt för forskare som studerar hur folk spelar. Inget som kan identifiera dig delas någonsin, och du kan när som helst hålla dina spel utanför.",
+                "description": "I vissa spel använder vi en kod för att koppla ihop dina rundor för forskning. Stäng av detta för att utesluta framtida matcher.",
                 "label": "Ta med mina spel"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Kontrollera Din Data",
-                "description": "Du har alltid full kontroll över dina data på Bloob.io. Bloob.io kan spelas anonymt. Om du vill radera dina data kan du göra det här.",
+                "description": "Du kan spela som gäst. I integritetspolicyn står vad vi sparar när kontot har raderats.",
                 "descriptionUnlink": "Om du har ett konto måste du först koppla bort din e-post och komma tillbaka hit.",
                 "descriptionSocialLink": "Ditt konto är kopplat till en annan plattform ({social}) och din data kan styras där."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Kollar anslutningen...",
                 "clientOffline": "Kolla din anslutning",
                 "serverOffline": "Servern är offline",
-                "serverMaintenance": "Serverunderhåll",
+                "serverMaintenance": "Bloob.io uppdateras",
                 "unknown": "Inga problem hittade"
             },
             "content": {
                 "clientOffline": "Det ser ut som att du är offline. Kolla din internetuppkoppling.",
-                "serverMaintenance": "Spelservern är just nu under underhåll för att förbättra din upplevelse. Kolla tillbaka snart!",
+                "serverMaintenance": "Bloob.io uppdateras just nu. Du kan snart spela igen!",
                 "serverOffline": "Det verkar som att spelservern är oväntat offline. Kolla status-sidan för uppdateringar. Vi jobbar på att få igång allt igen!",
                 "serverUnavailable": "Vi kunde inte kolla serverstatusen. Du kan försöka kolla statusen manuellt istället.",
                 "clientRestrictedNetwork": "Det verkar som att du är på ett begränsat nätverk (typ i skolan eller på jobbet), vilket kan påverka din uppkoppling. Försök använda en VPN eller byt till mobildata.",
@@ -1904,6 +1981,16 @@
             "connected": "Ditt Discord-konto är kopplat.",
             "notConnected": "Inte kopplat",
             "onlyWayIn": "Ditt Discord-konto är kopplat. Lägg till en e-postadress för att kunna koppla bort det."
+        },
+        "update": {
+            "paused": "Nya matcher är pausade på grund av en uppdatering",
+            "playAgainSoon": "Du kan snart spela igen, och den här sidan uppdaterar sig själv.",
+            "botsOpen": "Du kan fortfarande spela mot bottar, men omstarten kan avbryta din match.",
+            "anyMoment": "Bloob.io startar snart om för en uppdatering.",
+            "restarting": "Bloob.io startar om",
+            "keepOpen": "Det brukar inte ta lång tid. Håll den här sidan öppen så ansluts du igen automatiskt.",
+            "tryingAgain": "Försöker igen...",
+            "matchEnded": "Din match avslutades för att Bloob.io startade om för en uppdatering."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Guide",
         "skip": "Hoppa över guiden",
         "gotIt": "Uppfattat",
-        "keepPlaying": "Spela vidare"
+        "keepPlaying": "Spela vidare",
+        "learnByPlaying": "Lär du dig hellre genom att spela?",
+        "play": "Starta guiden",
+        "learnByPlayingShort": "Eller lär dig genom att spela:"
     },
     "shop": {
         "welcome": {

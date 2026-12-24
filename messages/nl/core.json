@@ -2,7 +2,7 @@
     "_meta": {
         "language": "informal Dutch",
         "rtl": false,
-        "total": 4453,
+        "total": 4505,
         "missing": 0
     },
     "error": {
@@ -59,7 +59,7 @@
             "invalid": "Deze actie kon niet worden uitgevoerd. Ververs de pagina als dit vaker gebeurt.",
             "invalidEmail": "Er is een ongeldig e-mailadres opgegeven.",
             "invalidAction": "Er is een ongeldig actietype \"{type}\" opgegeven.",
-            "maintenance": "Je kunt deze actie niet uitvoeren terwijl er onderhoud wordt gedaan.",
+            "maintenance": "Nieuwe potjes zijn gepauzeerd voor een update. Je kunt snel weer spelen.",
             "missingArguments": "Ontbrekende argumenten voor deze actie.",
             "missingAction": "Een actietype is vereist.",
             "cannotSelf": "Je kunt deze actie niet op jezelf uitvoeren.",
@@ -902,7 +902,14 @@
         "tricks": "{n} slagen | {n} slag | {n} slagen",
         "dailyPlayed": "{n} gespeeld | {n} gespeeld | {n} gespeeld",
         "dailyStreakInARow": "{n} dagen op rij | {n} dag op rij | {n} dagen op rij",
-        "rounds": "{n} rondes | {n} ronde | {n} rondes"
+        "rounds": "{n} rondes | {n} ronde | {n} rondes",
+        "update": {
+            "matchFinish": "Herstart over {n} minuten. Je kunt dit potje nog afmaken. | Herstart over {n} minuut. Je kunt dit potje nog afmaken. | Herstart over {n} minuten. Je kunt dit potje nog afmaken.",
+            "matchCutOff": "Herstart over {n} minuten. Dit potje kan worden afgebroken. | Herstart over {n} minuut. Dit potje kan worden afgebroken. | Herstart over {n} minuten. Dit potje kan worden afgebroken.",
+            "pausedBackIn": "Nieuwe potjes zijn gepauzeerd voor een update. Over ongeveer {n} minuten kun je weer spelen. | Nieuwe potjes zijn gepauzeerd voor een update. Over ongeveer {n} minuut kun je weer spelen. | Nieuwe potjes zijn gepauzeerd voor een update. Over ongeveer {n} minuten kun je weer spelen.",
+            "restartsIn": "Bloob.io start over {n} minuten opnieuw op voor een update. | Bloob.io start over {n} minuut opnieuw op voor een update. | Bloob.io start over {n} minuten opnieuw op voor een update.",
+            "playAgainAfter": "Bloob.io start over {n} minuten opnieuw op. Direct daarna kun je weer spelen, en deze pagina werkt zichzelf bij. | Bloob.io start over {n} minuut opnieuw op. Direct daarna kun je weer spelen, en deze pagina werkt zichzelf bij. | Bloob.io start over {n} minuten opnieuw op. Direct daarna kun je weer spelen, en deze pagina werkt zichzelf bij."
+        }
     },
     "articles": {
         "title": "Artikelen"
@@ -1065,7 +1072,6 @@
         "createAccount": "Maak account aan",
         "unlinkMyAccount": "Mijn account ontkoppelen",
         "deleteMyAccount": "Mijn account verwijderen",
-        "maintenance": "Onderhoud",
         "admin": "Admin",
         "nsfw": "NSFW",
         "specificCards": "Specifieke Kaarten",
@@ -1402,7 +1408,8 @@
                 "soon": "Anderen zoeken ook. Er komt vast snel een potje.",
                 "busy": "Meestal druk op dit uur. Het duurt vast niet lang.",
                 "quiet": "Het is nu rustig. Meestal wordt het drukker vanaf {time}.",
-                "quietAll": "Het is nu rustig. Het kan even duren."
+                "quietAll": "Het is nu rustig. Het kan even duren.",
+                "nobodyYet": "Nog steeds niemand anders, maar we blijven zoeken."
             },
             "runner": {
                 "play": "Speel terwijl je wacht",
@@ -1415,6 +1422,77 @@
                 "words": "WACHT SAAI LEUK",
                 "royalFlush": "Royal flush!",
                 "stopWithKey": "{key} om te stoppen met spelen"
+            },
+            "standing": {
+                "title": "Betrouwbaarheid",
+                "lowHint": "Je betrouwbaarheid is laag",
+                "level": {
+                    "low": "Laag",
+                    "high": "Goed"
+                },
+                "summary": {
+                    "low": "Een paar recente potjes eindigden vroeg. Maak er nog een paar af en je speelt weer met iedereen.",
+                    "normal": "Maak je potjes af, dan word je eerst gekoppeld aan spelers die dat ook doen.",
+                    "high": "Je maakt je potjes af, dus je wordt eerst gekoppeld aan spelers die dat ook doen."
+                },
+                "recent": "Je laatste potjes, nieuwste eerst",
+                "outcome": {
+                    "left": "Vroeg vertrokken",
+                    "kicked": "Verwijderd wegens gemiste beurten",
+                    "away": "Gevonden, maar afwezig"
+                },
+                "howItWorks": "Zo werkt het",
+                "help": {
+                    "title": "Zo werkt je betrouwbaarheid",
+                    "intro": "Matchmaking koppelt spelers die hun potjes afmaken eerst aan elkaar, en aan je betrouwbaarheid ziet het wie dat doet. Niemand wordt ooit buitengesloten, en alleen jij kunt de jouwe zien.",
+                    "changesTitle": "Wat er invloed op heeft",
+                    "finishTitle": "Een potje afmaken houdt je betrouwbaarheid hoog",
+                    "finishText": "Opgeven met de knop telt als afmaken.",
+                    "leaveTitle": "Vroeg vertrekken verlaagt je betrouwbaarheid",
+                    "leaveText": "Net als verwijderd worden wegens gemiste beurten, of afwezig zijn als een potje begint dat je zocht.",
+                    "recoverTitle": "Je betrouwbaarheid herstelt terwijl je speelt",
+                    "recoverText": "Alleen je laatste 20 potjes tellen mee."
+                }
+            },
+            "offers": {
+                "title": "Geen zin om te wachten?",
+                "titleWaited": "Je wacht al een tijdje",
+                "titleBusy": "Of speel meteen",
+                "playBot": "Speel tegen een bot",
+                "playBotIn": "Speel {game} tegen een bot",
+                "botHint": "We blijven zoeken terwijl je speelt",
+                "botHintWaited": "Je kunt overstappen zodra er een speler is",
+                "invite": "Nodig een vriend uit",
+                "inviteHint": "Open een privépotje en deel de link"
+            },
+            "background": {
+                "looking": "We zoeken nog naar een echte tegenstander",
+                "lookingDetail": "We vragen het je voordat er iets verandert",
+                "paused": "Na dit potje zoeken we weer naar een speler",
+                "pausedNext": "We zoeken weer zodra je volgende potje begint",
+                "fellThrough": "Die speler kan nu niet spelen, maar we zoeken verder.",
+                "stop": "Stop met zoeken",
+                "stopped": "Je hebt het potje verlaten, dus we zoeken niet meer naar een tegenstander.",
+                "leaveKeeps": "Je potje tegen de bot stopt en we blijven zoeken naar een echte tegenstander.",
+                "backToSearching": "Terug naar zoeken",
+                "keptPlace": "Je potje tegen de bot is voorbij en je houdt je plek in de wachtrij.",
+                "foundTitle": "Er is een speler!",
+                "found": "{name} wil spelen!",
+                "foundIn": "{name} wil {game} spelen!",
+                "foundSeveral": "Er zijn spelers klaar voor {game}!",
+                "endsMatch": "Overstappen stopt je potje tegen de bot",
+                "matchOver": "Je potje tegen de bot is voorbij, je verliest niets",
+                "yourAnswer": "Wacht op jouw antwoord",
+                "waitingForAnswer": "Wachten op antwoord",
+                "waitingFor": "Wachten op antwoord van {name}",
+                "saidYes": "Je hebt ja gezegd",
+                "goesOn": "Je potje tegen de bot gaat door tot de ander ook ja zegt",
+                "play": "Speel tegen {name}",
+                "playThem": "Speel tegen hen",
+                "finishFirst": "Eerst dit afmaken",
+                "notNow": "Niet nu",
+                "backOut": "Terugtrekken",
+                "seeCard": "Bekijk de spelerskaart van {name}"
             }
         },
         "info": {
@@ -1434,7 +1512,8 @@
             "leave": "Het kan zijn dat je niet meer terug kunt komen als je het spel verlaat.",
             "leaveLast": "Omdat je alleen bent zal dit spel worden beëindigt zodra je het spel verlaat.",
             "leaveAsHost": "Iemand anders zal spelleider worden zodra je het spel verlaat.",
-            "leaveOrForfeit": "Opgeven telt als een verlies, maar niet als voortijdig vertrekken."
+            "leaveOrForfeit": "Opgeven telt als een verlies, maar niet als voortijdig vertrekken.",
+            "leaveStanding": "Spelers die hun potjes afmaken, worden eerst aan elkaar gekoppeld."
         },
         "daily": {
             "title": "Dagelijks",
@@ -1591,11 +1670,9 @@
         "unsavedChanges": "Je hebt onopgeslagen wijzigingen die gewist zullen worden als je doorgaat.",
         "accountDeletion": "Het verwijderen van je account is onomkeerbaar en zal je profiel, vooruitgang en statistieken wissen.",
         "notMeWarning": "Door verder te gaan word je uitgelogd en word je doorgestuurd naar een pagina waar je op alle apparaten uit kunt loggen. Daarna kun je weer normaal inloggen.",
-        "matchesDisabled": "Alle spelfuncties zijn tijdelijk uitgeschakeld",
         "fileUpload": "Klik om te browsen of sleep jouw bestand(en) hierheen",
         "fileUploadMore": "Voeg meer bestanden toe door te slepen of hier te klikken",
         "gameJoin": "Join {title}",
-        "gameHelp": "{title} Uitleg",
         "areYouSure": "Weet je het zeker?",
         "automaticTitle": "Kies een titel die bij je niveau past",
         "customizePreset": "Pas deze voorinstelling naar je zin aan.",
@@ -1637,13 +1714,13 @@
             },
             "analytics": {
                 "title": "Analytics",
-                "description": "Bloob.io volgt anoniem analytics bij met een privacy-vriendelijke, zelf gehoste analytics server. Je gegevens worden nooit met anderen gedeeld. Als je dat wilt, kun je je uitschrijven.",
+                "description": "Analytics helpen ons te bepalen waar we onze tijd in steken, zoals welke spellen we verbeteren en welke talen we toevoegen. Ze draaien op onze eigen server en er wordt niets gedeeld met derden. Met een bezoekers-ID tellen we bezoeken en herkennen we terugkerende spelers. Je kunt analytics voor deze browser uitschakelen.",
                 "blocked": "Analytics zijn niet actief. Jouw browser of extensie heeft het misschien geblokkeerd.",
                 "dnt": "Jouw browser heeft de \"Do Not Track\" (DNT) instelling ingeschakeld. We respecteren je verzoek en volgen je niet."
             },
             "research": {
                 "title": "Onderzoek",
-                "description": "Sommige spellen kunnen anoniem worden vastgelegd voor onderzoekers die bestuderen hoe mensen spelen. Niets waarmee je herkend kunt worden wordt ooit gedeeld, en je kunt je spellen op elk moment uitsluiten.",
+                "description": "In sommige spellen koppelen we je rondes met een code aan elkaar voor onderzoek. Schakel dit uit om toekomstige wedstrijden uit te sluiten.",
                 "label": "Mijn spellen meenemen"
             },
             "ads": {
@@ -1660,7 +1737,7 @@
             },
             "controlYourData": {
                 "title": "Beheer Je Data",
-                "description": "Je hebt altijd volledige controle over je data op Bloob.io. Bloob.io kan anoniem gespeeld worden. Als je je data wilt verwijderen, kan dat hier.",
+                "description": "Je kunt als gast spelen. In het privacybeleid lees je wat we na het verwijderen van je account bewaren.",
                 "descriptionUnlink": "Als je een account hebt, moet je eerst je e-mail ontkoppelen en dan hier terugkomen.",
                 "descriptionSocialLink": "Je account is gekoppeld aan een ander platform ({social}) en je gegevens kunnen daar beheerd worden."
             },
@@ -1807,12 +1884,12 @@
                 "processing": "Verbinding aan het checken...",
                 "clientOffline": "Check je verbinding",
                 "serverOffline": "Server is offline",
-                "serverMaintenance": "Serveronderhoud",
+                "serverMaintenance": "Bloob.io wordt bijgewerkt",
                 "unknown": "Geen probleem gevonden"
             },
             "content": {
                 "clientOffline": "Het lijkt erop dat je offline bent. Check even je internetverbinding.",
-                "serverMaintenance": "De game server is momenteel in onderhoud om je ervaring te verbeteren. Kom snel terug!",
+                "serverMaintenance": "Bloob.io wordt nu bijgewerkt. Je kunt snel weer spelen!",
                 "serverOffline": "Het lijkt erop dat de game server onverwacht offline is. Kijk even op de statuspagina voor updates. We zijn bezig om alles weer online te krijgen!",
                 "serverUnavailable": "We konden de serverstatus niet checken. Je kunt het zelf ook even handmatig proberen.",
                 "clientRestrictedNetwork": "Het lijkt erop dat je op een beperkt netwerk zit (zoals op school of werk), wat je verbinding kan beïnvloeden. Probeer een VPN of switch naar mobiel internet.",
@@ -1904,6 +1981,16 @@
             "connected": "Je Discord-account is gekoppeld.",
             "notConnected": "Niet gekoppeld",
             "onlyWayIn": "Je Discord-account is gekoppeld. Voeg een e-mailadres toe om het te kunnen ontkoppelen."
+        },
+        "update": {
+            "paused": "Nieuwe potjes zijn gepauzeerd voor een update",
+            "playAgainSoon": "Je kunt snel weer spelen, en deze pagina werkt zichzelf bij.",
+            "botsOpen": "Je kunt nog wel tegen bots spelen, maar de herstart kan je potje afbreken.",
+            "anyMoment": "Bloob.io start zo opnieuw op voor een update.",
+            "restarting": "Bloob.io start opnieuw op",
+            "keepOpen": "Dit duurt meestal niet lang. Houd deze pagina open, dan word je automatisch opnieuw verbonden.",
+            "tryingAgain": "Opnieuw proberen...",
+            "matchEnded": "Je potje is gestopt omdat Bloob.io opnieuw is opgestart voor een update."
         }
     },
     "share": {
@@ -2056,7 +2143,10 @@
         "title": "Uitleg",
         "skip": "Uitleg overslaan",
         "gotIt": "Begrepen",
-        "keepPlaying": "Verder spelen"
+        "keepPlaying": "Verder spelen",
+        "learnByPlaying": "Liever leren door te spelen?",
+        "play": "Start de uitleg",
+        "learnByPlayingShort": "Of leer door te spelen:"
     },
     "shop": {
         "welcome": {
